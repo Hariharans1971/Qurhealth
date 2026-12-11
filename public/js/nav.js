@@ -113,49 +113,4 @@ export function initNav() {
       link.addEventListener('click', () => setDrawerOpen(false));
     });
   }
-
-  initAmbientVideos();
-}
-
-function initAmbientVideos() {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isMobile = window.innerWidth < 768;
-  const videos = [...document.querySelectorAll('[data-ambient-video]')];
-
-  for (const video of videos) {
-    const targetSrc = isMobile ? video.dataset.srcMobile : video.dataset.srcDesktop;
-    if (targetSrc && video.getAttribute('src') !== targetSrc) {
-      video.setAttribute('src', targetSrc);
-    }
-
-    const stage = video.closest('.media-stage');
-    const toggleBtn = stage?.querySelector('[data-video-toggle]');
-
-    const updateButtonUI = (isPaused) => {
-      if (!toggleBtn) return;
-      toggleBtn.setAttribute('aria-pressed', String(isPaused));
-      toggleBtn.setAttribute('aria-label', isPaused ? 'Play background video' : 'Pause background video');
-      toggleBtn.innerHTML = isPaused
-        ? '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5l9 5.5-9 5.5z"/></svg>'
-        : '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>';
-    };
-
-    if (reducedMotion) {
-      video.pause();
-      updateButtonUI(true);
-    } else {
-      video.play().catch(() => {});
-      updateButtonUI(false);
-    }
-
-    toggleBtn?.addEventListener('click', () => {
-      if (video.paused) {
-        video.play().catch(() => {});
-        updateButtonUI(false);
-      } else {
-        video.pause();
-        updateButtonUI(true);
-      }
-    });
-  }
 }

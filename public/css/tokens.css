@@ -1,109 +1,101 @@
 /* ==========================================================================
-   QurHealth Luminous Twilight Slate + Liquid Glass Design System
-   Champagne Gold + Burnished Coral + Soft Amethyst over Frosted Twilight Slate
-   - Zero pitch-black darkness, zero white canvas, zero green tones
-   - Authentic Apple-style Liquid Glass surfaces (blur + saturation + specular rim)
+   QurHealth Clean Clinical Healthcare Design System
+   Calm White (#FFFFFF / #F8FAFC) + Deep Medical Navy (#0F172A)
+   + Ocean Blue (#0369A1) & Restrained Medical Teal (#0F766E)
    ========================================================================== */
 
 :root {
-  /* Typography: Fraunces variable display serif + Plus Jakarta Sans body */
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-body: 'Plus Jakarta Sans', 'Nunito Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Typography: Crisp Healthcare Sans Hierarchy */
+  --font-display: 'Plus Jakarta Sans', 'Nunito Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Nunito Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* Luminous Twilight Slate & Liquid Glass Surface Tokens */
-  --base-100: #28243B;
-  --base-200: #1E1B2D;
-  --base-250: #242136;
-  --base-300: rgba(255, 244, 232, 0.18);
-  --base-content: #FAF7F2;
+  /* Clean White & Soft Clinical Slate Surface Tokens */
+  --base-100: #FFFFFF;
+  --base-200: #F8FAFC;
+  --base-250: #F1F5F9;
+  --base-300: #E2E8F0;
+  --base-content: #0F172A;
 
-  /* Core Depth & High-Legibility Ink */
-  --color-obsidian: #181526;
-  --color-obsidian-mid: #232035;
-  --color-navy: #262238;
-  --color-navy-deep: #151221;
-  --color-ink-secondary: #DFDAE8;
-  --color-ink-muted: #C4BED4;
+  /* Deep Medical Navy (for Authority Anchor Band & Footer) */
+  --color-obsidian: #0F172A;
+  --color-obsidian-mid: #1E293B;
+  --color-navy: #0F172A;
+  --color-navy-deep: #0B1120;
+  --color-ink-secondary: #334155;
+  --color-ink-muted: #475569;
 
-  /* Brand & Accent (Burnished Coral-Crimson + Champagne Gold + Soft Amethyst) */
-  --color-brand: #C03D28;        /* >5.3:1 contrast with white */
-  --color-brand-hover: #A3311F;
-  --color-brand-tint: rgba(232, 121, 96, 0.2);
-  --color-teal: #DF7B63;
-  --color-teal-light: #F3CFA0;   /* Champagne Gold (>10.5:1 on slate) */
-  --color-teal-ink: #F3CFA0;
-  --color-gold: #EFC488;
-  --color-gold-soft: #F7DEC0;
-  --color-coral-light: #F59A84;
-  --color-amethyst: #B794F4;
+  /* Restrained Healthcare Action & Secondary Accents */
+  --color-brand: #0369A1;        /* 6.0:1 contrast with white */
+  --color-brand-hover: #075985;
+  --color-brand-tint: #EFF6FF;
+  --color-teal: #0F766E;         /* 5.4:1 contrast with white */
+  --color-teal-light: #2DD4BF;
+  --color-teal-ink: #0F766E;
+  --color-gold: #0369A1;
+  --color-gold-soft: #38BDF8;
+  --color-coral-light: #0F766E;
 
-  /* Liquid Glass Materials */
-  --glass-bg: linear-gradient(145deg, rgba(255, 250, 245, 0.13) 0%, rgba(255, 248, 242, 0.055) 100%);
-  --glass-bg-strong: linear-gradient(145deg, rgba(255, 250, 245, 0.17) 0%, rgba(255, 248, 242, 0.08) 100%);
-  --glass-border: rgba(255, 242, 228, 0.22);
-  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 18px 42px rgba(10, 8, 22, 0.28);
+  /* Borders & Surfaces */
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F8FAFC;
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+  --color-dark-border: rgba(255, 255, 255, 0.14);
+  --color-dark-surface: #1E293B;
+  --color-dark-surface-hover: #263449;
 
-  /* Surfaces & Borders */
-  --color-surface: #1E1B2D;
-  --color-surface-alt: #242136;
-  --color-border: rgba(255, 242, 228, 0.18);
-  --color-border-strong: rgba(243, 207, 160, 0.34);
-  --color-dark-border: rgba(255, 242, 228, 0.2);
-  --color-dark-surface: rgba(255, 250, 245, 0.085);
-  --color-dark-surface-hover: rgba(255, 250, 245, 0.14);
-
-  /* On-Dark Text */
-  --color-on-dark: #FAF7F2;
-  --color-on-dark-muted: #DFDAE8;
+  /* On-Dark Text (for #section-platform & footer) */
+  --color-on-dark: #F8FAFC;
+  --color-on-dark-muted: #CBD5E1;
 
   /* Focus */
-  --color-focus: #F3CFA0;
-  --color-focus-dark: #F7DEC0;
+  --color-focus: #0369A1;
+  --color-focus-dark: #38BDF8;
 
   /* Type Scale */
-  --text-h1: clamp(3.25rem, 6.2vw, 5.25rem);
-  --text-h2: clamp(2rem, 3.3vw, 2.85rem);
-  --text-h3: clamp(1.1875rem, 1.45vw, 1.4rem);
-  --text-lead: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --text-h1: clamp(2.875rem, 5.4vw, 4.375rem);
+  --text-h2: clamp(1.875rem, 3vw, 2.5rem);
+  --text-h3: clamp(1.125rem, 1.35vw, 1.3125rem);
+  --text-lead: clamp(1.0625rem, 1.25vw, 1.1875rem);
   --text-body: 1.0625rem;
   --text-sm: 0.9375rem;
   --text-xs: 0.8125rem;
 
   /* Layout & Spacing */
-  --container-max: 1220px;
-  --container-wide: 1340px;
+  --container-max: 1200px;
+  --container-wide: 1320px;
   --gutter: clamp(20px, 4vw, 40px);
-  --section-pad: clamp(72px, 7.5vw, 118px);
-  --header-h: 76px;
+  --section-pad: clamp(64px, 6.8vw, 104px);
+  --header-h: 74px;
 
   /* Radii */
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
   --radius-pill: 999px;
 
-  /* Shadows */
-  --shadow-xs: 0 2px 8px rgba(10, 8, 22, 0.18);
-  --shadow-sm: 0 8px 22px rgba(10, 8, 22, 0.24);
-  --shadow-md: 0 18px 44px rgba(10, 8, 22, 0.32);
-  --shadow-lg: 0 28px 64px rgba(10, 8, 22, 0.42);
+  /* Crisp Light Elevation Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 22px 48px rgba(15, 23, 42, 0.12);
 
-  /* Physics-Based Spring & Snappy Motion Tokens */
-  --m-in: 180ms;
-  --m-out: 140ms;
+  /* Clean Motion Tokens */
+  --m-in: 160ms;
+  --m-out: 130ms;
   --m-press: 90ms;
-  --m-panel: 220ms;
-  --m-close: 130ms;
-  --m-slide: 260ms;
-  --m-image: 600ms;
-  --m-image-out: 400ms;
+  --m-panel: 200ms;
+  --m-close: 120ms;
+  --m-slide: 240ms;
+  --m-image: 500ms;
+  --m-image-out: 350ms;
   --m-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --m-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --m-ease-io: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --dur-drawer: 280ms;
+  --dur-drawer: 260ms;
 }
 
 @media (max-width: 1099px) {

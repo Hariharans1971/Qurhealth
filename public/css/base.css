@@ -42,7 +42,7 @@ a, button, summary {
 }
 
 a {
-  color: var(--color-gold);
+  color: var(--color-brand);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
@@ -132,24 +132,15 @@ ul, ol {
 .section {
   position: relative;
   padding-block: var(--section-pad);
-  background-color: var(--base-200);
-  background-image:
-    radial-gradient(620px circle at 16% 24%, rgba(192, 61, 40, 0.14), transparent 62%),
-    radial-gradient(640px circle at 84% 72%, rgba(183, 148, 244, 0.13), transparent 64%);
+  background-color: var(--base-100);
 }
 
 .section--alt {
-  background-color: var(--base-250);
-  background-image:
-    radial-gradient(640px circle at 82% 22%, rgba(239, 196, 136, 0.13), transparent 62%),
-    radial-gradient(600px circle at 18% 78%, rgba(192, 61, 40, 0.12), transparent 64%);
+  background-color: var(--base-200);
 }
 
 .section--dark {
-  background-color: var(--color-obsidian);
-  background-image:
-    radial-gradient(680px circle at 24% 30%, rgba(183, 148, 244, 0.14), transparent 64%),
-    radial-gradient(640px circle at 78% 74%, rgba(239, 196, 136, 0.12), transparent 64%);
+  background-color: var(--color-navy);
   color: var(--color-on-dark);
 }
 

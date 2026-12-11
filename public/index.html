@@ -12,7 +12,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Nunito+Sans:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
@@ -39,7 +39,7 @@
   <!-- ======================================================================
        HEADER & NAVIGATION
        ====================================================================== -->
-  <header class="site-header" id="site-header" data-header-theme="dark">
+  <header class="site-header" id="site-header">
     <div class="site-header__inner">
       <a class="brand-link" href="https://www.qurhealth.com">
         <img src="/assets/brand/qurhealth-logo.png" alt="QUR Health" width="126" height="120">
@@ -198,11 +198,10 @@
          SECTION 1: HERO
          ==================================================================== -->
     <section class="hero" id="section-hero" aria-labelledby="hero-heading">
-      <div class="hero__aurora" aria-hidden="true"></div>
       <div class="container container--wide hero__grid">
         <div class="hero__content">
           <div class="hero__title-mask">
-            <h1 class="hero__title" id="hero-heading">Meet <em class="hero__title-accent">Sheela</em></h1>
+            <h1 class="hero__title" id="hero-heading">Meet Sheela</h1>
           </div>
           <h2 class="hero__subtitle">QurHealth's Agentic AI Platform for Healthcare Workflow Automation</h2>
           <p class="hero__tagline">Human-like conversations, purpose-built for healthcare - reliable, compliant, and scalable by design.</p>
@@ -212,31 +211,30 @@
         </div>
 
         <div class="hero__media">
-          <div class="hero-3d-stage" data-tilt-3d data-tilt-max="4">
-            <span class="border-beam-ring" aria-hidden="true"></span>
-            <canvas id="hero-3d-canvas" aria-label="Interactive 3D neural voice sphere for Sheela healthcare automation"></canvas>
-            <button type="button" class="hero-3d-core" id="hero-sheela-orb" aria-label="Open Sheela AI and Voice assistant">
-              <span class="hero-3d-core__ring hero-3d-core__ring--outer" aria-hidden="true"></span>
-              <span class="hero-3d-core__ring" aria-hidden="true"></span>
-              <span class="hero-3d-core__waves" aria-hidden="true"></span>
-              <span class="hero-3d-core__avatar">
-                <img src="/assets/brand/sheela.webp" alt="Sheela AI" width="128" height="128">
+          <div class="hero__showcase">
+            <div class="hero__showcase-bar">
+              <span class="hero__showcase-brand">
+                <img src="/assets/brand/sheela.webp" alt="" width="24" height="24" aria-hidden="true">
+                <span>Sheela</span>
               </span>
-            </button>
-            <div class="hero-3d-stage__hud" aria-hidden="true">
-              <span class="hero-3d-stage__pulse"></span>
-              <span>Sheela</span>
+              <span>QurHealth</span>
             </div>
-            <button type="button" class="media-toggle" id="hero-3d-toggle" aria-label="Pause 3D visualization" aria-pressed="false">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
-            </button>
-          </div>
-
-          <div class="hero-orb-states" role="group" aria-label="Sheela agent modes">
-            <button type="button" class="hero-orb-pill is-active" data-orb-mode="idle" aria-pressed="true"><span class="hero-orb-pill__dot" aria-hidden="true"></span><span>Standby</span></button>
-            <button type="button" class="hero-orb-pill" data-orb-mode="speak" aria-pressed="false"><span class="hero-orb-pill__dot" aria-hidden="true"></span><span>Speak</span></button>
-            <button type="button" class="hero-orb-pill" data-orb-mode="rx" aria-pressed="false"><span class="hero-orb-pill__dot" aria-hidden="true"></span><span>Rx &amp; Receipt</span></button>
-            <button type="button" class="hero-orb-pill" data-orb-mode="compliance" aria-pressed="false"><span class="hero-orb-pill__dot" aria-hidden="true"></span><span>Compliance</span></button>
+            <div class="media-stage">
+              <video
+                data-ambient-video
+                data-src-desktop="/assets/video/sheela-marketing-720.mp4"
+                data-src-mobile="/assets/video/sheela-marketing-360.mp4"
+                poster="/assets/video/sheela-marketing-poster.webp"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label="Animated overview of Sheela agentic AI automating benefits questions, eligibility checks, post-discharge follow-ups, and annual wellness visits across Voice, SMS, Chat, Web, and Mobile"
+              ></video>
+              <button type="button" class="media-toggle" data-video-toggle aria-label="Pause video" aria-pressed="false">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -317,18 +315,17 @@
     <section class="section" id="section-beyond" aria-labelledby="beyond-heading">
       <div class="container beyond__grid">
         <div>
-          <div class="media-stage" data-reveal data-tilt-3d data-tilt-max="3">
-            <span class="border-beam-ring" aria-hidden="true"></span>
+          <div class="media-stage" data-reveal>
             <video
               data-ambient-video
-              data-src-desktop="/assets/video/sheela-marketing-720.mp4"
-              data-src-mobile="/assets/video/sheela-marketing-360.mp4"
-              poster="/assets/video/sheela-marketing-poster.webp"
+              data-src-desktop="/assets/video/mixkit-5820-720.mp4"
+              data-src-mobile="/assets/video/mixkit-5820-360.mp4"
+              poster="/assets/video/beyond-poster.webp"
               muted
               loop
               playsinline
               preload="none"
-              aria-label="Animated overview of Sheela agentic AI automating benefits questions, eligibility checks, post-discharge follow-ups, and annual wellness visits across Voice, SMS, Chat, Web, and Mobile"
+              aria-label="Clinical care team visiting a patient in a home care setting"
             ></video>
             <button type="button" class="media-toggle" data-video-toggle aria-label="Pause background video" aria-pressed="false">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
@@ -394,30 +391,30 @@
             <svg viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <radialGradient id="whyHubGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#E8BC82" stop-opacity="0.34"/>
-                  <stop offset="100%" stop-color="#E8BC82" stop-opacity="0"/>
+                  <stop offset="0%" stop-color="#0369A1" stop-opacity="0.16"/>
+                  <stop offset="100%" stop-color="#0369A1" stop-opacity="0"/>
                 </radialGradient>
               </defs>
               <circle cx="120" cy="75" r="56" fill="url(#whyHubGlow)"/>
-              <path class="svg-pulse-line" d="M36 40C72 40 84 75 120 75" stroke="#E8BC82" stroke-width="1.8" stroke-linecap="round"/>
-              <path class="svg-pulse-line" d="M36 110C72 110 84 75 120 75" stroke="#E8634B" stroke-width="1.8" stroke-linecap="round"/>
-              <path class="svg-pulse-line" d="M120 75C156 75 168 40 204 40" stroke="#F4D5A6" stroke-width="1.8" stroke-linecap="round"/>
-              <path class="svg-pulse-line" d="M120 75C156 75 168 110 204 110" stroke="#E8BC82" stroke-width="1.8" stroke-linecap="round"/>
-              <circle cx="36" cy="40" r="10" fill="#171620" stroke="#E8BC82" stroke-width="1.6"/>
-              <circle cx="36" cy="40" r="3.5" fill="#E8BC82"/>
-              <circle cx="36" cy="110" r="10" fill="#171620" stroke="#E8634B" stroke-width="1.6"/>
-              <circle cx="36" cy="110" r="3.5" fill="#E8634B"/>
-              <circle cx="120" cy="75" r="22" fill="#0E0D13" stroke="#E8BC82" stroke-width="2"/>
-              <circle cx="120" cy="75" r="13" fill="#B53825" fill-opacity="0.34" stroke="#F4D5A6" stroke-width="1.4"/>
-              <path d="M114 75l4 4 8-8" stroke="#F5F2EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="204" cy="40" r="10" fill="#171620" stroke="#E8634B" stroke-width="1.6"/>
-              <circle cx="204" cy="40" r="3.5" fill="#E8634B"/>
-              <circle cx="204" cy="110" r="10" fill="#171620" stroke="#E8BC82" stroke-width="1.6"/>
-              <circle cx="204" cy="110" r="3.5" fill="#E8BC82"/>
+              <path class="svg-pulse-line" d="M36 40C72 40 84 75 120 75" stroke="#0369A1" stroke-width="1.8" stroke-linecap="round"/>
+              <path class="svg-pulse-line" d="M36 110C72 110 84 75 120 75" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/>
+              <path class="svg-pulse-line" d="M120 75C156 75 168 40 204 40" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/>
+              <path class="svg-pulse-line" d="M120 75C156 75 168 110 204 110" stroke="#0369A1" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="36" cy="40" r="10" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.6"/>
+              <circle cx="36" cy="40" r="3.5" fill="#0369A1"/>
+              <circle cx="36" cy="110" r="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+              <circle cx="36" cy="110" r="3.5" fill="#0F766E"/>
+              <circle cx="120" cy="75" r="22" fill="#EFF6FF" stroke="#0369A1" stroke-width="2"/>
+              <circle cx="120" cy="75" r="13" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.4"/>
+              <path d="M114 75l4 4 8-8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="204" cy="40" r="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+              <circle cx="204" cy="40" r="3.5" fill="#0F766E"/>
+              <circle cx="204" cy="110" r="10" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.6"/>
+              <circle cx="204" cy="110" r="3.5" fill="#0369A1"/>
             </svg>
             <div class="why__hub-label">Deterministic AI Engine</div>
           </div>
-          <div class="why__experience" data-tilt-3d data-tilt-max="5" data-reveal style="--reveal-delay: 120ms">
+          <div class="why__experience" data-reveal style="--reveal-delay: 120ms">
             <strong id="experience-count">12+</strong>
             <span>Years Experience</span>
           </div>
@@ -660,7 +657,7 @@
     <!-- ====================================================================
          SECTION 5: REAL HEALTHCARE WORKFLOWS, REAL IMPACT
          ==================================================================== -->
-    <section class="section section--dark section--workflows" id="section-workflows" aria-labelledby="workflows-heading">
+    <section class="section section--workflows" id="section-workflows" aria-labelledby="workflows-heading">
       <div class="container">
         <div class="workflows__header">
           <h2 class="section-title" id="workflows-heading">Real Healthcare Workflows, Real Impact</h2>
@@ -674,11 +671,11 @@
             </div>
             <div class="workflow-card__visual" aria-hidden="true">
               <svg viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="90" cy="60" r="46" stroke="#E8BC82" stroke-opacity="0.34" stroke-width="1.5" stroke-dasharray="4 4"/>
-                <circle cx="90" cy="60" r="32" stroke="#E8634B" stroke-width="1.8"/>
-                <path class="svg-pulse-line" d="M46 60A44 44 0 0 1 134 60" stroke="#F4D5A6" stroke-width="2" stroke-linecap="round"/>
-                <path d="M90 36l16 7v11c0 10.5-6.8 19.6-16 23-9.2-3.4-16-12.5-16-23V43l16-7z" fill="#B53825" fill-opacity="0.28" stroke="#E8BC82" stroke-width="1.8" stroke-linejoin="round"/>
-                <path d="M83.5 57.5l4.5 4.5 9-9" stroke="#F5F2EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="90" cy="60" r="46" stroke="#0369A1" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <circle cx="90" cy="60" r="32" stroke="#0F766E" stroke-width="1.8"/>
+                <path class="svg-pulse-line" d="M46 60A44 44 0 0 1 134 60" stroke="#0369A1" stroke-width="2" stroke-linecap="round"/>
+                <path d="M90 36l16 7v11c0 10.5-6.8 19.6-16 23-9.2-3.4-16-12.5-16-23V43l16-7z" fill="#EFF6FF" stroke="#0369A1" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M83.5 57.5l4.5 4.5 9-9" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
             <div class="workflow-card__body">
@@ -694,13 +691,13 @@
             </div>
             <div class="workflow-card__visual" aria-hidden="true">
               <svg viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M36 60a54 54 0 0 1 36-50.9" stroke="#E8BC82" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round"/>
-                <path d="M144 60a54 54 0 0 1-36 50.9" stroke="#E8BC82" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round"/>
-                <line class="svg-pulse-line" x1="42" y1="60" x2="138" y2="60" stroke="#E8634B" stroke-width="2.2" stroke-linecap="round"/>
-                <circle cx="42" cy="60" r="10" fill="#171620" stroke="#E8BC82" stroke-width="2"/>
-                <circle cx="90" cy="60" r="14" fill="#B53825" fill-opacity="0.34" stroke="#E8BC82" stroke-width="2"/>
-                <path d="M85 60l3.5 3.5 7-7" stroke="#F5F2EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="138" cy="60" r="10" fill="#171620" stroke="#E8BC82" stroke-width="2"/>
+                <path d="M36 60a54 54 0 0 1 36-50.9" stroke="#0369A1" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+                <path d="M144 60a54 54 0 0 1-36 50.9" stroke="#0369A1" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+                <line class="svg-pulse-line" x1="42" y1="60" x2="138" y2="60" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="42" cy="60" r="10" fill="#FFFFFF" stroke="#0369A1" stroke-width="2"/>
+                <circle cx="90" cy="60" r="14" fill="#EFF6FF" stroke="#0369A1" stroke-width="2"/>
+                <path d="M85 60l3.5 3.5 7-7" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="138" cy="60" r="10" fill="#FFFFFF" stroke="#0369A1" stroke-width="2"/>
               </svg>
             </div>
             <div class="workflow-card__body">
@@ -716,9 +713,9 @@
             </div>
             <div class="workflow-card__visual" aria-hidden="true">
               <svg viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="24" y="24" width="132" height="72" rx="14" fill="#0E0D13" fill-opacity="0.72" stroke="#E8BC82" stroke-opacity="0.34"/>
-                <path class="svg-pulse-line" d="M34 62h26l11-24 14 44 12-28 9 8h40" stroke="#E8634B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="136" cy="62" r="5" fill="#F4D5A6"/>
+                <rect x="24" y="24" width="132" height="72" rx="14" fill="#F8FAFC" stroke="#0369A1" stroke-opacity="0.32"/>
+                <path class="svg-pulse-line" d="M34 62h26l11-24 14 44 12-28 9 8h40" stroke="#0369A1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="136" cy="62" r="5" fill="#0F766E"/>
               </svg>
             </div>
             <div class="workflow-card__body">
@@ -734,10 +731,10 @@
             </div>
             <div class="workflow-card__visual" aria-hidden="true">
               <svg viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="90" cy="60" r="16" fill="#B53825" fill-opacity="0.34" stroke="#E8BC82" stroke-width="2"/>
-                <path d="M62 42a34 34 0 0 0 0 36M118 42a34 34 0 0 1 0 36" stroke="#E8634B" stroke-width="2" stroke-linecap="round"/>
-                <path class="svg-pulse-line" d="M46 30a52 52 0 0 0 0 60M134 30a52 52 0 0 1 0 60" stroke="#E8BC82" stroke-opacity="0.65" stroke-width="1.8" stroke-linecap="round"/>
-                <path d="M84 57h12M84 63h8" stroke="#F5F2EC" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="90" cy="60" r="16" fill="#EFF6FF" stroke="#0369A1" stroke-width="2"/>
+                <path d="M62 42a34 34 0 0 0 0 36M118 42a34 34 0 0 1 0 36" stroke="#0F766E" stroke-width="2" stroke-linecap="round"/>
+                <path class="svg-pulse-line" d="M46 30a52 52 0 0 0 0 60M134 30a52 52 0 0 1 0 60" stroke="#0369A1" stroke-opacity="0.5" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M84 57h12M84 63h8" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
               </svg>
             </div>
             <div class="workflow-card__body">
@@ -753,14 +750,14 @@
             </div>
             <div class="workflow-card__visual" aria-hidden="true">
               <svg viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="38" y="22" width="104" height="76" rx="12" fill="#0E0D13" fill-opacity="0.75" stroke="#E8BC82" stroke-opacity="0.35"/>
-                <path d="M38 44h104M66 16v12M114 16v12" stroke="#E8BC82" stroke-width="2" stroke-linecap="round"/>
-                <rect x="52" y="54" width="20" height="14" rx="4" fill="#E8BC82" fill-opacity="0.22" stroke="#E8BC82" stroke-width="1.2"/>
-                <rect x="80" y="54" width="20" height="14" rx="4" fill="#B53825" stroke="#F4D5A6" stroke-width="1.5"/>
-                <rect x="108" y="54" width="20" height="14" rx="4" fill="#E8BC82" fill-opacity="0.22" stroke="#E8BC82" stroke-width="1.2"/>
-                <rect x="52" y="74" width="20" height="14" rx="4" fill="#E8BC82" fill-opacity="0.14"/>
-                <rect x="80" y="74" width="20" height="14" rx="4" fill="#E8BC82" fill-opacity="0.14"/>
-                <rect x="108" y="74" width="20" height="14" rx="4" fill="#E8634B" fill-opacity="0.26" stroke="#E8634B" stroke-width="1.2"/>
+                <rect x="38" y="22" width="104" height="76" rx="12" fill="#F8FAFC" stroke="#0369A1" stroke-opacity="0.32"/>
+                <path d="M38 44h104M66 16v12M114 16v12" stroke="#0369A1" stroke-width="2" stroke-linecap="round"/>
+                <rect x="52" y="54" width="20" height="14" rx="4" fill="#EFF6FF" stroke="#0369A1" stroke-width="1.2"/>
+                <rect x="80" y="54" width="20" height="14" rx="4" fill="#0369A1" stroke="#0369A1" stroke-width="1.5"/>
+                <rect x="108" y="54" width="20" height="14" rx="4" fill="#EFF6FF" stroke="#0369A1" stroke-width="1.2"/>
+                <rect x="52" y="74" width="20" height="14" rx="4" fill="#E2E8F0"/>
+                <rect x="80" y="74" width="20" height="14" rx="4" fill="#E2E8F0"/>
+                <rect x="108" y="74" width="20" height="14" rx="4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
               </svg>
             </div>
             <div class="workflow-card__body">
@@ -789,15 +786,14 @@
 
         <div class="platform__arch" aria-hidden="true">
           <span class="arch-node"><span class="arch-node__dot"></span><span>Uses Existing Knowledge</span></span>
-          <svg class="arch-connector" viewBox="0 0 120 14" fill="none" preserveAspectRatio="none"><line class="svg-pulse-line" x1="0" y1="7" x2="120" y2="7" stroke="#E8BC82" stroke-width="1.6"/></svg>
+          <svg class="arch-connector" viewBox="0 0 120 14" fill="none" preserveAspectRatio="none"><line class="svg-pulse-line" x1="0" y1="7" x2="120" y2="7" stroke="#38BDF8" stroke-width="1.6"/></svg>
           <span class="arch-node"><span class="arch-node__dot"></span><span>Deterministic AI Engine</span></span>
-          <svg class="arch-connector" viewBox="0 0 120 14" fill="none" preserveAspectRatio="none"><line class="svg-pulse-line" x1="0" y1="7" x2="120" y2="7" stroke="#E8634B" stroke-width="1.6"/></svg>
+          <svg class="arch-connector" viewBox="0 0 120 14" fill="none" preserveAspectRatio="none"><line class="svg-pulse-line" x1="0" y1="7" x2="120" y2="7" stroke="#2DD4BF" stroke-width="1.6"/></svg>
           <span class="arch-node"><span class="arch-node__dot"></span><span>Omni Channel Experience</span></span>
         </div>
 
         <div class="platform__grid">
-          <article class="platform-card" data-reveal data-tilt-3d data-tilt-max="4">
-            <span class="border-beam-ring" aria-hidden="true"></span>
+          <article class="platform-card" data-reveal>
             <div>
               <div class="platform-card__icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
@@ -808,7 +804,7 @@
             <a class="platform-card__link" href="https://www.qurhealth.com/builtforhealthcare">Learn More <svg class="m-arrow" viewBox="0 0 14 14" aria-hidden="true"><path class="m-arrow__stem" d="M2 7h9"/><path class="m-arrow__head" d="M7.5 3.5L11 7l-3.5 3.5"/></svg></a>
           </article>
 
-          <article class="platform-card" data-reveal style="--reveal-delay: 40ms" data-tilt-3d data-tilt-max="4">
+          <article class="platform-card" data-reveal style="--reveal-delay: 40ms">
             <div>
               <div class="platform-card__icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8M8 7l4 4 4-4M4 17h16M6 21h12"/></svg>
@@ -819,7 +815,7 @@
             <a class="platform-card__link" href="https://www.qurhealth.com/usesexistingknowledge">Learn More <svg class="m-arrow" viewBox="0 0 14 14" aria-hidden="true"><path class="m-arrow__stem" d="M2 7h9"/><path class="m-arrow__head" d="M7.5 3.5L11 7l-3.5 3.5"/></svg></a>
           </article>
 
-          <article class="platform-card" data-reveal style="--reveal-delay: 80ms" data-tilt-3d data-tilt-max="4">
+          <article class="platform-card" data-reveal style="--reveal-delay: 80ms">
             <div>
               <div class="platform-card__icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 12h6M12 9v6"/></svg>
@@ -830,7 +826,7 @@
             <a class="platform-card__link" href="https://www.qurhealth.com/deterministicengine">Learn More <svg class="m-arrow" viewBox="0 0 14 14" aria-hidden="true"><path class="m-arrow__stem" d="M2 7h9"/><path class="m-arrow__head" d="M7.5 3.5L11 7l-3.5 3.5"/></svg></a>
           </article>
 
-          <article class="platform-card" data-reveal style="--reveal-delay: 120ms" data-tilt-3d data-tilt-max="4">
+          <article class="platform-card" data-reveal style="--reveal-delay: 120ms">
             <div>
               <div class="platform-card__icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></svg>
@@ -841,7 +837,7 @@
             <a class="platform-card__link" href="https://www.qurhealth.com/customworkflows">Learn More <svg class="m-arrow" viewBox="0 0 14 14" aria-hidden="true"><path class="m-arrow__stem" d="M2 7h9"/><path class="m-arrow__head" d="M7.5 3.5L11 7l-3.5 3.5"/></svg></a>
           </article>
 
-          <article class="platform-card" data-reveal style="--reveal-delay: 160ms" data-tilt-3d data-tilt-max="4">
+          <article class="platform-card" data-reveal style="--reveal-delay: 160ms">
             <div>
               <div class="platform-card__icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 20h12M8 20v-8h8v8M12 4v8"/><circle cx="12" cy="4" r="2"/></svg>
@@ -852,7 +848,7 @@
             <a class="platform-card__link" href="https://www.qurhealth.com/clinicalandnon-clincialskills">Learn More <svg class="m-arrow" viewBox="0 0 14 14" aria-hidden="true"><path class="m-arrow__stem" d="M2 7h9"/><path class="m-arrow__head" d="M7.5 3.5L11 7l-3.5 3.5"/></svg></a>
           </article>
 
-          <article class="platform-card" data-reveal style="--reveal-delay: 200ms" data-tilt-3d data-tilt-max="4">
+          <article class="platform-card" data-reveal style="--reveal-delay: 200ms">
             <div>
               <div class="platform-card__icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 2v20M5 8c0-2 2-3 4-3h6c2 0 4 1 4 3M7 12h10"/><circle cx="12" cy="18" r="3"/></svg>
@@ -863,7 +859,7 @@
             <a class="platform-card__link" href="https://www.qurhealth.com/voicecapabilities">Learn More <svg class="m-arrow" viewBox="0 0 14 14" aria-hidden="true"><path class="m-arrow__stem" d="M2 7h9"/><path class="m-arrow__head" d="M7.5 3.5L11 7l-3.5 3.5"/></svg></a>
           </article>
 
-          <article class="platform-card" data-reveal style="--reveal-delay: 240ms" data-tilt-3d data-tilt-max="4">
+          <article class="platform-card" data-reveal style="--reveal-delay: 240ms">
             <div>
               <div class="platform-card__icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3"/></svg>
@@ -874,7 +870,7 @@
             <a class="platform-card__link" href="https://www.qurhealth.com/omnichannel">Learn More <svg class="m-arrow" viewBox="0 0 14 14" aria-hidden="true"><path class="m-arrow__stem" d="M2 7h9"/><path class="m-arrow__head" d="M7.5 3.5L11 7l-3.5 3.5"/></svg></a>
           </article>
 
-          <article class="platform-card" data-reveal style="--reveal-delay: 280ms" data-tilt-3d data-tilt-max="4">
+          <article class="platform-card" data-reveal style="--reveal-delay: 280ms">
             <div>
               <div class="platform-card__icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 4v-4H4z"/><path d="M16 8h4a2 2 0 0 1 2 2v6l-4-3"/></svg>
@@ -940,8 +936,7 @@
          ==================================================================== -->
     <section class="section section--alt" id="section-cta" aria-labelledby="cta-heading">
       <div class="container">
-        <div class="final-cta__card" data-reveal data-tilt-3d data-tilt-max="3">
-          <span class="border-beam-ring" aria-hidden="true"></span>
+        <div class="final-cta__card" data-reveal>
           <div class="final-cta__avatar">
             <img src="/assets/brand/sheela.webp" alt="sheela" width="148" height="148" loading="lazy">
           </div>
@@ -1037,7 +1032,6 @@
 
   <!-- Optional Read-Aloud Voice Agent Utility -->
   <aside id="voice-agent-root" aria-label="Sheela Voice Reader utility"></aside>
-  <div class="cursor-aura" id="cursor-aura" aria-hidden="true"></div>
 
   <script src="/js/config.js"></script>
   <script type="module" src="/js/main.js"></script>

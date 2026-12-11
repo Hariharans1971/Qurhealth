@@ -252,49 +252,28 @@ try {
     await page.waitForTimeout(150);
   });
 
-  // 3D Neural Voice Sphere & Adaptive Dark/Light Header check
-  await check('desktop: 3D neural sphere renders pixels & adaptive header transitions', async () => {
-    const sphereCheck = await page.evaluate(() => {
-      const canvas = document.getElementById('hero-3d-canvas');
-      if (!canvas) return { ok: false, reason: 'Missing #hero-3d-canvas' };
-      const rect = canvas.getBoundingClientRect();
-      const ctx = canvas.getContext('2d');
-      const img = ctx.getImageData(0, 0, Math.min(canvas.width, 400), Math.min(canvas.height, 300)).data;
-      let nonEmpty = 0;
-      for (let i = 3; i < img.length; i += 4) {
-        if (img[i] > 0) nonEmpty++;
-      }
+  // Hero explainer showcase, clean white header & compliance band placement
+  await check('desktop: hero explainer showcase & compliance band placement', async () => {
+    const heroCheck = await page.evaluate(() => {
       const header = document.getElementById('site-header');
-      const stage = document.querySelector('.hero-3d-stage')?.getBoundingClientRect();
-      const orbImg = document.querySelector('#hero-sheela-orb img[src="/assets/brand/sheela.webp"]');
-      const orbBox = orbImg?.getBoundingClientRect();
+      const hero = document.getElementById('section-hero');
+      const video = document.querySelector('#section-hero .hero__showcase video[data-ambient-video]');
+      const vBox = video?.getBoundingClientRect();
       const progress = document.getElementById('scroll-progress');
-      const centeredOk = Boolean(
-        stage && orbBox && orbBox.width >= 60 &&
-        Math.abs((orbBox.left + orbBox.width / 2) - (stage.left + stage.width / 2)) < 16 &&
-        Math.abs((orbBox.top + orbBox.height / 2) - (stage.top + stage.height / 2)) < 16
-      );
+      const headerBg = header ? getComputedStyle(header).backgroundColor : '';
+      const heroBg = hero ? getComputedStyle(hero).backgroundColor : '';
       return {
-        ok: rect.width > 200 && rect.height > 150 && nonEmpty > 40 && centeredOk && Boolean(progress),
-        width: Math.round(rect.width),
-        height: Math.round(rect.height),
-        nonEmpty,
-        centeredOk,
+        ok: Boolean(vBox && vBox.width > 300 && vBox.height > 180 && video.getAttribute('src') && progress),
+        width: Math.round(vBox?.width || 0),
+        height: Math.round(vBox?.height || 0),
+        src: video?.getAttribute('src') || '',
         hasProgress: Boolean(progress),
-        initialTheme: header?.getAttribute('data-header-theme')
+        headerBg,
+        heroBg
       };
     });
-    assert.ok(sphereCheck.ok, `Hero 3D canvas or Sheela orb failed: ${JSON.stringify(sphereCheck)}`);
-    assert.equal(sphereCheck.initialTheme, 'dark', 'Header should start dark over Obsidian hero');
-
-    await page.locator('#section-trust').scrollIntoViewIfNeeded();
-    await page.waitForTimeout(250);
-    const scrolledTheme = await page.locator('#site-header').getAttribute('data-header-theme');
-    assert.equal(scrolledTheme, 'light', 'Header should switch to light over Porcelain sections');
-
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-    await page.waitForTimeout(200);
-    assert.equal(await page.locator('#site-header').getAttribute('data-header-theme'), 'dark');
+    assert.ok(heroCheck.ok, `Hero explainer video or scroll progress failed: ${JSON.stringify(heroCheck)}`);
+    assert.equal(heroCheck.heroBg, 'rgb(255, 255, 255)', 'Hero should use pure white medical background');
 
     const placementOk = await page.evaluate(() => {
       const comp = document.getElementById('section-compliance')?.getBoundingClientRect();
