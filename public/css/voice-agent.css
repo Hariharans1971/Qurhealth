@@ -39,7 +39,7 @@
 }
 
 .voice-fab.is-speaking {
-  box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.35), var(--shadow-lg);
+  box-shadow: 0 0 0 3px rgba(124, 61, 24, 0.35), var(--shadow-lg);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -145,7 +145,7 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background-color: #F8FAFC;
+  background-color: var(--base-200);
   border: 1.5px solid var(--color-brand);
   object-fit: contain;
   padding: 2px;

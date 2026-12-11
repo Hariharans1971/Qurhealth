@@ -69,7 +69,7 @@
   position: relative;
   overflow: hidden;
   background-color: #FFFFFF;
-  background-image: radial-gradient(ellipse 85% 65% at 55% 0%, #EFF6FF 0%, #FFFFFF 70%);
+  background-image: radial-gradient(ellipse 85% 65% at 55% 0%, #F7EFE6 0%, #FFFFFF 72%);
   color: var(--base-content);
   padding-block: clamp(48px, 6.5vw, 96px);
   border-bottom: 1px solid var(--base-300);
@@ -224,7 +224,7 @@
 }
 
 .wh-word {
-  color: #475569;
+  color: #635247;
   transition: color 180ms var(--m-ease);
 }
 
@@ -533,7 +533,7 @@
   font-weight: 800;
   line-height: 1.02;
   font-variant-numeric: tabular-nums;
-  color: #38BDF8;
+  color: #E2B58A;
 }
 
 .why__experience span {
@@ -1101,7 +1101,7 @@
 @media (hover: hover) and (pointer: fine) {
   .platform-card:hover {
     background-color: var(--color-dark-surface-hover);
-    border-color: #38BDF8;
+    border-color: #E2B58A;
     transform: translateY(-2px);
     transition-duration: var(--m-in);
   }
@@ -1114,8 +1114,8 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-sm);
-  background-color: rgba(56, 189, 248, 0.14);
-  color: #38BDF8;
+  background-color: rgba(217, 169, 126, 0.15);
+  color: #E2B58A;
   margin-bottom: 18px;
 }
 
@@ -1141,7 +1141,7 @@
   margin-top: 16px;
   font-size: var(--text-sm);
   font-weight: 700;
-  color: #38BDF8;
+  color: #E2B58A;
   text-decoration: none;
 }
 
@@ -1221,7 +1221,7 @@
   min-height: 30px;
   padding: 4px 12px;
   border-radius: var(--radius-pill);
-  border: 1px solid #BAE6FD;
+  border: 1px solid #E2CFC0;
   background-color: var(--color-brand-tint);
   color: var(--color-brand);
   font-family: var(--font-body);
@@ -1278,9 +1278,9 @@
   gap: clamp(24px, 4vw, 48px);
   align-items: center;
   padding: clamp(30px, 4.5vw, 48px);
-  background: linear-gradient(135deg, #F0F9FF 0%, #FFFFFF 100%);
+  background: linear-gradient(135deg, #FAF3EC 0%, #FFFFFF 100%);
   color: var(--base-content);
-  border: 1px solid #BAE6FD;
+  border: 1px solid #E2CFC0;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
 }
@@ -1353,8 +1353,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .footer-social a:hover {
-    background-color: rgba(56, 189, 248, 0.16);
-    border-color: #38BDF8;
+    background-color: rgba(217, 169, 126, 0.18);
+    border-color: #E2B58A;
     transform: translateY(-2px);
     transition-duration: var(--m-in);
   }
@@ -1412,7 +1412,7 @@
   height: 18px;
   flex-shrink: 0;
   margin-top: 3px;
-  color: #38BDF8;
+  color: #E2B58A;
 }
 
 .footer-contact a {

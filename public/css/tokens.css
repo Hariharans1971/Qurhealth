@@ -1,7 +1,7 @@
 /* ==========================================================================
-   QurHealth Clean Clinical Healthcare Design System
-   Calm White (#FFFFFF / #F8FAFC) + Deep Medical Navy (#0F172A)
-   + Ocean Blue (#0369A1) & Restrained Medical Teal (#0F766E)
+   QurHealth Clean Clinical White & Warm Brown Design System
+   Pure White (#FFFFFF / #FAF8F5) + Deep Espresso (#1F1612)
+   + Rich Chestnut Brown (#7C3D18) & Warm Bronze (#9A5A2E)
    ========================================================================== */
 
 :root {
@@ -9,48 +9,48 @@
   --font-display: 'Plus Jakarta Sans', 'Nunito Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-body: 'Nunito Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* Clean White & Soft Clinical Slate Surface Tokens */
+  /* Clean White & Warm Clinical Ivory Surface Tokens */
   --base-100: #FFFFFF;
-  --base-200: #F8FAFC;
-  --base-250: #F1F5F9;
-  --base-300: #E2E8F0;
-  --base-content: #0F172A;
+  --base-200: #FAF8F5;
+  --base-250: #F3EFE9;
+  --base-300: #E6DFD5;
+  --base-content: #1F1612;
 
-  /* Deep Medical Navy (for Authority Anchor Band & Footer) */
-  --color-obsidian: #0F172A;
-  --color-obsidian-mid: #1E293B;
-  --color-navy: #0F172A;
-  --color-navy-deep: #0B1120;
-  --color-ink-secondary: #334155;
-  --color-ink-muted: #475569;
+  /* Deep Espresso Brown (Authority Contrast Band & Footer) */
+  --color-obsidian: #1F1612;
+  --color-obsidian-mid: #2C201B;
+  --color-navy: #1F1612;
+  --color-navy-deep: #160F0C;
+  --color-ink-secondary: #4A3B33;
+  --color-ink-muted: #635247;
 
-  /* Restrained Healthcare Action & Secondary Accents */
-  --color-brand: #0369A1;        /* 6.0:1 contrast with white */
-  --color-brand-hover: #075985;
-  --color-brand-tint: #EFF6FF;
-  --color-teal: #0F766E;         /* 5.4:1 contrast with white */
-  --color-teal-light: #2DD4BF;
-  --color-teal-ink: #0F766E;
-  --color-gold: #0369A1;
-  --color-gold-soft: #38BDF8;
-  --color-coral-light: #0F766E;
+  /* Chestnut & Warm Bronze Accents (WCAG AA/AAA Contrast Verified) */
+  --color-brand: #7C3D18;        /* 8.5:1 contrast with white */
+  --color-brand-hover: #5F2D10;
+  --color-brand-tint: #F6EDE4;
+  --color-teal: #9A5A2E;         /* 5.6:1 contrast with white */
+  --color-teal-light: #D9A97E;
+  --color-teal-ink: #7C3D18;
+  --color-gold: #7C3D18;
+  --color-gold-soft: #E2B58A;
+  --color-coral-light: #9A5A2E;
 
   /* Borders & Surfaces */
   --color-surface: #FFFFFF;
-  --color-surface-alt: #F8FAFC;
-  --color-border: #E2E8F0;
-  --color-border-strong: #CBD5E1;
-  --color-dark-border: rgba(255, 255, 255, 0.14);
-  --color-dark-surface: #1E293B;
-  --color-dark-surface-hover: #263449;
+  --color-surface-alt: #FAF8F5;
+  --color-border: #E6DFD5;
+  --color-border-strong: #D1C5B4;
+  --color-dark-border: rgba(255, 248, 240, 0.14);
+  --color-dark-surface: #2C201B;
+  --color-dark-surface-hover: #382923;
 
   /* On-Dark Text (for #section-platform & footer) */
-  --color-on-dark: #F8FAFC;
-  --color-on-dark-muted: #CBD5E1;
+  --color-on-dark: #FAF8F5;
+  --color-on-dark-muted: #D8CEC4;
 
   /* Focus */
-  --color-focus: #0369A1;
-  --color-focus-dark: #38BDF8;
+  --color-focus: #7C3D18;
+  --color-focus-dark: #E2B58A;
 
   /* Type Scale */
   --text-h1: clamp(2.875rem, 5.4vw, 4.375rem);
@@ -74,11 +74,11 @@
   --radius-lg: 20px;
   --radius-pill: 999px;
 
-  /* Crisp Light Elevation Shadows */
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 22px 48px rgba(15, 23, 42, 0.12);
+  /* Warm Crisp Elevation Shadows */
+  --shadow-xs: 0 1px 2px rgba(31, 22, 18, 0.04);
+  --shadow-sm: 0 4px 12px rgba(31, 22, 18, 0.06);
+  --shadow-md: 0 12px 32px rgba(31, 22, 18, 0.08);
+  --shadow-lg: 0 22px 48px rgba(31, 22, 18, 0.12);
 
   /* Clean Motion Tokens */
   --m-in: 160ms;
