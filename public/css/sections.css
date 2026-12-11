@@ -182,6 +182,12 @@
   animation: heroBlurRise 640ms var(--m-ease-enter) both;
 }
 
+.hero__title-accent {
+  font-style: italic;
+  font-weight: 700;
+  color: var(--color-gold-soft);
+}
+
 .hero__subtitle {
   margin-top: 18px;
   font-family: var(--font-body);
@@ -396,6 +402,70 @@ body[data-sheela-speaking="true"] .hero-3d-core__waves {
   border-radius: 50%;
   background-color: var(--color-gold);
   animation: dotBreathing 2.4s ease-in-out infinite;
+}
+
+/* Interactive Siri Orb Mode Strip (inspired by agentic telemetry controls) */
+.hero-orb-states {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.hero-orb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-ink-secondary);
+  font-family: var(--font-body);
+  font-size: 0.78125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color var(--m-out) var(--m-ease),
+    border-color var(--m-out) var(--m-ease),
+    color var(--m-out) var(--m-ease),
+    transform 160ms var(--ease-spring);
+}
+
+.hero-orb-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-ink-muted);
+  transition: background-color var(--m-out) var(--m-ease);
+}
+
+.hero-orb-pill.is-active {
+  background-color: rgba(192, 61, 40, 0.24);
+  border-color: var(--color-gold);
+  color: var(--color-gold-soft);
+}
+
+.hero-orb-pill.is-active .hero-orb-pill__dot {
+  background-color: var(--color-gold);
+  box-shadow: 0 0 8px rgba(243, 207, 160, 0.8);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-orb-pill:hover {
+    color: #FFFFFF;
+    background-color: rgba(255, 250, 244, 0.08);
+    transform: translateY(-1px);
+  }
 }
 
 @keyframes heroBlurRise {
@@ -1419,6 +1489,55 @@ body[data-sheela-speaking="true"] .hero-3d-core__waves {
   font-size: 1.0625rem;
   font-weight: 800;
   color: var(--base-content);
+}
+
+.feature-num {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--color-gold);
+}
+
+.usecase-card__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.usecase-card__bar .feature-num {
+  margin-left: 0;
+}
+
+.usecase-speak-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(243, 207, 160, 0.34);
+  background-color: rgba(243, 207, 160, 0.11);
+  color: var(--color-gold-soft);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color var(--m-out) var(--m-ease),
+    border-color var(--m-out) var(--m-ease),
+    transform 160ms var(--ease-spring);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .usecase-speak-btn:hover {
+    background-color: var(--color-brand);
+    border-color: var(--color-gold);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+  }
 }
 
 .trust__deployment {

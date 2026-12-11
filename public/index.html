@@ -202,7 +202,7 @@
       <div class="container container--wide hero__grid">
         <div class="hero__content">
           <div class="hero__title-mask">
-            <h1 class="hero__title" id="hero-heading">Meet Sheela</h1>
+            <h1 class="hero__title" id="hero-heading">Meet <em class="hero__title-accent">Sheela</em></h1>
           </div>
           <h2 class="hero__subtitle">QurHealth's Agentic AI Platform for Healthcare Workflow Automation</h2>
           <p class="hero__tagline">Human-like conversations, purpose-built for healthcare - reliable, compliant, and scalable by design.</p>
@@ -230,6 +230,13 @@
             <button type="button" class="media-toggle" id="hero-3d-toggle" aria-label="Pause 3D visualization" aria-pressed="false">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
             </button>
+          </div>
+
+          <div class="hero-orb-states" role="group" aria-label="Sheela agent modes">
+            <button type="button" class="hero-orb-pill is-active" data-orb-mode="idle" aria-pressed="true"><span class="hero-orb-pill__dot" aria-hidden="true"></span><span>Standby</span></button>
+            <button type="button" class="hero-orb-pill" data-orb-mode="speak" aria-pressed="false"><span class="hero-orb-pill__dot" aria-hidden="true"></span><span>Speak</span></button>
+            <button type="button" class="hero-orb-pill" data-orb-mode="rx" aria-pressed="false"><span class="hero-orb-pill__dot" aria-hidden="true"></span><span>Rx &amp; Receipt</span></button>
+            <button type="button" class="hero-orb-pill" data-orb-mode="compliance" aria-pressed="false"><span class="hero-orb-pill__dot" aria-hidden="true"></span><span>Compliance</span></button>
           </div>
         </div>
       </div>
@@ -428,6 +435,7 @@
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
                 </span>
                 <h3>Healthcare-First Design</h3>
+                <span class="feature-num" aria-hidden="true">01</span>
               </div>
               <p>Built specifically for real-world healthcare workflows—not generic chatbots</p>
             </div>
@@ -438,6 +446,7 @@
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
                 </span>
                 <h3>Deterministic AI Engine</h3>
+                <span class="feature-num" aria-hidden="true">02</span>
               </div>
               <p>Predictable, auditable, repeatable interactions</p>
             </div>
@@ -448,6 +457,7 @@
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
                 </span>
                 <h3>Human-Like Voice &amp; Machine-Level Reliability</h3>
+                <span class="feature-num" aria-hidden="true">03</span>
               </div>
               <p>Natural conversations without hallucinations</p>
             </div>
@@ -458,6 +468,7 @@
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/></svg>
                 </span>
                 <h3>Omni-Channel Engagement</h3>
+                <span class="feature-num" aria-hidden="true">04</span>
               </div>
               <p>Phone, SMS, Chat, Web, and Mobile</p>
             </div>
@@ -468,6 +479,7 @@
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
                 </span>
                 <h3>Compliance Built In</h3>
+                <span class="feature-num" aria-hidden="true">05</span>
               </div>
               <p>HIPAA, HITRUST-ready architecture from day one</p>
             </div>
@@ -889,19 +901,35 @@
 
         <div class="trust__usecases">
           <article class="usecase-card" id="topic-benefits" data-reveal>
+            <div class="usecase-card__bar">
+              <span class="feature-num">01</span>
+              <button type="button" class="usecase-speak-btn" data-speak-topic="benefits" aria-label="Listen to Benefits questions with Sheela">Listen</button>
+            </div>
             <p><strong>Benefits questions:</strong> Sheela explains benefits and verifies coverage, deductibles and out-of-pocket costs. For health plans and payers, it also supports claims status inquiries and prior authorization status checks.</p>
           </article>
 
           <article class="usecase-card" id="topic-eligibility" data-reveal style="--reveal-delay: 50ms">
+            <div class="usecase-card__bar">
+              <span class="feature-num">02</span>
+              <button type="button" class="usecase-speak-btn" data-speak-topic="eligibility" aria-label="Listen to Eligibility checks with Sheela">Listen</button>
+            </div>
             <p><strong>Eligibility checks:</strong> Sheela supports coverage verification before visits and a provider hotline for eligibility, prior authorization status and claim information.</p>
           </article>
 
           <article class="usecase-card" id="topic-followups" data-reveal style="--reveal-delay: 100ms">
+            <div class="usecase-card__bar">
+              <span class="feature-num">03</span>
+              <button type="button" class="usecase-speak-btn" data-speak-topic="followups" aria-label="Listen to Patient follow-ups with Sheela">Listen</button>
+            </div>
             <p><strong>Patient follow-ups:</strong> Sheela supports post-discharge check-ins to verify medication understanding, identify complications and schedule follow-up care. Chronic care workflows include regular check-ins to monitor symptoms and medication adherence, with escalation of concerns.</p>
           </article>
         </div>
 
         <div class="trust__deployment" id="topic-deployment" data-reveal>
+          <div class="usecase-card__bar">
+            <span class="feature-num">04</span>
+            <button type="button" class="usecase-speak-btn" data-speak-topic="deployment" aria-label="Listen to Deployment workflow with Sheela">Listen</button>
+          </div>
           <p>Workflows can be adapted to your clinical protocols, brand voice and organizational requirements, with your review and approval before deployment. Sheela connects with EHR, scheduling and other healthcare IT systems so workflows can pull and push data automatically. Deployment starts with a pilot population, followed by measurement and organization-wide scaling.</p>
         </div>
       </div>

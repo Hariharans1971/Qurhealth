@@ -229,6 +229,25 @@ export function initHero3D() {
     }
   });
 
+  const orbPills = [...document.querySelectorAll('.hero-orb-pill')];
+  for (const pill of orbPills) {
+    pill.addEventListener('click', () => {
+      const mode = pill.dataset.orbMode || 'idle';
+      for (const p of orbPills) {
+        const active = p === pill;
+        p.classList.toggle('is-active', active);
+        p.setAttribute('aria-pressed', String(active));
+      }
+      if (typeof window.__sheelaTrigger === 'function') {
+        if (mode === 'compliance') {
+          window.__sheelaTrigger('speak', 'compliance');
+        } else {
+          window.__sheelaTrigger(mode, 'overview');
+        }
+      }
+    });
+  }
+
   toggleBtn?.addEventListener('click', () => {
     isPaused = !isPaused;
     updateToggleUI();

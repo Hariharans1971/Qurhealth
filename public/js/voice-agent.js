@@ -297,6 +297,15 @@ Copay / Patient Responsibility: $30.00`;
     panel.classList.toggle('is-speaking', isSpeaking);
     document.body.dataset.sheelaSpeaking = String(isSpeaking);
 
+    document.querySelectorAll('.hero-orb-pill').forEach((pill) => {
+      const mode = pill.dataset.orbMode;
+      const shouldBeActive = isSpeaking
+        ? mode === (currentTopicId === 'compliance' ? 'compliance' : 'speak')
+        : mode === 'idle';
+      pill.classList.toggle('is-active', shouldBeActive);
+      pill.setAttribute('aria-pressed', String(shouldBeActive));
+    });
+
     if (!canSpeak()) {
       playBtn.disabled = true;
       pauseBtn.disabled = true;
@@ -763,6 +772,31 @@ Copay / Patient Responsibility: $30.00`;
         closeBtn.click();
       }
     }
+  });
+
+  window.__sheelaTrigger = (mode = 'speak', topicId = 'overview') => {
+    if (mode === 'idle') {
+      stopPlayback();
+      return;
+    }
+    setPanelOpen(true);
+    if (mode === 'rx') {
+      switchMode('rx');
+      return;
+    }
+    switchMode('audio');
+    stopPlayback();
+    loadTopicPreview(topicId || 'overview');
+    if (canSpeak()) {
+      startOrResumePlayback();
+    }
+  };
+
+  document.querySelectorAll('[data-speak-topic]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.speakTopic || 'overview';
+      window.__sheelaTrigger('topic', id);
+    });
   });
 
   window.addEventListener('beforeunload', () => {
