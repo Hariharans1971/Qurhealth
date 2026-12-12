@@ -1,15 +1,37 @@
 import { initNav } from './nav.js';
 import { initMedia } from './media.js';
+import { initHeroStage } from './hero-stage.js';
+import { initHeroPreview } from './hero-preview.js';
 import { initStakeholders } from './stakeholders.js';
 import { initWorkflows } from './workflows.js';
 import { initVoiceAgent } from './voice-agent.js';
 import { initPolish } from './polish.js';
+import { initMotion } from './motion.js';
+import { initSpatial3D } from './spatial-3d.js';
+import { initSpatial4D } from './spatial-4d.js';
+import { initAnimationsPro } from './animations-pro.js';
+import { initHealthcare3D } from './healthcare-3d.js';
+import { initUiMicro } from './ui-micro.js';
+import { initWowFx } from './wow-fx.js';
+import { initWebGLAndPhysics } from './webgl-shader.js';
+import { initEngagePro } from './engage-pro.js';
 
 document.documentElement.classList.remove('no-js');
 
 initNav();
 initMedia();
+initHeroStage();
+initHeroPreview();
 initStakeholders();
 initWorkflows();
 initVoiceAgent();
 initPolish();
+initMotion();
+initSpatial3D();
+initSpatial4D();
+initAnimationsPro();
+initHealthcare3D();
+initUiMicro();
+initWowFx();
+initWebGLAndPhysics();
+initEngagePro();

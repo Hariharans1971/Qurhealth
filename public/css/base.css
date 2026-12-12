@@ -9,14 +9,17 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 20px);
+  scroll-padding-top: calc(var(--header-h) + var(--space-lg));
+  overflow-x: clip;
+  font-synthesis: none;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
   font-family: var(--font-body);
   font-size: var(--text-body);
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--base-content);
   background-color: var(--base-100);
   -webkit-font-smoothing: antialiased;
@@ -47,25 +50,23 @@ a {
   text-underline-offset: 3px;
 }
 
-h1, h2 {
+h1, h2, h3, h4 {
   font-family: var(--font-display);
   color: var(--base-content);
   margin: 0;
   letter-spacing: -0.025em;
   text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 h3, h4 {
-  font-family: var(--font-body);
-  color: var(--base-content);
-  margin: 0;
   letter-spacing: -0.015em;
-  text-wrap: balance;
 }
 
 p {
   margin: 0;
-  max-width: 68ch;
+  max-width: 65ch;
   text-wrap: pretty;
 }
 
@@ -74,11 +75,11 @@ ul, ol {
   padding: 0;
 }
 
-/* Crisp instant keyboard focus ring (WCAG 2.2 AA) */
+/* Instant keyboard focus ring (WCAG 2.2 AA, zero fade transition) */
 :focus-visible {
   outline: 2.5px solid var(--color-focus);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: var(--space-2xs);
 }
 
 .section--dark :focus-visible,
@@ -91,18 +92,18 @@ ul, ol {
 .skip-link {
   position: absolute;
   left: -9999px;
-  top: 8px;
+  top: var(--space-xs);
   z-index: 200;
-  padding: 12px 18px;
-  background: var(--color-navy);
-  color: #FFFFFF;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-obsidian);
+  color: var(--color-on-dark);
   font-weight: 700;
   text-decoration: none;
   border-radius: var(--radius-sm);
 }
 
 .skip-link:focus {
-  left: 12px;
+  left: var(--space-sm);
 }
 
 .sr-only {
@@ -117,71 +118,91 @@ ul, ol {
   border: 0;
 }
 
-/* Containers & Section Rhythm */
+/* Unified Containers & Section Rhythm */
 .container {
   width: 100%;
   max-width: var(--container-max);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
 }
 
 .container--wide {
-  max-width: var(--container-wide);
+  max-width: var(--container-max);
 }
 
 .section {
   position: relative;
-  padding-block: var(--section-pad);
+  padding: var(--section-pad) 0;
   background-color: var(--base-100);
 }
 
 .section--alt {
-  background-color: var(--base-200);
+  background-color: var(--color-surface-alt);
 }
 
 .section--dark {
-  background-color: var(--color-navy);
+  background-color: var(--color-obsidian);
   color: var(--color-on-dark);
 }
 
 .section--dark h2,
 .section--dark h3 {
-  color: #FFFFFF;
+  color: var(--color-on-dark);
 }
 
-/* Scroll-Triggered Once Reveals (never hidden without JS or reduced motion) */
-html.js-reveal-ready [data-reveal] {
-  opacity: 0;
-  transform: translateY(18px) scale(0.985);
-  transition:
-    opacity 460ms var(--m-ease-enter) var(--reveal-delay, 0ms),
-    transform 460ms var(--m-ease-enter) var(--reveal-delay, 0ms);
-}
-
-html.js-reveal-ready [data-reveal].is-revealed {
+/* Visible by default; GSAP / IntersectionObserver smoothly enhances without hiding content */
+[data-reveal] {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
-/* Voice reading highlight */
-[data-voice-reading="true"] {
-  box-shadow: inset 4px 0 0 var(--color-teal);
+.js-reveal-ready [data-reveal] {
+  transition:
+    opacity 460ms var(--m-ease-enter),
+    transform 460ms var(--m-ease-enter);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
-/* Reduced motion */
+.js-reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Masked kinetic headline word wrappers (restored to clean text after entrance) */
+.split-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.split-word-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+@keyframes gentleFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-
-  html.js-reveal-ready [data-reveal] {
-    opacity: 1;
-    transform: none;
-  }
-
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }

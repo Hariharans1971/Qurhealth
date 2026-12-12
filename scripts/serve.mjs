@@ -2,10 +2,41 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { analyzeHealthcareDocument, answerHealthcareQuestion } from './healthcare-analyzer.mjs';
+import { answerHealthcareQuestion } from './healthcare-analyzer.mjs';
+
+const INTERNAL_SITE_ROUTES = new Set([
+  '/builtforhealthcare',
+  '/usesexistingknowledge',
+  '/deterministicengine',
+  '/customworkflows',
+  '/clinicalandnon-clincialskills',
+  '/voicecapabilities',
+  '/omnichannel',
+  '/multilingual',
+  '/healthplans-payers',
+  '/mcos',
+  '/msos',
+  '/acos',
+  '/providers',
+  '/homecareagencies',
+  '/publicsector',
+  '/healthcareworkflows',
+  '/webinar-replay',
+  '/about-us',
+  '/news',
+  '/blog',
+  '/contact-us',
+  '/login',
+  '/design-system',
+  '/design_system',
+  '/privacypolicy',
+  '/termsofuse'
+]);
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+const LENIS_DIST_DIR = path.join(ROOT_DIR, 'node_modules', 'lenis', 'dist');
+const GSAP_DIR = path.join(ROOT_DIR, 'node_modules', 'gsap');
 
 // Load optional .env without overwriting existing environment variables
 function loadEnvFile() {
@@ -31,6 +62,7 @@ const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.webp': 'image/webp',
   '.png': 'image/png',
@@ -184,24 +216,10 @@ async function handleApi(req, res, pathname) {
   }
 
   if (req.method === 'POST' && pathname === '/api/analyze-document') {
-    const body = await readJsonBody(req);
-    const result = analyzeHealthcareDocument(body.text, { docHint: body.docHint, filename: body.filename });
-    if (result.error) {
-      sendJson(res, 400, result);
-      return true;
-    }
-
-    const hfNote = await handleOptionalHF(
-      'You are a careful healthcare verification assistant. Summarize the extracted prescription or receipt fields in 2 calm sentences, reminding the user to verify details with their pharmacist or plan.',
-      JSON.stringify({ summary: result.summary, medications: result.medications, fields: result.fields })
-    );
-    if (hfNote) {
-      result.summary = hfNote;
-      result.spokenSummary = hfNote;
-      result.aiEnhanced = true;
-    }
-
-    sendJson(res, 200, result);
+    sendJson(res, 403, {
+      error: 'Document & PDF workflow automation is provisioned exclusively in QurHealth’s HITRUST-certified enterprise workspace. Request a demo at /contact-us.',
+      enterpriseOnly: true
+    });
     return true;
   }
 
@@ -213,10 +231,20 @@ async function handleApi(req, res, pathname) {
       return true;
     }
 
-    const local = answerHealthcareQuestion(message, body.documentContext || null);
+    if (/\b(pdf|upload|scan|ocr|receipt|document\s+analysis|extract\s+file)\b/i.test(message)) {
+      const gatedReply = 'Live document, PDF, and clinical record processing is part of QurHealth’s HITRUST-certified enterprise platform. Please request a guided demo on the Contact Us page to evaluate it with your workflows.';
+      sendJson(res, 200, {
+        reply: gatedReply,
+        spokenReply: gatedReply,
+        source: 'enterprise-gate'
+      });
+      return true;
+    }
+
+    const local = answerHealthcareQuestion(message, null);
     const hfReply = await handleOptionalHF(
-      'You are Sheela, QurHealth healthcare workflow assistant. Answer concisely (max 3 sentences), do not diagnose or prescribe, and cite only provided document context or QurHealth capabilities.',
-      `Question: ${message}\nDocument summary: ${body.documentContext?.summary || 'None'}`
+      'You are Sheela, QurHealth healthcare workflow assistant. Answer concisely (max 3 sentences), do not diagnose or prescribe, and explain only QurHealth capabilities, workflows, and compliance.',
+      `Question: ${message}`
     );
 
     const finalReply = hfReply || local.reply;
@@ -246,12 +274,38 @@ export function createStaticServer() {
       return;
     }
 
-    let relPath = pathname === '/' ? '/index.html' : pathname;
-    const resolved = path.resolve(PUBLIC_DIR, `.${relPath}`);
-    if (!resolved.startsWith(PUBLIC_DIR)) {
-      res.writeHead(403);
-      res.end('Forbidden');
-      return;
+    let resolved;
+    if (pathname.startsWith('/vendor/lenis/')) {
+      const sub = pathname.slice('/vendor/lenis/'.length);
+      resolved = path.resolve(LENIS_DIST_DIR, sub);
+      if (!resolved.startsWith(LENIS_DIST_DIR)) {
+        res.writeHead(403);
+        res.end('Forbidden');
+        return;
+      }
+    } else if (pathname.startsWith('/vendor/gsap/')) {
+      const sub = pathname.slice('/vendor/gsap/'.length);
+      resolved = path.resolve(GSAP_DIR, sub);
+      if (!resolved.startsWith(GSAP_DIR)) {
+        res.writeHead(403);
+        res.end('Forbidden');
+        return;
+      }
+    } else {
+      const normalizedRoute = pathname.replace(/\/+$/, '') || '/';
+      let relPath = normalizedRoute === '/'
+        ? '/index.html'
+        : normalizedRoute === '/design_system' || normalizedRoute === '/design-system'
+        ? '/design_system/index.html'
+        : INTERNAL_SITE_ROUTES.has(normalizedRoute)
+        ? '/site.html'
+        : pathname;
+      resolved = path.resolve(PUBLIC_DIR, `.${relPath}`);
+      if (!resolved.startsWith(PUBLIC_DIR)) {
+        res.writeHead(403);
+        res.end('Forbidden');
+        return;
+      }
     }
 
     if (!fs.existsSync(resolved) || fs.statSync(resolved).isDirectory()) {
@@ -285,11 +339,16 @@ export function createStaticServer() {
       return;
     }
 
-    res.writeHead(200, {
+    const noCacheExts = new Set(['.html', '.css', '.js', '.mjs']);
+    const headers = {
       'Content-Length': total,
       'Content-Type': contentType,
       'Accept-Ranges': 'bytes'
-    });
+    };
+    if (noCacheExts.has(ext)) {
+      headers['Cache-Control'] = 'no-cache, no-store, must-revalidate';
+    }
+    res.writeHead(200, headers);
     fs.createReadStream(resolved).pipe(res);
   });
 }

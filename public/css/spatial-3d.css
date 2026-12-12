@@ -1,0 +1,267 @@
+/* ==========================================================================
+   Spatial 3D, Framer Spring Physics & Figma Collaborative Motion Layer
+   - Loaded on index.html and site.html (all 25 pages)
+   - GPU-composited 3D transforms, opacity & Canvas only
+   - Explicit transition properties only · Fine-pointer hover gated · Reduced-motion safe
+   ========================================================================== */
+
+/* 1. True 3D Layered Depth (preserve-3d + Z-axis pop-out + specular glare) */
+.hero__showcase,
+.why__feature,
+.workflow-card,
+.platform-card,
+.usecase-card,
+.subpage-card,
+.final-cta__card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .why__feature .icon-3d,
+  .workflow-card .icon-3d,
+  .platform-card .icon-3d,
+  .subpage-card .subpage-card__num,
+  .usecase-card .feature-num {
+    transform: translateZ(0px);
+    transition: transform 280ms var(--ease-spring);
+  }
+
+  .why__feature:hover .icon-3d,
+  .workflow-card:hover .icon-3d,
+  .platform-card:hover .icon-3d {
+    transform: translateZ(26px) translateY(-3px) scale(1.08);
+  }
+
+  .subpage-card:hover .subpage-card__num,
+  .usecase-card:hover .feature-num {
+    transform: translateZ(18px) scale(1.05);
+  }
+
+  .platform-card:hover .bento-micro-pills,
+  .workflow-card:hover .workflow-card__title {
+    transform: translateZ(14px);
+  }
+
+  .bento-micro-pills,
+  .workflow-card__title {
+    transition: transform 280ms var(--ease-spring);
+  }
+}
+
+/* Dynamic 3D Specular Glass Glare Sheen */
+.spatial-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    var(--spot-light),
+    transparent 65%
+  );
+  transition: opacity 220ms var(--ease-out);
+}
+
+.platform-card .spatial-glare {
+  background: radial-gradient(
+    300px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    var(--spot-dark),
+    var(--spot-dark-secondary) 42%,
+    transparent 68%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .is-3d-hovered > .spatial-glare {
+    opacity: 1;
+  }
+}
+
+/* 2. 3D Neural Geodesic Constellation Canvas (Dark Platform Band & Subpage Hero) */
+.spatial-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+}
+
+.subpage-hero .spatial-3d-canvas {
+  opacity: 0.45;
+}
+
+/* 3. Figma-Style Collaborative Multiplayer Cursors */
+.figma-cursors-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.figma-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 2px;
+  will-change: transform;
+  opacity: 1;
+}
+
+.figma-cursor__arrow {
+  width: 15px;
+  height: 15px;
+  filter: drop-shadow(0 2px 4px var(--color-dark-well));
+}
+
+.figma-cursor__tag {
+  margin-top: 11px;
+  padding: 2px 8px;
+  border-radius: 4px 10px 10px 10px;
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--color-on-brand);
+  background-color: var(--color-brand);
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+}
+
+.figma-cursor--cobalt .figma-cursor__tag {
+  background-color: var(--color-cobalt);
+}
+
+.figma-cursor--mint .figma-cursor__tag {
+  background-color: var(--color-mint);
+  color: var(--color-obsidian);
+}
+
+/* 4. Figma-Style 4-Corner Selection Handles on Active Workflow Card */
+.workflow-card {
+  overflow: visible;
+}
+
+.workflow-card .figma-handle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background-color: var(--base-200);
+  border: 1.5px solid var(--color-brand);
+  border-radius: 1.5px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  transform: scale(0.75);
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 240ms var(--ease-spring);
+}
+
+.workflow-card.is-active .figma-handle {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.figma-handle--tl { top: -3.5px; left: -3.5px; }
+.figma-handle--tr { top: -3.5px; right: -3.5px; }
+.figma-handle--bl { bottom: -3.5px; left: -3.5px; }
+.figma-handle--br { bottom: -3.5px; right: -3.5px; }
+
+/* 5. Infinite 3D Rotating Wireframe Accent Rings (Workflows & Final CTA) */
+.section--workflows,
+#section-cta {
+  position: relative;
+  overflow: hidden;
+}
+
+.section--workflows > .container,
+#section-cta > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.spatial-3d-ring {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--beam-primary);
+  opacity: 0.32;
+  pointer-events: none;
+  z-index: 0;
+  transform-style: preserve-3d;
+  animation: infiniteRing3D 18s linear infinite;
+}
+
+.spatial-3d-ring--right {
+  top: -60px;
+  right: -50px;
+}
+
+.spatial-3d-ring--left {
+  bottom: -70px;
+  left: -60px;
+  border-color: var(--beam-secondary);
+  animation-direction: reverse;
+  animation-duration: 22s;
+}
+
+@keyframes infiniteRing3D {
+  0% { transform: perspective(600px) rotateX(62deg) rotateY(12deg) rotateZ(0deg); }
+  50% { transform: perspective(600px) rotateX(48deg) rotateY(-18deg) rotateZ(180deg); }
+  100% { transform: perspective(600px) rotateX(62deg) rotateY(12deg) rotateZ(360deg); }
+}
+
+/* 6. Framer-Style 3D Perspective Stage Wrapper on Cinema Video */
+#section-product-video .container {
+  perspective: 1200px;
+}
+
+/* 7. Framer-Style Spring Micro-Pop on Interactive Pills & Tabs */
+@media (hover: hover) and (pointer: fine) {
+  .showcase-tab:hover:not([aria-selected="true"]),
+  .stakeholders__tab:hover:not([aria-selected="true"]) {
+    transform: translateY(-1px);
+  }
+  .standard-chip:hover,
+  .compliance-badge:hover {
+    transform: translateY(-3px) scale(1.02);
+  }
+}
+
+/* Reduced motion & compact mobile guardrails */
+@media (max-width: 768px) {
+  .figma-cursors-layer,
+  .spatial-3d-ring {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spatial-3d-canvas,
+  .figma-cursors-layer,
+  .spatial-3d-ring,
+  .spatial-glare,
+  .figma-handle {
+    display: none !important;
+    animation: none !important;
+  }
+  .hero__showcase,
+  .why__feature,
+  .workflow-card,
+  .platform-card,
+  .usecase-card,
+  .subpage-card,
+  .final-cta__card {
+    transform-style: flat;
+  }
+}

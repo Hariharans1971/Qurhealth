@@ -444,7 +444,7 @@ export function answerHealthcareQuestion(question = '', docContext = null) {
   }
 
   return {
-    reply: 'I can help break down an uploaded prescription or medical receipt (try clicking Sample Prescription or Sample Receipt above), or answer questions about Sheela’s benefits, eligibility, patient follow-up, EHR integration, and HITRUST/SOC 2/HIPAA compliance.',
+    reply: 'I can answer questions about Sheela’s benefits verification, eligibility checks, post-discharge follow-ups, EHR integration, and HITRUST/SOC 2/HIPAA compliance. Request a guided demo on Contact Us to evaluate live document and PDF workflows.',
     source: 'qurhealth-knowledge'
   };
 }

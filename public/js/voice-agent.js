@@ -1,9 +1,8 @@
 /**
- * Sheela AI & Voice Agent Utility
+ * Sheela Voice & Guided Assistant Utility
  * 1. Page Read-Aloud: ElevenLabs API (/api/tts) with seamless browser SpeechSynthesis fallback
- * 2. Rx & Receipt Helper: Photo OCR (Tesseract lazy-loaded), text paste, or sample demo
- *    -> structured verification card + contextual Q&A + voice readout.
- * Reads ONLY existing public copy for page readout; informational demo only for Rx/Receipt.
+ * 2. Ask Sheela: Guided Q&A about Sheela's healthcare workflows, compliance, and EHR integration.
+ *    (Live document/PDF/clinical record processing is gated to Enterprise Demo — never given away free on the landing page.)
  */
 export function initVoiceAgent() {
   if (!window.QURHEALTH_CONFIG?.enableVoiceAssistant) return;
@@ -65,31 +64,35 @@ export function initVoiceAgent() {
     }
   ];
 
-  const SAMPLE_RX = `Pharmacy: Austin Community Pharmacy
-Date: 12/08/2026
-Prescriber: Dr. Elena Vance, MD
-Rx #884210: Metformin 500 mg — Take 1 tablet PO BID with meals (Qty: 60, Refills: 3)
-Rx #884211: Lisinopril 10 mg — Take 1 tablet PO QD in the morning (Qty: 30, Refills: 5)`;
-
-  const SAMPLE_RECEIPT = `Clinic: Hill Country Medical Associates
-Date: 12/09/2026
-Preventive Visit & Lab Panel: $240.00
-Atorvastatin 20 mg (30 tablets): $38.00
-Total Billed: $278.00
-Insurance Paid: -$228.00
-Deductible Applied: $20.00
-Copay / Patient Responsibility: $30.00`;
+  const ASK_PROMPTS = [
+    {
+      label: 'Benefits & Copay Checks',
+      question: 'How does Sheela handle member benefits questions and prior authorization?'
+    },
+    {
+      label: 'Pre-Visit Eligibility',
+      question: 'How does Sheela support eligibility checks and provider hotlines?'
+    },
+    {
+      label: 'Post-Discharge Follow-Ups',
+      question: 'How does Sheela manage post-discharge and chronic care follow-ups?'
+    },
+    {
+      label: 'HIPAA & HITRUST Security',
+      question: 'Is QurHealth HIPAA, HITRUST, and SOC 2 compliant?'
+    }
+  ];
 
   root.innerHTML = `
     <button type="button" class="voice-fab" id="voice-fab-btn" aria-expanded="false" aria-controls="voice-reader-panel">
       <img class="voice-fab__avatar" src="/assets/brand/sheela.webp" alt="" width="30" height="30" aria-hidden="true">
       <span class="voice-eq" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span>Sheela AI &amp; Voice</span>
+      <span>Ask Sheela &amp; Voice</span>
     </button>
 
     <div class="voice-panel" id="voice-reader-panel" role="dialog" aria-modal="false" aria-labelledby="voice-panel-heading" hidden>
       <div class="voice-panel__head">
-        <div class="voice-panel__title">
+        <div class="voice-panel__id">
           <img class="voice-panel__avatar" src="/assets/brand/sheela.webp" alt="" width="34" height="34" aria-hidden="true">
           <div>
             <strong id="voice-panel-heading">Sheela AI &amp; Voice</strong>
@@ -104,80 +107,92 @@ Copay / Patient Responsibility: $30.00`;
 
       <div class="voice-mode-tabs" role="tablist" aria-label="Assistant modes">
         <button type="button" class="voice-mode-tab" role="tab" id="mode-tab-audio" aria-controls="mode-pane-audio" aria-selected="true">Page Audio</button>
-        <button type="button" class="voice-mode-tab" role="tab" id="mode-tab-rx" aria-controls="mode-pane-rx" aria-selected="false">Rx &amp; Receipt AI</button>
+        <button type="button" class="voice-mode-tab" role="tab" id="mode-tab-ask" aria-controls="mode-pane-ask" aria-selected="false">Ask Sheela</button>
       </div>
 
       <div class="voice-panel__body">
-      <!-- TAB 1: PAGE AUDIO READER -->
-      <div class="voice-tab-pane" id="mode-pane-audio" role="tabpanel" aria-labelledby="mode-tab-audio">
-        <div class="voice-topics">
-          <span class="voice-topics__label">Select page section to read aloud</span>
-          <div class="voice-topic-pills" role="group" aria-label="Page sections">
-            ${TOPICS.map((t, idx) => `<button type="button" class="voice-pill" data-topic-id="${t.id}" aria-pressed="${idx === 0 ? 'true' : 'false'}">${t.label}</button>`).join('')}
+        <!-- TAB 1: PAGE AUDIO READER -->
+        <div class="voice-tab-pane" id="mode-pane-audio" role="tabpanel" aria-labelledby="mode-tab-audio">
+          <div class="voice-topics">
+            <span class="voice-topics__label">Select page section to read aloud</span>
+            <div class="voice-topic-pills" role="group" aria-label="Page sections">
+              ${TOPICS.map((t, idx) => `<button type="button" class="voice-pill" data-topic-id="${t.id}" aria-pressed="${idx === 0 ? 'true' : 'false'}">${t.label}</button>`).join('')}
+            </div>
           </div>
-        </div>
 
-        <div class="voice-caption" id="voice-caption" aria-live="polite"></div>
+          <div class="voice-caption" id="voice-caption" aria-live="polite"></div>
 
-        <div class="voice-controls">
-          <button type="button" class="btn btn--primary" id="voice-play-btn">Play</button>
-          <button type="button" class="btn btn--secondary" id="voice-pause-btn" disabled>Pause</button>
-          <button type="button" class="btn btn--secondary" id="voice-stop-btn" disabled>Stop</button>
-        </div>
-
-        <div class="voice-settings">
-          <label class="sr-only" for="voice-select">Voice</label>
-          <select class="voice-select" id="voice-select" aria-label="Select voice"></select>
-          <label class="sr-only" for="voice-rate">Playback speed</label>
-          <select class="voice-select" id="voice-rate" aria-label="Playback speed">
-            <option value="0.9">0.9x</option>
-            <option value="1" selected>1.0x</option>
-            <option value="1.15">1.15x</option>
-            <option value="1.25">1.25x</option>
-          </select>
-        </div>
-
-        <div class="voice-fallback" id="voice-fallback" hidden>
-          Audio playback is unavailable in this browser environment. Select any section pill above to jump directly to that section on the page.
-        </div>
-
-        <p class="voice-note">Reads existing public page content aloud via ElevenLabs when configured, or locally in your browser.</p>
-      </div>
-
-      <!-- TAB 2: HEALTHCARE RX & RECEIPT HELPER -->
-      <div class="voice-tab-pane" id="mode-pane-rx" role="tabpanel" aria-labelledby="mode-tab-rx" hidden>
-        <div class="rx-upload-zone">
-          <p>Upload a prescription label or medical receipt photo (.png, .jpg, .txt), or test a sample:</p>
-          <input type="file" id="rx-file-input" accept="image/*,.txt,.md" class="sr-only">
-          <div class="rx-upload-actions">
-            <button type="button" class="rx-mini-btn rx-mini-btn--primary" id="rx-upload-btn">Upload File / Photo</button>
-            <button type="button" class="rx-mini-btn" id="rx-sample-rx-btn">Sample Prescription</button>
-            <button type="button" class="rx-mini-btn" id="rx-sample-receipt-btn">Sample Receipt</button>
+          <div class="voice-controls">
+            <button type="button" class="btn btn--primary" id="voice-play-btn">Play</button>
+            <button type="button" class="btn btn--secondary" id="voice-pause-btn" disabled>Pause</button>
+            <button type="button" class="btn btn--secondary" id="voice-stop-btn" disabled>Stop</button>
           </div>
+
+          <div class="voice-settings">
+            <label class="sr-only" for="voice-select">Voice</label>
+            <select class="voice-select" id="voice-select" aria-label="Select voice"></select>
+            <label class="sr-only" for="voice-rate">Playback speed</label>
+            <select class="voice-select" id="voice-rate" aria-label="Playback speed">
+              <option value="0.9">0.9x</option>
+              <option value="1" selected>1.0x</option>
+              <option value="1.15">1.15x</option>
+              <option value="1.25">1.25x</option>
+            </select>
+          </div>
+
+          <div class="voice-fallback" id="voice-fallback" hidden>
+            Audio playback is unavailable in this browser environment. Select any section pill above to jump directly to that section on the page.
+          </div>
+
+          <p class="voice-note">Reads existing public page content aloud via ElevenLabs when configured, or locally in your browser.</p>
         </div>
 
-        <label class="sr-only" for="rx-raw-text">Extracted or pasted document text</label>
-        <textarea class="rx-textarea" id="rx-raw-text" placeholder="Scanned OCR text appears here so you can verify or edit before analyzing..."></textarea>
+        <!-- TAB 2: ASK SHEELA GUIDED WORKFLOW ASSISTANT -->
+        <div class="voice-tab-pane" id="mode-pane-ask" role="tabpanel" aria-labelledby="mode-tab-ask" hidden>
+          <div class="ask-orb-banner">
+            <div class="ask-orb-dot" aria-hidden="true"></div>
+            <div>
+              <strong>Ask Sheela About Healthcare Automation</strong>
+              <span>Guided product Q&amp;A · Deterministic guardrails</span>
+            </div>
+          </div>
 
-        <div class="rx-analyze-row">
-          <button type="button" class="btn btn--primary" id="rx-analyze-btn" style="flex:1;min-height:42px;padding:8px 14px;">Analyze Document</button>
-          <button type="button" class="btn btn--secondary" id="rx-speak-btn" disabled style="min-height:42px;padding:8px 14px;">Speak Summary</button>
+          <div class="ask-prompt-grid" role="group" aria-label="Quick workflow questions">
+            ${ASK_PROMPTS.map((item, i) => `<button type="button" class="ask-chip-btn" data-ask-idx="${i}">${item.label}</button>`).join('')}
+          </div>
+
+          <div class="task-actions-label">Quick site tasks</div>
+          <div class="task-actions-grid" role="group" aria-label="Floating agent quick tasks">
+            <button type="button" class="task-action-btn" data-agent-task="watch-video"><span>Watch Video</span><span aria-hidden="true">01</span></button>
+            <button type="button" class="task-action-btn" data-agent-task="sim-eligibility"><span>Run Preview</span><span aria-hidden="true">02</span></button>
+            <button type="button" class="task-action-btn" data-agent-task="view-providers"><span>For Providers</span><span aria-hidden="true">03</span></button>
+            <button type="button" class="task-action-btn" data-agent-task="book-demo"><span>Book Demo</span><span aria-hidden="true">04</span></button>
+          </div>
+
+          <div class="ask-chat-box">
+            <form class="ask-chat-form" id="ask-chat-form">
+              <label class="sr-only" for="ask-chat-input">Ask about Sheela capabilities, EHR integration, or compliance</label>
+              <input type="text" class="ask-chat-input" id="ask-chat-input" placeholder="Ask about benefits, eligibility, EHR, or compliance...">
+              ${SpeechRec ? '<button type="button" class="ask-mini-btn" id="ask-mic-btn" aria-label="Voice question">Mic</button>' : ''}
+              <button type="submit" class="ask-mini-btn ask-mini-btn--primary">Ask</button>
+            </form>
+            <div class="ask-chat-reply" id="ask-chat-reply" hidden aria-live="polite"></div>
+            <div class="ask-speak-row">
+              <button type="button" class="ask-mini-btn" id="ask-speak-reply-btn" hidden>Speak Answer</button>
+            </div>
+          </div>
+
+          <div class="ask-enterprise-card">
+            <strong>Enterprise Document &amp; PDF Workflow Solution</strong>
+            <p>Automated intake for live clinical PDFs, EOBs, prescriptions, and EHR workflows is provisioned inside QurHealth’s HITRUST-certified enterprise platform.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+              <a class="ask-enterprise-cta" href="/contact-us" style="margin-top:0;">Request Demo</a>
+              <a class="ask-enterprise-cta" href="/login" style="margin-top:0;">Enterprise Login</a>
+            </div>
+          </div>
+
+          <p class="voice-note">Informational product assistant only: do not enter patient PHI in this public preview.</p>
         </div>
-
-        <div id="rx-result-container" aria-live="polite"></div>
-
-        <div class="rx-chat-box">
-          <form class="rx-chat-form" id="rx-chat-form">
-            <label class="sr-only" for="rx-chat-input">Ask about your prescription, receipt, or Sheela</label>
-            <input type="text" class="rx-chat-input" id="rx-chat-input" placeholder="Ask about dosage, copay, or Sheela...">
-            ${SpeechRec ? '<button type="button" class="rx-mini-btn" id="rx-mic-btn" aria-label="Voice question">Mic</button>' : ''}
-            <button type="submit" class="rx-mini-btn rx-mini-btn--primary">Ask</button>
-          </form>
-          <div class="rx-chat-reply" id="rx-chat-reply" hidden></div>
-        </div>
-
-        <p class="voice-note">Informational verification aid only — not medical advice, diagnosis, or HIPAA-covered PHI processing. Do not upload sensitive personal records.</p>
-      </div>
       </div>
     </div>
   `;
@@ -190,9 +205,9 @@ Copay / Patient Responsibility: $30.00`;
 
   // Mode Tabs
   const modeAudioTab = document.getElementById('mode-tab-audio');
-  const modeRxTab = document.getElementById('mode-tab-rx');
+  const modeAskTab = document.getElementById('mode-tab-ask');
   const modeAudioPane = document.getElementById('mode-pane-audio');
-  const modeRxPane = document.getElementById('mode-pane-rx');
+  const modeAskPane = document.getElementById('mode-pane-ask');
 
   // Audio Controls
   const playBtn = document.getElementById('voice-play-btn');
@@ -204,19 +219,52 @@ Copay / Patient Responsibility: $30.00`;
   const fallbackEl = document.getElementById('voice-fallback');
   const topicBtns = [...root.querySelectorAll('[data-topic-id]')];
 
-  // Rx Controls
-  const rxFileInput = document.getElementById('rx-file-input');
-  const rxUploadBtn = document.getElementById('rx-upload-btn');
-  const rxSampleRxBtn = document.getElementById('rx-sample-rx-btn');
-  const rxSampleReceiptBtn = document.getElementById('rx-sample-receipt-btn');
-  const rxRawText = document.getElementById('rx-raw-text');
-  const rxAnalyzeBtn = document.getElementById('rx-analyze-btn');
-  const rxSpeakBtn = document.getElementById('rx-speak-btn');
-  const rxResultContainer = document.getElementById('rx-result-container');
-  const rxChatForm = document.getElementById('rx-chat-form');
-  const rxChatInput = document.getElementById('rx-chat-input');
-  const rxChatReply = document.getElementById('rx-chat-reply');
-  const rxMicBtn = document.getElementById('rx-mic-btn');
+  // Ask Sheela Controls
+  const askChipBtns = [...root.querySelectorAll('[data-ask-idx]')];
+  const taskBtns = [...root.querySelectorAll('[data-agent-task]')];
+  const askChatForm = document.getElementById('ask-chat-form');
+
+  taskBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const task = btn.dataset.agentTask;
+      if (task === 'watch-video') {
+        const sec = document.getElementById('section-product-video');
+        const vid = document.getElementById('cinema-video');
+        if (sec) {
+          sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          vid?.play?.().catch(() => {});
+        } else {
+          window.location.href = '/#section-product-video';
+        }
+      } else if (task === 'sim-eligibility') {
+        const hero = document.getElementById('section-hero');
+        const tabPreview = document.getElementById('hero-tab-preview');
+        const chip = document.querySelector('.hero-prompt-chip[data-scenario="eligibility"]');
+        if (hero && tabPreview) {
+          hero.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          tabPreview.click();
+          chip?.click();
+        } else {
+          window.location.href = '/#section-hero';
+        }
+      } else if (task === 'view-providers') {
+        const sec = document.getElementById('section-stakeholders');
+        const tab = document.getElementById('tab-providers');
+        if (sec && tab) {
+          sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          tab.click();
+        } else {
+          window.location.href = '/providers';
+        }
+      } else if (task === 'book-demo') {
+        window.location.href = '/contact-us';
+      }
+    });
+  });
+  const askChatInput = document.getElementById('ask-chat-input');
+  const askChatReply = document.getElementById('ask-chat-reply');
+  const askMicBtn = document.getElementById('ask-mic-btn');
+  const askSpeakReplyBtn = document.getElementById('ask-speak-reply-btn');
 
   let currentTopicId = TOPICS[0].id;
   let sentences = [];
@@ -227,9 +275,8 @@ Copay / Patient Responsibility: $30.00`;
   let elevenLabsAvailable = false;
   let currentAudio = null;
   let currentAudioUrl = null;
-  let lastAnalyzedDoc = null;
+  let lastReplyText = '';
 
-  // Check optional ElevenLabs / HF server readiness without errors if static-only
   fetch('/api/agent/status')
     .then((r) => (r.ok ? r.json() : null))
     .then((status) => {
@@ -248,13 +295,13 @@ Copay / Patient Responsibility: $30.00`;
   function switchMode(mode) {
     const isAudio = mode === 'audio';
     modeAudioTab.setAttribute('aria-selected', String(isAudio));
-    modeRxTab.setAttribute('aria-selected', String(!isAudio));
+    modeAskTab.setAttribute('aria-selected', String(!isAudio));
     modeAudioPane.hidden = !isAudio;
-    modeRxPane.hidden = isAudio;
+    modeAskPane.hidden = isAudio;
   }
 
   modeAudioTab.addEventListener('click', () => switchMode('audio'));
-  modeRxTab.addEventListener('click', () => switchMode('rx'));
+  modeAskTab.addEventListener('click', () => switchMode('ask'));
 
   function getTopicText(topicId) {
     const topic = TOPICS.find((t) => t.id === topicId) || TOPICS[0];
@@ -556,198 +603,81 @@ Copay / Patient Responsibility: $30.00`;
   });
 
   // ------------------------------------------------------------------------
-  // Rx & Receipt AI Helper Events
+  // Ask Sheela Guided Workflow Assistant Events
   // ------------------------------------------------------------------------
-  function escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
+  async function submitQuestion(message) {
+    const clean = String(message || '').trim();
+    if (!clean) return;
 
-  function renderRxResult(data) {
-    lastAnalyzedDoc = data;
-    rxSpeakBtn.disabled = !canSpeak() || !data?.spokenSummary;
+    askChatReply.hidden = false;
+    askChatReply.textContent = 'Checking QurHealth capabilities...';
+    askSpeakReplyBtn.hidden = true;
 
-    const medsHtml = (data.medications || []).length
-      ? `<ul class="rx-med-list">
-          ${data.medications
-            .map(
-              (m) => `<li class="rx-med-item">
-                <strong>${escapeHtml(m.name)} (${escapeHtml(m.dose)})</strong><br>
-                <span>Schedule: ${escapeHtml(m.schedule)}</span><br>
-                <span>Purpose: ${escapeHtml(m.purpose)}</span>
-              </li>`
-            )
-            .join('')}
-        </ul>`
-      : '';
-
-    const f = data.fields || {};
-    const billingCells = [
-      f.totalBilled ? { label: 'Total Billed', val: f.totalBilled } : null,
-      f.insurancePaid ? { label: 'Insurance Paid', val: f.insurancePaid } : null,
-      f.deductible ? { label: 'Deductible', val: f.deductible } : null,
-      f.copay ? { label: 'Copay / Out-of-Pocket', val: f.copay } : null
-    ].filter(Boolean);
-
-    const billingHtml = billingCells.length
-      ? `<div class="rx-billing-grid">
-          ${billingCells
-            .map((c) => `<div class="rx-billing-cell"><span>${escapeHtml(c.label)}</span><strong>${escapeHtml(c.val)}</strong></div>`)
-            .join('')}
-        </div>`
-      : '';
-
-    const verifyHtml = (data.verificationPrompts || []).length
-      ? `<ul class="rx-verify-list">
-          ${data.verificationPrompts.map((p) => `<li>${escapeHtml(p)}</li>`).join('')}
-        </ul>`
-      : '';
-
-    rxResultContainer.innerHTML = `
-      <div class="rx-result-card">
-        <div class="rx-result-head">
-          <span class="rx-type-tag">${escapeHtml(data.documentType)}</span>
-          <span>Confidence: <strong>${escapeHtml(data.confidence)}</strong></span>
-        </div>
-        <p>${escapeHtml(data.summary)}</p>
-        ${medsHtml}
-        ${billingHtml}
-        ${verifyHtml}
-      </div>
-    `;
-  }
-
-  async function runDocumentAnalysis(docHint = '') {
-    const text = rxRawText.value.trim();
-    if (!text) {
-      rxResultContainer.innerHTML = '<div class="voice-fallback">Upload a file or click a Sample button above first.</div>';
-      return;
-    }
-    rxAnalyzeBtn.disabled = true;
-    rxAnalyzeBtn.textContent = 'Analyzing...';
-    statusEl.textContent = 'Analyzing Rx & Receipt...';
-    try {
-      const resp = await fetch('/api/analyze-document', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text, docHint })
-      });
-      const data = await resp.json();
-      if (!resp.ok || data.error) {
-        rxResultContainer.innerHTML = `<div class="voice-fallback">${escapeHtml(data.error || 'Could not analyze document.')}</div>`;
-        statusEl.textContent = 'Check input';
-      } else {
-        renderRxResult(data);
-        statusEl.textContent = 'Verification complete';
-      }
-    } catch {
-      rxResultContainer.innerHTML = '<div class="voice-fallback">Local analyzer server unavailable. Start via npm run serve to analyze documents.</div>';
-      statusEl.textContent = 'Offline fallback';
-    } finally {
-      rxAnalyzeBtn.disabled = false;
-      rxAnalyzeBtn.textContent = 'Analyze Document';
-    }
-  }
-
-  rxUploadBtn.addEventListener('click', () => rxFileInput.click());
-
-  rxFileInput.addEventListener('change', async () => {
-    const file = rxFileInput.files?.[0];
-    if (!file) return;
-
-    if (file.type.startsWith('text/') || /\.(txt|md)$/i.test(file.name)) {
-      rxRawText.value = await file.text();
-      await runDocumentAnalysis();
+    // Gate document/PDF/Rx extraction requests to Enterprise Demo
+    if (/\b(pdf|upload|scan|ocr|receipt|document\s+analysis|extract\s+file)\b/i.test(clean)) {
+      lastReplyText =
+        'Live document, PDF, and clinical record processing is available inside QurHealth’s HITRUST-certified enterprise platform. Please request a guided demo at Contact Us to test your organization’s workflows.';
+      askChatReply.textContent = lastReplyText;
+      askSpeakReplyBtn.hidden = !canSpeak();
       return;
     }
 
-    if (file.type.startsWith('image/')) {
-      rxResultContainer.innerHTML = '<div class="voice-fallback">Scanning image text in browser (OCR)...</div>';
-      try {
-        if (!window.Tesseract) {
-          await new Promise((resolve, reject) => {
-            const s = document.createElement('script');
-            s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
-            s.onload = resolve;
-            s.onerror = reject;
-            document.head.appendChild(s);
-          });
-        }
-        const ocr = await window.Tesseract.recognize(file, 'eng');
-        const extracted = ocr?.data?.text?.trim() || '';
-        rxRawText.value = extracted;
-        if (extracted) {
-          await runDocumentAnalysis();
-        } else {
-          rxResultContainer.innerHTML = '<div class="voice-fallback">No readable text found in image. You can type or paste prescription/receipt details above.</div>';
-        }
-      } catch {
-        rxResultContainer.innerHTML = '<div class="voice-fallback">Browser OCR could not load (check network). Paste text above or use the Sample buttons to test.</div>';
-      }
-    }
-  });
-
-  rxSampleRxBtn.addEventListener('click', () => {
-    rxRawText.value = SAMPLE_RX;
-    runDocumentAnalysis('prescription');
-  });
-
-  rxSampleReceiptBtn.addEventListener('click', () => {
-    rxRawText.value = SAMPLE_RECEIPT;
-    runDocumentAnalysis('receipt');
-  });
-
-  rxAnalyzeBtn.addEventListener('click', () => runDocumentAnalysis());
-
-  rxSpeakBtn.addEventListener('click', () => {
-    if (lastAnalyzedDoc?.spokenSummary) {
-      speakText(lastAnalyzedDoc.spokenSummary);
-    }
-  });
-
-  rxChatForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const message = rxChatInput.value.trim();
-    if (!message) return;
-    rxChatReply.hidden = false;
-    rxChatReply.textContent = 'Checking...';
     try {
       const resp = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, documentContext: lastAnalyzedDoc })
+        body: JSON.stringify({ message: clean })
       });
       const data = await resp.json();
-      rxChatReply.textContent = data.reply || 'No response available.';
-      if (data.spokenReply && canSpeak()) {
-        speakText(data.spokenReply);
-      }
+      lastReplyText = data.reply || 'No response available.';
+      askChatReply.textContent = lastReplyText;
+      askSpeakReplyBtn.hidden = !canSpeak();
     } catch {
-      rxChatReply.textContent = 'Assistant API unavailable. Run via npm run serve to chat with Sheela.';
+      lastReplyText =
+        'Sheela automates member benefits questions, pre-visit eligibility checks, and post-discharge follow-ups with deterministic guardrails across Voice, SMS, Web, and Mobile.';
+      askChatReply.textContent = lastReplyText;
+      askSpeakReplyBtn.hidden = !canSpeak();
+    }
+  }
+
+  askChipBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = ASK_PROMPTS[Number(btn.dataset.askIdx)];
+      if (!item) return;
+      askChatInput.value = item.question;
+      submitQuestion(item.question);
+    });
+  });
+
+  askChatForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    submitQuestion(askChatInput.value);
+  });
+
+  askSpeakReplyBtn.addEventListener('click', () => {
+    if (lastReplyText && canSpeak()) {
+      speakText(lastReplyText);
     }
   });
 
-  if (rxMicBtn && SpeechRec) {
-    rxMicBtn.addEventListener('click', () => {
+  if (askMicBtn && SpeechRec) {
+    askMicBtn.addEventListener('click', () => {
       try {
         const rec = new SpeechRec();
         rec.lang = 'en-US';
         rec.interimResults = false;
-        rxMicBtn.textContent = 'Listening...';
+        askMicBtn.textContent = 'Listening...';
         rec.onresult = (evt) => {
           const transcript = evt.results?.[0]?.[0]?.transcript || '';
-          rxChatInput.value = transcript;
-          rxMicBtn.textContent = 'Mic';
-          if (transcript) rxChatForm.requestSubmit();
+          askChatInput.value = transcript;
+          askMicBtn.textContent = 'Mic';
+          if (transcript) submitQuestion(transcript);
         };
-        rec.onerror = () => { rxMicBtn.textContent = 'Mic'; };
-        rec.onend = () => { rxMicBtn.textContent = 'Mic'; };
+        rec.onerror = () => { askMicBtn.textContent = 'Mic'; };
+        rec.onend = () => { askMicBtn.textContent = 'Mic'; };
         rec.start();
       } catch {
-        rxMicBtn.textContent = 'Mic';
+        askMicBtn.textContent = 'Mic';
       }
     });
   }
@@ -771,8 +701,8 @@ Copay / Patient Responsibility: $30.00`;
       return;
     }
     setPanelOpen(true);
-    if (mode === 'rx') {
-      switchMode('rx');
+    if (mode === 'ask') {
+      switchMode('ask');
       return;
     }
     switchMode('audio');
@@ -802,6 +732,8 @@ Copay / Patient Responsibility: $30.00`;
     window.speechSynthesis.addEventListener?.('voiceschanged', populateVoices);
   }
 
-  loadTopicPreview(TOPICS[0].id);
+  if (TOPICS.length && document.querySelector(TOPICS[0].selector)) {
+    loadTopicPreview(TOPICS[0].id);
+  }
   syncUI();
 }

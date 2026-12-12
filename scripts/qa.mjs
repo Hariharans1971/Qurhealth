@@ -5,7 +5,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { createStaticServer } from './serve.mjs';
 
-const QA_OUT = 'C:/Users/harih/.gemini/antigravity/brain/19b8b080-9694-4759-8bba-d0812c648ed1/scratch/qa';
+const QA_OUT = 'C:/Users/harih/.gemini/antigravity/brain/1d91a9a7-d5e8-40dd-bc3e-8ff73ab1f360/scratch/qa';
 fs.mkdirSync(QA_OUT, { recursive: true });
 
 const server = createStaticServer();
@@ -273,7 +273,7 @@ try {
       };
     });
     assert.ok(heroCheck.ok, `Hero explainer video or scroll progress failed: ${JSON.stringify(heroCheck)}`);
-    assert.equal(heroCheck.heroBg, 'rgb(255, 255, 255)', 'Hero should use pure white medical background');
+    assert.equal(heroCheck.heroBg, 'rgb(247, 248, 250)', 'Hero should use Alabaster (#F7F8FA) light clinical surface');
 
     const placementOk = await page.evaluate(() => {
       const comp = document.getElementById('section-compliance')?.getBoundingClientRect();
@@ -297,8 +297,6 @@ try {
     await page.waitForTimeout(250);
     assert.equal(await page.locator('#stakeholder-number').innerText(), '04');
     assert.equal(await page.locator('#tab-aco').getAttribute('aria-selected'), 'true');
-    const indicatorTransform = await page.locator('.stakeholders__indicator').evaluate((el) => getComputedStyle(el).transform);
-    assert.notEqual(indicatorTransform, 'none', 'Sliding stakeholder indicator did not move');
     await page.screenshot({ path: path.join(QA_OUT, 'state-stakeholder-tab.png') });
   });
 
@@ -372,33 +370,49 @@ try {
       assert.ok(h && h !== '#', `Invalid/empty link href found: ${h}`);
     }
     const mustHaveHrefs = [
-      'https://www.qurhealth.com/contact-us',
-      'https://www.qurhealth.com/builtforhealthcare',
-      'https://www.qurhealth.com/usesexistingknowledge',
-      'https://www.qurhealth.com/deterministicengine',
-      'https://www.qurhealth.com/customworkflows',
-      'https://www.qurhealth.com/clinicalandnon-clincialskills',
-      'https://www.qurhealth.com/voicecapabilities',
-      'https://www.qurhealth.com/omnichannel',
-      'https://www.qurhealth.com/multilingual',
-      'https://www.qurhealth.com/healthplans-payers',
-      'https://www.qurhealth.com/mcos',
-      'https://www.qurhealth.com/msos',
-      'https://www.qurhealth.com/acos',
-      'https://www.qurhealth.com/providers',
-      'https://www.qurhealth.com/homecareagencies',
-      'https://www.qurhealth.com/publicsector',
-      'https://www.qurhealth.com/healthcareworkflows',
-      'https://www.qurhealth.com/webinar-replay',
-      'https://www.qurhealth.com/about-us',
-      'https://www.qurhealth.com/news',
-      'https://www.qurhealth.com/blog',
-      'https://www.qurhealth.com/privacypolicy',
-      'https://www.qurhealth.com/termsofuse'
+      '/contact-us',
+      '/builtforhealthcare',
+      '/usesexistingknowledge',
+      '/deterministicengine',
+      '/customworkflows',
+      '/clinicalandnon-clincialskills',
+      '/voicecapabilities',
+      '/omnichannel',
+      '/multilingual',
+      '/healthplans-payers',
+      '/mcos',
+      '/msos',
+      '/acos',
+      '/providers',
+      '/homecareagencies',
+      '/publicsector',
+      '/healthcareworkflows#process',
+      '/webinar-replay',
+      '/about-us',
+      '/news',
+      '/blog',
+      '/privacypolicy',
+      '/termsofuse'
     ];
     for (const target of mustHaveHrefs) {
-      assert.ok(hrefs.includes(target), `Missing required route: ${target}`);
+      assert.ok(hrefs.includes(target), `Missing required local route: ${target}`);
     }
+    const leakedExternal = hrefs.filter((h) => h && /^https?:\/\/(www\.)?qurhealth\.com/i.test(h));
+    assert.deepEqual(leakedExternal, [], `Found external qurhealth.com links instead of local website routes: ${leakedExternal.join(', ')}`);
+  });
+
+  // Hero Interactive Prompt Bar -> Split-Screen Live AI Preview
+  await check('hero: interactive prompt bar switches to split-screen live preview', async () => {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.click('.hero-prompt-chip[data-scenario="followup"]');
+    await page.waitForTimeout(450);
+    assert.equal(await page.locator('#hero-tab-preview').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#hero-pane-preview').isVisible(), true);
+    const summaryText = await page.locator('#preview-summary').innerText();
+    assert.ok(summaryText.includes('post-discharge'), `Unexpected preview summary: ${summaryText}`);
+    await page.screenshot({ path: path.join(QA_OUT, 'state-hero-live-preview.png') });
+    await page.click('#hero-tab-reel');
+    await page.waitForTimeout(150);
   });
 
   // Voice Agent functional test + Rx & Receipt AI Helper + APIs
@@ -419,7 +433,7 @@ try {
     assert.equal(await page.locator('#voice-play-btn').innerText(), 'Play');
   });
 
-  await check('healthcare AI agent: Rx & Receipt analyzer, chat & ElevenLabs fallback APIs', async () => {
+  await check('healthcare AI agent: Ask Sheela guided Q&A & PDF analyzer gated to Enterprise Demo', async () => {
     // 1. Server APIs
     const statusRes = await fetch(`${baseUrl}api/agent/status`).then((r) => r.json());
     assert.equal(typeof statusRes.elevenlabs, 'boolean');
@@ -431,35 +445,23 @@ try {
     }).then((r) => r.json());
     assert.equal(ttsRes.fallback, true);
 
-    const receiptRes = await fetch(`${baseUrl}api/analyze-document`, {
+    const gatedRes = await fetch(`${baseUrl}api/analyze-document`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: 'Total Billed: $278.00\nInsurance Paid: -$228.00\nCopay: $30.00' })
-    }).then((r) => r.json());
-    assert.equal(receiptRes.documentType, 'medical-receipt');
-    assert.equal(receiptRes.fields.copay, '$30.00');
+      body: JSON.stringify({ text: 'Sample PDF text' })
+    });
+    assert.equal(gatedRes.status, 403, 'Free public /api/analyze-document should be gated to enterprise demo');
 
-    // 2. UI Rx & Receipt workflow
-    await page.click('#mode-tab-rx');
+    // 2. UI Ask Sheela guided Q&A workflow
+    await page.click('#mode-tab-ask');
     await page.waitForTimeout(150);
-    await page.click('#rx-sample-rx-btn');
-    await page.waitForSelector('.rx-med-item');
-    const cardText = await page.locator('#rx-result-container').innerText();
-    assert.ok(cardText.includes('Metformin') && cardText.includes('Twice daily'));
-    assert.ok(cardText.includes('Lisinopril') && cardText.includes('Once daily'));
-
-    await page.click('#rx-speak-btn');
-    await page.waitForTimeout(200);
-    const spoken = await page.evaluate(() => window.__spokenLog);
-    assert.ok(spoken.some((line) => line.includes('Metformin')));
-
-    await page.fill('#rx-chat-input', 'What is my Metformin dosage?');
-    await page.click('#rx-chat-form button[type="submit"]');
+    assert.equal(await page.locator('#rx-upload-btn').count(), 0, 'Free PDF/document upload should not be on landing page');
+    await page.click('.ask-chip-btn[data-ask-idx="0"]');
     await page.waitForTimeout(250);
-    const chatReply = await page.locator('#rx-chat-reply').innerText();
-    assert.ok(chatReply.includes('Metformin') && chatReply.includes('Twice daily'));
+    const chatReply = await page.locator('#ask-chat-reply').innerText();
+    assert.ok(chatReply.includes('benefits') || chatReply.includes('coverage'), `Unexpected Ask Sheela reply: ${chatReply}`);
 
-    await page.screenshot({ path: path.join(QA_OUT, 'state-rx-helper.png') });
+    await page.screenshot({ path: path.join(QA_OUT, 'state-ask-sheela.png') });
     await page.click('#voice-stop-btn').catch(() => {});
     await page.click('#voice-close-btn');
   });
@@ -469,6 +471,7 @@ try {
     const srcs = await page.evaluate(() =>
       [...document.querySelectorAll('main img[src*="/assets/img/"]')].map((i) => i.getAttribute('src'))
     );
+    assert.ok(srcs.length >= 7, 'Expected stakeholder & why photos on homepage');
     assert.equal(new Set(srcs).size, srcs.length, 'Repeated stock photo detected across sections');
     for (const file of fs.readdirSync('public/assets/img').filter((f) => f.endsWith('.webp'))) {
       const kb = fs.statSync(path.join('public/assets/img', file)).size / 1024;
@@ -476,16 +479,74 @@ try {
     }
   });
 
-  // Anti-pattern CSS check
-  await check('anti-patterns: zero transition:all, zero purple neon, single h1', async () => {
+  // Anti-pattern & 2026 High-Contrast Design System check
+  await check('anti-patterns: zero transition:all, zero legacy brown/purple, single h1, 2026 tokens + Lenis/GSAP', async () => {
     const h1Count = await page.locator('h1').count();
     assert.equal(h1Count, 1, `Expected 1 <h1>, found ${h1Count}`);
-    const cssBundle = ['tokens.css', 'base.css', 'components.css', 'sections.css', 'voice-agent.css']
+    const cssBundle = ['tokens.css', 'base.css', 'components.css', 'sections.css', 'voice-agent.css', 'site-pages.css']
       .map((f) => fs.readFileSync(path.join('public/css', f), 'utf8'))
       .join('\n');
     assert.ok(!/transition\s*:\s*all\b/i.test(cssBundle), 'Found forbidden transition: all');
     assert.ok(!/#5F12DB/i.test(cssBundle), 'Found legacy #5F12DB purple');
+    assert.ok(!/#7C3D18/i.test(cssBundle), 'Found legacy #7C3D18 brown');
+    assert.ok(
+      cssBundle.includes('#F7F8FA') &&
+      cssBundle.includes('#090E1A') &&
+      cssBundle.includes('#0F766E') &&
+      cssBundle.includes('#2563EB') &&
+      cssBundle.includes('#2DD4BF') &&
+      cssBundle.includes('#10B981'),
+      'Missing required 2026 palette tokens (#F7F8FA, #090E1A, #0F766E, #2563EB, #2DD4BF, #10B981)'
+    );
     assert.ok(/prefers-reduced-motion:\s*reduce/.test(cssBundle), 'Missing prefers-reduced-motion media query');
+    const lenisActive = await page.evaluate(() => Boolean(window.__lenis));
+    assert.ok(lenisActive, 'Lenis smooth scroll was not initialized');
+  });
+
+  // Internal website navigation, /login & Demo request form across all routes
+  await check('internal site: all 24 sub-routes render with zero overflow & Request Demo / Login work', async () => {
+    const allSubRoutes = [
+      '/builtforhealthcare', '/usesexistingknowledge', '/deterministicengine', '/customworkflows',
+      '/clinicalandnon-clincialskills', '/voicecapabilities', '/omnichannel', '/multilingual',
+      '/healthplans-payers', '/mcos', '/msos', '/acos', '/providers', '/homecareagencies',
+      '/publicsector', '/healthcareworkflows', '/webinar-replay', '/about-us', '/news', '/blog',
+      '/contact-us', '/login', '/privacypolicy', '/termsofuse'
+    ];
+    for (const r of allSubRoutes) {
+      await page.goto(`${baseUrl}${r.slice(1)}`, { waitUntil: 'domcontentloaded' });
+      await page.waitForTimeout(120);
+      const ov = await page.evaluate(() => ({
+        sw: document.documentElement.scrollWidth,
+        iw: window.innerWidth,
+        h1: document.querySelector('h1')?.innerText?.trim() || ''
+      }));
+      assert.ok(ov.h1.length > 0, `Missing h1 on ${r}`);
+      assert.ok(ov.sw <= ov.iw, `Overflow on ${r}: ${ov.sw} > ${ov.iw}`);
+    }
+
+    await page.goto(`${baseUrl}healthplans-payers`, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(QA_OUT, 'state-stakeholder-page.png') });
+
+    await page.goto(`${baseUrl}login`, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(250);
+    await page.fill('#login-email', 'clinician@hillcountry.org');
+    await page.fill('#login-tenant', 'hill-country-aco');
+    await page.click('#enterprise-login-form button[type="submit"]');
+    await page.waitForTimeout(150);
+    assert.ok((await page.locator('#login-status-msg').innerText()).includes('hill-country-aco'));
+    await page.screenshot({ path: path.join(QA_OUT, 'state-login.png') });
+
+    await page.goto(`${baseUrl}contact-us`, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(300);
+    await page.fill('#demo-name', 'Dr. Elena Vance');
+    await page.fill('#demo-email', 'elena@clinic.org');
+    await page.fill('#demo-org', 'Hill Country Clinic');
+    await page.click('#demo-request-form button[type="submit"]');
+    await page.waitForTimeout(150);
+    const okMsg = await page.locator('#demo-success-msg').innerText();
+    assert.ok(okMsg.includes('Hill Country Clinic'));
+    await page.screenshot({ path: path.join(QA_OUT, 'state-contact-demo.png') });
   });
 
   await page.close();

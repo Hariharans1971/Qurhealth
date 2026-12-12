@@ -1,0 +1,236 @@
+/* ==========================================================================
+   Unified Obsidian Emerald, Warm Ivory & Molten Coral Liquid Glass Surfaces
+   - Tactile Film Grain · Apple Liquid Glass Refraction · WebGL Shader Stages
+   - 100% Unified Across ALL 26 Pages (Header, Body, Dark Anchors & Footer)
+   ========================================================================== */
+
+.spatial-4d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.95;
+}
+
+.ds-4d-stage {
+  position: relative;
+  height: 220px;
+  margin-top: var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: var(--color-obsidian);
+  border: 1px solid var(--color-dark-border);
+  overflow: hidden;
+}
+
+.ds-4d-badge {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 2;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-dark-surface);
+  border: 1px solid var(--color-mint-border);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--color-mint);
+}
+
+/* Refractive Specular Sheen */
+.holo-4d-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  background: linear-gradient(
+    var(--holo-angle, 125deg),
+    transparent 20%,
+    var(--spot-light) 44%,
+    var(--spot-light-secondary) 56%,
+    transparent 78%
+  );
+  transition: opacity 240ms var(--ease-out);
+}
+
+.platform-card .holo-4d-sheen,
+.hero-live-stage .holo-4d-sheen {
+  background: linear-gradient(
+    var(--holo-angle, 125deg),
+    transparent 20%,
+    var(--spot-dark) 44%,
+    var(--spot-dark-secondary) 56%,
+    transparent 78%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .is-holo-active > .holo-4d-sheen {
+    opacity: 1;
+  }
+}
+
+.trust__usecases,
+.platform__grid,
+.subpage-grid {
+  perspective: 1100px;
+}
+
+/* ==========================================================================
+   Warm Editorial Body, Apple Liquid Glass Cards & Deep Forest Obsidian Stages
+   ========================================================================== */
+
+body {
+  background-color: var(--base-100);
+  background-image:
+    radial-gradient(ellipse 60% 45% at 0% 18%, var(--spot-light-secondary), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 100% 62%, var(--spot-light), transparent 70%);
+  background-attachment: fixed;
+}
+
+/* Tactile Editorial Film-Grain Overlay (Subtle Human-Crafted Texture) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9980;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Apple Liquid Glass Optical Refraction on Elevated Cards */
+.hero__showcase,
+.hero-prompt-bar,
+.compliance-badge,
+.standard-chip,
+.why__feature,
+.workflow-card,
+.usecase-card,
+.subpage-card,
+.demo-form-card,
+.ds-swatch,
+.final-cta__card,
+.marquee-pill:not(.marquee-pill--dark) {
+  backdrop-filter: blur(22px) saturate(1.55);
+  -webkit-backdrop-filter: blur(22px) saturate(1.55);
+}
+
+/* Signature Unified Glacier-Aqua & Cobalt Hero (Homepage & All 25 Subpages) */
+#section-hero,
+.subpage-hero {
+  background-color: var(--base-100);
+  background-image:
+    radial-gradient(ellipse 72% 62% at 10% 0%, var(--spot-light-secondary), transparent 64%),
+    radial-gradient(ellipse 68% 60% at 90% 8%, var(--spot-light), transparent 60%),
+    radial-gradient(ellipse 50% 42% at 50% 100%, var(--spot-light-warm), transparent 66%),
+    linear-gradient(180deg, oklch(92.2% 0.042 228) 0%, oklch(94.8% 0.028 216) 100%);
+  border-bottom: 1px solid var(--color-border-strong);
+}
+
+/* Crisp Aqua-Sky Alternating Body Band (Homepage & All 25 Subpages) */
+#section-compliance,
+#section-why,
+#section-workflows,
+#section-cta,
+#subpage-root > .section.section--alt {
+  background-color: var(--color-surface-alt);
+  background-image:
+    radial-gradient(ellipse 58% 48% at 92% 0%, var(--spot-light), transparent 66%),
+    linear-gradient(180deg, oklch(91.4% 0.04 218) 0%, oklch(93.6% 0.032 222) 100%);
+  border-top: 1px solid var(--color-border-strong);
+  border-bottom: 1px solid var(--color-border-strong);
+}
+
+/* Luminous Glacier-Cyan Primary Body Band (Homepage & All 25 Subpages) */
+#section-beyond,
+#section-stakeholders,
+#section-trust,
+#subpage-root > .section:not(.section--alt):not(.section--dark) {
+  background-color: var(--base-100);
+  background-image:
+    radial-gradient(ellipse 52% 44% at 8% 15%, var(--spot-light-secondary), transparent 65%),
+    linear-gradient(180deg, oklch(94.8% 0.026 224) 0%, oklch(96.2% 0.02 218) 100%);
+}
+
+/* Deep Midnight Sapphire Anchors & Footer (Uniform Across All 26 Pages) */
+.section--dark,
+.site-footer,
+.subpage-panel-card,
+.demo-info-card,
+.hc-3d-stage {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-obsidian);
+  background-image:
+    radial-gradient(ellipse 70% 58% at 14% 0%, var(--spot-dark-secondary), transparent 60%),
+    radial-gradient(ellipse 62% 54% at 88% 92%, var(--spot-dark), transparent 58%),
+    linear-gradient(135deg, #06142E 0%, #0A2552 50%, #05263B 100%);
+}
+
+/* Animated Flowing Top Energy Beam on Footer */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-brand), var(--color-mint), var(--color-cyan), var(--color-brand));
+  background-size: 200% 100%;
+  animation: headerEnergyFlow 7s linear infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.site-footer > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.scroll-progress {
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-mint), var(--color-cyan), var(--color-coral-vivid));
+}
+
+.final-cta__card {
+  background-color: var(--base-200);
+  background-image:
+    radial-gradient(ellipse 55% 80% at 0% 50%, var(--spot-light-secondary), transparent 65%),
+    radial-gradient(ellipse 50% 80% at 100% 50%, var(--spot-light), transparent 65%);
+  border: 1.5px solid var(--color-brand-border);
+  box-shadow: var(--shadow-md);
+}
+
+/* Kinetic Display Typography Subtle Optical Response */
+h1, h2 {
+  transition: letter-spacing 260ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .why__feature:hover,
+  .workflow-card:hover,
+  .usecase-card:hover,
+  .subpage-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-brand);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spatial-4d-canvas,
+  .holo-4d-sheen,
+  .webgl-shader-canvas {
+    display: none !important;
+  }
+  .site-header::before,
+  .site-footer::before {
+    animation: none !important;
+  }
+}

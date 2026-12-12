@@ -1,3 +1,5 @@
+import { gsap } from '/vendor/gsap/index.js';
+
 export function initStakeholders() {
   const tablist = document.querySelector('.stakeholders__tablist');
   const indicator = tablist?.querySelector('.stakeholders__indicator');
@@ -10,26 +12,50 @@ export function initStakeholders() {
   if (!tabs.length || tabs.length !== panels.length) return;
 
   let activeIndex = 0;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function syncIndicator() {
     if (!indicator || !tablist) return;
     const activeTab = tabs[activeIndex];
     if (!activeTab) return;
     const x = activeTab.offsetLeft;
-    const y = activeTab.offsetTop;
     const w = activeTab.offsetWidth;
-    const h = activeTab.offsetHeight;
     indicator.style.width = `${w}px`;
-    indicator.style.height = `${h}px`;
-    indicator.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    indicator.style.transform = `translate3d(${x}px, 0, 0)`;
     indicator.classList.add('is-ready');
   }
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let activeTransition = null;
+  function animatePanel(panel, direction = 1) {
+    if (reducedMotion || !panel) return;
+    gsap.fromTo(
+      panel,
+      { opacity: 0.72, x: direction * 14 },
+      { opacity: 1, x: 0, duration: 0.28, ease: 'power3.out', clearProps: 'transform,opacity' }
+    );
 
-  function applyTabState(index, moveFocus) {
+    const points = panel.querySelectorAll('.stakeholders__points li');
+    if (points.length) {
+      gsap.fromTo(
+        points,
+        { opacity: 0.4, y: 6 },
+        { opacity: 1, y: 0, duration: 0.28, stagger: 0.04, ease: 'power3.out', clearProps: 'transform,opacity' }
+      );
+    }
+
+    const photoImg = panel.querySelector('.stakeholders__photo img');
+    if (photoImg) {
+      gsap.fromTo(
+        photoImg,
+        { scale: 1.035 },
+        { scale: 1, duration: 0.42, ease: 'power3.out', clearProps: 'transform' }
+      );
+    }
+  }
+
+  function applyTabState(index, moveFocus, animate = true) {
+    const prevIndex = activeIndex;
     activeIndex = (index + tabs.length) % tabs.length;
+    const direction = activeIndex >= prevIndex ? 1 : -1;
 
     tabs.forEach((tab, i) => {
       const selected = i === activeIndex;
@@ -40,53 +66,53 @@ export function initStakeholders() {
 
     if (counterEl) {
       counterEl.textContent = String(activeIndex + 1).padStart(2, '0');
+      if (animate && !reducedMotion) {
+        gsap.fromTo(
+          counterEl,
+          { y: direction * 9, opacity: 0.2 },
+          { y: 0, opacity: 1, duration: 0.24, ease: 'power3.out', clearProps: 'transform,opacity' }
+        );
+      }
+    }
+
+    const progressFill = document.getElementById('stakeholder-progress-fill');
+    if (progressFill) {
+      progressFill.style.setProperty('--stakeholder-progress', ((activeIndex + 1) / tabs.length).toFixed(4));
     }
 
     syncIndicator();
+
+    if (animate) {
+      animatePanel(panels[activeIndex], direction);
+      tabs[activeIndex].scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest', inline: 'nearest' });
+    }
 
     if (moveFocus) {
       tabs[activeIndex].focus();
     }
   }
 
-  function activateTab(index, moveFocus = false, useViewTransition = false) {
-    if (
-      useViewTransition &&
-      !reducedMotion &&
-      !activeTransition &&
-      typeof document.startViewTransition === 'function'
-    ) {
-      const vt = document.startViewTransition(() => applyTabState(index, moveFocus));
-      activeTransition = vt;
-      vt.finished.finally(() => {
-        if (activeTransition === vt) activeTransition = null;
-      });
-      return;
-    }
-    applyTabState(index, moveFocus);
-  }
-
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => activateTab(index, false, true));
+    tab.addEventListener('click', () => applyTabState(index, false, true));
     tab.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
         e.preventDefault();
-        activateTab(index + 1, true);
+        applyTabState(index + 1, true, true);
       } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
         e.preventDefault();
-        activateTab(index - 1, true);
+        applyTabState(index - 1, true, true);
       } else if (e.key === 'Home') {
         e.preventDefault();
-        activateTab(0, true);
+        applyTabState(0, true, true);
       } else if (e.key === 'End') {
         e.preventDefault();
-        activateTab(tabs.length - 1, true);
+        applyTabState(tabs.length - 1, true, true);
       }
     });
   });
 
-  prevBtn?.addEventListener('click', () => activateTab(activeIndex - 1, false));
-  nextBtn?.addEventListener('click', () => activateTab(activeIndex + 1, false));
+  prevBtn?.addEventListener('click', () => applyTabState(activeIndex - 1, false, true));
+  nextBtn?.addEventListener('click', () => applyTabState(activeIndex + 1, false, true));
 
   if (typeof ResizeObserver !== 'undefined' && tablist) {
     const ro = new ResizeObserver(() => syncIndicator());
@@ -95,5 +121,5 @@ export function initStakeholders() {
     window.addEventListener('resize', syncIndicator, { passive: true });
   }
 
-  activateTab(0, false);
+  applyTabState(0, false, false);
 }

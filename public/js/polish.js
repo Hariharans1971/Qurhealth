@@ -71,40 +71,48 @@ function initScrollReveals() {
 }
 
 function initExperienceCount() {
-  const el = document.getElementById('experience-count');
-  if (!el || typeof IntersectionObserver === 'undefined') return;
+  const counters = [...document.querySelectorAll('#experience-count, [data-countup]')];
+  if (!counters.length || typeof IntersectionObserver === 'undefined') return;
 
-  const target = 12;
-  let ran = false;
+  for (const el of counters) {
+    const isExp = el.id === 'experience-count';
+    const target = isExp ? 12 : Number(el.dataset.countup || 0);
+    const suffix = isExp ? '+' : (el.dataset.suffix || '');
+    const decimals = isExp ? 0 : Number(el.dataset.decimals || 0);
+    let ran = false;
 
-  const io = new IntersectionObserver(
-    (entries) => {
-      if (ran) return;
-      if (!entries.some((e) => e.isIntersecting)) return;
-      ran = true;
-      io.disconnect();
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (ran) return;
+        if (!entries.some((e) => e.isIntersecting)) return;
+        ran = true;
+        io.disconnect();
 
-      const duration = 850;
-      const start = performance.now();
-      const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+        const duration = 950;
+        const start = performance.now();
+        const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 
-      function step(now) {
-        const progress = Math.min(1, (now - start) / duration);
-        const value = Math.round(easeOut(progress) * target);
-        el.textContent = `${value}+`;
-        if (progress < 1) {
-          requestAnimationFrame(step);
-        } else {
-          el.textContent = `${target}+`;
+        function step(now) {
+          const progress = Math.min(1, (now - start) / duration);
+          const rawVal = easeOut(progress) * target;
+          const formatted = decimals > 0 ? rawVal.toFixed(decimals) : String(Math.round(rawVal));
+          el.textContent = `${formatted}${suffix}`;
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            const finalStr = decimals > 0 ? target.toFixed(decimals) : String(target);
+            el.textContent = `${finalStr}${suffix}`;
+            el.closest('.telemetry-pill')?.classList.add('is-counted');
+          }
         }
-      }
 
-      requestAnimationFrame(step);
-    },
-    { threshold: 0.4 }
-  );
+        requestAnimationFrame(step);
+      },
+      { threshold: 0.35 }
+    );
 
-  io.observe(el);
+    io.observe(el);
+  }
 }
 
 function initComplianceWordHighlight() {
