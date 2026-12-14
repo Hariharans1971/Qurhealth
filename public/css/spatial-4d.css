@@ -200,12 +200,14 @@ body::after {
 }
 
 .final-cta__card {
-  background-color: var(--base-200);
+  background-color: var(--color-obsidian);
   background-image:
-    radial-gradient(ellipse 55% 80% at 0% 50%, var(--spot-light-secondary), transparent 65%),
-    radial-gradient(ellipse 50% 80% at 100% 50%, var(--spot-light), transparent 65%);
-  border: 1.5px solid var(--color-brand-border);
-  box-shadow: var(--shadow-md);
+    radial-gradient(ellipse 55% 80% at 0% 50%, var(--spot-dark), transparent 65%),
+    radial-gradient(ellipse 50% 80% at 100% 50%, var(--spot-dark-secondary), transparent 65%),
+    linear-gradient(135deg, #0A3B42 0%, #0E555E 65%, #0A3B42 100%);
+  border: 1.5px solid var(--color-dark-border-strong);
+  color: var(--color-on-dark);
+  box-shadow: var(--shadow-dark);
 }
 
 /* Kinetic Display Typography Subtle Optical Response */
