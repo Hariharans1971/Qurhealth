@@ -1,10 +1,11 @@
 /* ==========================================================================
-   QurHealth Unified Clinical Design System (All 26 Pages)
-   - Harmonized 100% with the QurHealth Cerulean Blue → Clinical Teal Logo
-   - Clean Clinical Alabaster (#F7F8FA) & Crisp White (#FFFFFF) Light Surfaces
-   - Deep Clinical Navy (#090E1A / #0A1628) Anchor for Header, Showcases & Footer
-   - Disciplined Dual Brand Accent: Clinical Blue (#0B6FCE / #2563EB) + Clinical Teal (#0F766E / #2DD4BF)
-   - Semantic Clinical Emerald (#10B981) for live status & verified indicators
+   QurHealth Figma-Curated Healthcare Design System (All 26 Pages)
+   Palette: "Ocean Teal, Warm Alabaster, Fresh Mint & Coral Spark"
+   - Inspired by Figma Color Combinations for Modern Healthcare & Wellness
+   - 100% Unified Bright, Warm & Engaging Light Experience Across All Sections
+   - Primary: Deep Ocean Teal (#0D7377) + Vibrant Clinical Teal (#14A098)
+   - Warmth Accent: Soft Coral Spark (#E86A50) for human energy & live focus
+   - Grounded Anchor (Footer only): Deep Ocean Ink (#0D2B3E)
    ========================================================================== */
 
 :root {
@@ -14,97 +15,99 @@
   --font-heading: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Menlo, monospace;
 
-  /* Crisp Clinical Light Surfaces (Unified Neutral-Cool Ramp — No Baby-Blue Wash) */
-  --base-100: #F7F8FA;                            /* Clinical Alabaster Canvas */
-  --base-200: #FFFFFF;                            /* Pure Crisp White Card Surface */
-  --base-250: #F1F5F9;                            /* Subtle Slate-50 Hover Surface */
-  --base-300: #DCE5EF;                            /* Refined Structural Hairline */
-  --base-content: #0B172A;                        /* Deep Clinical Slate-Navy Ink (>= 15.6:1 AAA) */
+  /* Unified Warm Alabaster & Crisp White Light Surfaces (Zero Sterile/Sad Jumps) */
+  --base-100: #FAFBF9;                            /* Warm Alabaster Canvas (also harmonizes #F7F8FA) */
+  --base-200: #FFFFFF;                            /* Pure Crisp White Elevated Cards */
+  --base-250: #EEF6F4;                            /* Fresh Seafoam Hover Surface */
+  --base-300: #D7E6E2;                            /* Soft Mint-Slate Structural Hairline */
+  --base-content: #0D2B3E;                        /* Deep Ocean Teal Ink (>= 14.5:1 AAA) */
 
-  /* Deep Clinical Navy Anchor (Header, Walkthrough Stage, Platform Bento & Footer) */
-  --color-obsidian: #090E1A;                      /* Deep Clinical Navy Anchor */
-  --color-obsidian-mid: #111B2E;                  /* Elevated Clinical Navy Surface */
-  --color-navy: #090E1A;
-  --color-navy-deep: #060A13;
-  --color-ink-secondary: #334155;                 /* Crisp Slate-700 Body Copy (>= 9.8:1 AAA) */
-  --color-ink-muted: #5B6B82;                     /* Balanced Slate Muted Copy (>= 5.4:1 AA) */
+  /* Grounded Deep Ocean Anchor (Footer & Subtle Elevated Accents — Never Flat Black) */
+  --color-obsidian: #0D2B3E;                      /* Deep Ocean Teal Anchor */
+  --color-obsidian-mid: #143D52;                  /* Luminous Ocean Midtone */
+  --color-navy: #0D2B3E;
+  --color-navy-deep: #092030;
+  --color-ink-secondary: #3B5565;                 /* Warm Ocean-Slate Body Copy (>= 7.8:1 AAA) */
+  --color-ink-muted: #5A7484;                     /* Refined Muted Slate (>= 4.9:1 AA) */
 
-  /* Unified QurHealth Logo Accents: Clinical Blue + Clinical Teal */
-  --color-brand: #0B6FCE;                         /* QurHealth Clinical Blue CTA (>= 5.2:1 AA) */
-  --color-brand-hover: #0858A6;                   /* Deep Clinical Blue Hover */
-  --color-brand-tint: #EFF6FF;                    /* Soft Clinical Blue Tint */
-  --color-brand-border: #BFDBFE;                  /* Crisp Clinical Blue Border */
+  /* Figma Healthcare Primary & Secondary Accents */
+  --color-brand: #0D7377;                         /* Deep Ocean Teal Primary CTA (>= 5.4:1 AA) */
+  --color-brand-hover: #09585B;                   /* Richer Teal Hover */
+  --color-brand-tint: #E8F5F4;                    /* Soft Mint-Teal Tint */
+  --color-brand-border: #B3DDD9;                  /* Crisp Teal Border */
 
-  --color-cobalt: #0F766E;                        /* QurHealth Clinical Teal (>= 5.4:1 AA) */
-  --color-cobalt-hover: #0B5D57;
-  --color-cobalt-tint: #F0FDFA;
-  --color-cobalt-border: #99F6E4;
+  --color-cobalt: #14A098;                        /* Vibrant Clinical Teal Secondary */
+  --color-cobalt-hover: #0F807A;
+  --color-cobalt-tint: #ECF9F7;
+  --color-cobalt-border: #9EE0D8;
 
-  --color-emerald: #10B981;                       /* Clinical Verified Emerald */
+  --color-emerald: #10B981;                       /* Verified Clinical Emerald */
   --color-emerald-tint: #ECFDF5;
   --color-emerald-border: #A7F3D0;
 
-  /* Dark-Surface Accents (Strictly on Deep Clinical Navy #090E1A) */
-  --color-mint: #2DD4BF;                          /* Clinical Mint-Teal on Dark (>= 10.8:1 AAA) */
-  --color-mint-tint: rgba(45, 212, 191, 0.14);
-  --color-mint-border: rgba(45, 212, 191, 0.36);
-  --color-cyan: #7DD3FC;                          /* Soft Clinical Sky on Dark (>= 11.4:1 AAA) */
-  --color-cyan-tint: rgba(37, 99, 235, 0.18);
-  --color-cyan-border: rgba(125, 211, 252, 0.36);
+  /* Fresh Mint & Soft Sky Accents (For Footer & Dark Micro-Widgets) */
+  --color-mint: #5EEAD4;                          /* Fresh Luminous Mint on Deep Ocean (>= 10.6:1 AAA) */
+  --color-mint-tint: rgba(94, 234, 212, 0.14);
+  --color-mint-border: rgba(94, 234, 212, 0.36);
+  --color-cyan: #99F6E4;                          /* Soft Seafoam Highlight */
+  --color-cyan-tint: rgba(20, 160, 152, 0.18);
+  --color-cyan-border: rgba(153, 246, 228, 0.38);
 
-  /* Primary CTA & Live Pulse Tokens (No Clashing Orange/Coral) */
+  /* Human Warmth Accent — Figma Coral Spark (Engaging, Warm, Never Cold) */
   --color-electric-yellow: var(--color-brand);
   --color-electric-yellow-hover: var(--color-brand-hover);
-  --color-coral-vivid: #10B981;                   /* Unified Live Clinical Emerald Pulse */
+  --color-coral-vivid: #E86A50;                   /* Warm Healthcare Coral Spark */
+  --color-coral-tint: #FFF1ED;                    /* Soft Peach-Coral Wash */
+  --color-coral-border: #FBC7BC;
   --color-pulse-green: #10B981;
 
   /* Semantic Text on Colored & Dark Surfaces */
   --color-on-brand: #FFFFFF;
   --color-on-yellow: #FFFFFF;
-  --color-on-mint: #090E1A;                       /* Deep Navy Ink on Mint (>= 10.8:1 AAA) */
-  --color-on-dark: #F8FAFC;
-  --color-on-dark-muted: #CBD5E1;
-  --color-on-dark-subtle: #94A3B8;
+  --color-on-mint: #0D2B3E;                       /* Deep Ocean Ink on Mint (>= 10.6:1 AAA) */
+  --color-on-dark: #F8FCFB;
+  --color-on-dark-muted: #CBE0E3;
+  --color-on-dark-subtle: #94B4BC;
 
-  /* Compatibility Aliases (All Mapped to Unified Blue/Teal Ramp) */
+  /* Compatibility Aliases (All Mapped to Figma Ocean Teal + Coral System) */
   --color-lime: var(--color-mint);
   --color-turquoise: var(--color-cobalt);
-  --color-sky: #2563EB;
+  --color-sky: var(--color-cobalt);
   --color-sky-strong: var(--color-cyan);
-  --color-amber: var(--color-brand);
-  --color-amber-soft: var(--color-brand-tint);
-  --color-amber-ink: var(--color-brand);
-  --color-teal: var(--color-cobalt);
+  --color-amber: var(--color-coral-vivid);
+  --color-amber-soft: var(--color-coral-tint);
+  --color-amber-ink: var(--color-coral-vivid);
+  --color-teal: var(--color-brand);
   --color-teal-light: var(--color-mint);
-  --color-teal-ink: var(--color-cobalt);
-  --color-gold: var(--color-mint);
-  --color-gold-soft: var(--color-mint);
-  --color-coral-light: var(--color-cobalt);
+  --color-teal-ink: var(--color-brand);
+  --color-gold: var(--color-coral-vivid);
+  --color-gold-soft: var(--color-coral-tint);
+  --color-coral-light: var(--color-coral-vivid);
 
-  /* Clean Clinical Surfaces & Subtle Hairline Borders */
+  /* Clean Unified Surfaces & Soft Hairline Borders */
   --color-surface: #FFFFFF;
-  --color-surface-alt: #EFF4F9;                   /* Calm Alternating Clinical Band */
-  --color-surface-soft: #F7F8FA;
-  --color-header-bg: rgba(9, 14, 26, 0.94);       /* Deep Clinical Navy Header */
-  --color-border: #E2E8F0;                        /* Clean Neutral Slate Border */
-  --color-border-strong: #CBD5E1;                 /* Interactive Control Border */
-  --color-dark-border: rgba(148, 163, 184, 0.2);
-  --color-dark-border-strong: rgba(148, 163, 184, 0.34);
-  --color-dark-surface: rgba(17, 27, 46, 0.88);
-  --color-dark-surface-hover: rgba(24, 38, 64, 0.94);
-  --color-dark-well: rgba(6, 10, 19, 0.86);
+  --color-surface-alt: #EDF5F3;                   /* Soft Restorative Mint-Mist Alternating Band */
+  --color-surface-soft: #FAFBF9;
+  --color-header-bg: rgba(255, 255, 255, 0.94);   /* Crisp Frosted White Header */
+  --color-border: #DFECE9;                        /* Clean Mint-Slate Hairline */
+  --color-border-strong: #C5DDD7;                 /* Interactive Control Border */
+  --color-dark-border: rgba(153, 246, 228, 0.2);
+  --color-dark-border-strong: rgba(153, 246, 228, 0.36);
+  --color-dark-surface: rgba(20, 61, 82, 0.88);
+  --color-dark-surface-hover: rgba(26, 76, 100, 0.94);
+  --color-dark-well: rgba(9, 32, 48, 0.88);
 
-  /* Restrained, Unified Clinical Blue & Teal Glow Tokens */
-  --spot-light: rgba(11, 111, 206, 0.08);
-  --spot-light-secondary: rgba(15, 118, 110, 0.08);
-  --spot-light-warm: rgba(45, 212, 191, 0.07);
-  --spot-dark: rgba(45, 212, 191, 0.16);
-  --spot-dark-secondary: rgba(11, 111, 206, 0.2);
-  --beam-primary: rgba(11, 111, 206, 0.65);
-  --beam-secondary: rgba(15, 118, 110, 0.55);
-  --beam-dark-primary: rgba(45, 212, 191, 0.72);
-  --beam-dark-secondary: rgba(125, 211, 252, 0.58);
-  --glow-mint: rgba(45, 212, 191, 0.35);
+  /* Warm, Restrained Ambient Glows */
+  --spot-light: rgba(13, 115, 119, 0.08);
+  --spot-light-secondary: rgba(20, 160, 152, 0.08);
+  --spot-light-warm: rgba(232, 106, 80, 0.07);
+  --spot-dark: rgba(94, 234, 212, 0.14);
+  --spot-dark-secondary: rgba(20, 160, 152, 0.18);
+  --beam-primary: rgba(13, 115, 119, 0.58);
+  --beam-secondary: rgba(232, 106, 80, 0.48);
+  --beam-dark-primary: rgba(94, 234, 212, 0.72);
+  --beam-dark-secondary: rgba(232, 106, 80, 0.55);
+  --glow-mint: rgba(13, 115, 119, 0.28);
 
   /* Focus */
   --color-focus: var(--color-brand);
@@ -145,15 +148,15 @@
   --radius-lg: 22px;
   --radius-pill: 9999px;
 
-  /* Clean Clinical Elevation Shadows */
-  --shadow-xs: 0 1px 3px rgba(11, 23, 42, 0.05), 0 1px 2px rgba(11, 23, 42, 0.03);
-  --shadow-sm: 0 4px 14px rgba(11, 23, 42, 0.06), 0 1px 3px rgba(11, 23, 42, 0.04);
-  --shadow-md: 0 12px 28px rgba(11, 23, 42, 0.08), 0 2px 6px rgba(11, 23, 42, 0.04);
-  --shadow-lg: 0 20px 44px rgba(11, 23, 42, 0.12), 0 4px 12px rgba(11, 23, 42, 0.05);
-  --shadow-dark: 0 22px 48px rgba(4, 8, 16, 0.52), inset 0 1px 0 rgba(148, 163, 184, 0.12);
-  --shadow-neon: 0 8px 24px rgba(11, 111, 206, 0.28);
-  --shadow-ring-teal: 0 0 0 3px rgba(11, 111, 206, 0.22);
-  --shadow-ring-dark: 0 0 0 3px rgba(45, 212, 191, 0.36);
+  /* Airy, Warm Elevation Shadows */
+  --shadow-xs: 0 1px 3px rgba(13, 43, 62, 0.05), 0 1px 2px rgba(13, 43, 62, 0.03);
+  --shadow-sm: 0 6px 18px rgba(13, 43, 62, 0.06), 0 2px 4px rgba(13, 43, 62, 0.03);
+  --shadow-md: 0 14px 30px rgba(13, 43, 62, 0.08), 0 3px 8px rgba(13, 43, 62, 0.04);
+  --shadow-lg: 0 22px 48px rgba(13, 43, 62, 0.11), 0 4px 14px rgba(13, 43, 62, 0.05);
+  --shadow-dark: 0 20px 44px rgba(9, 32, 48, 0.32), inset 0 1px 0 rgba(153, 246, 228, 0.14);
+  --shadow-neon: 0 10px 26px rgba(13, 115, 119, 0.28);
+  --shadow-ring-teal: 0 0 0 3px rgba(13, 115, 119, 0.22);
+  --shadow-ring-dark: 0 0 0 3px rgba(94, 234, 212, 0.36);
 
   /* Motion Curves */
   --m-in: 180ms;
@@ -169,9 +172,9 @@
   --m-lift: -2px;
   --m-reveal-y: 20px;
 
-  /* Ambient Hero & Dark Section Gradient Stops */
-  --grad-hero: radial-gradient(64% 58% at 80% 10%, rgba(11, 111, 206, 0.07), transparent 62%),
-               radial-gradient(50% 50% at 12% 88%, rgba(15, 118, 110, 0.06), transparent 62%);
-  --grad-dark: radial-gradient(54% 48% at 86% 12%, rgba(45, 212, 191, 0.12), transparent 60%),
-               radial-gradient(50% 50% at 10% 88%, rgba(11, 111, 206, 0.16), transparent 60%);
+  /* Ambient Hero & Accent Gradients */
+  --grad-hero: radial-gradient(60% 56% at 84% 12%, rgba(20, 160, 152, 0.09), transparent 62%),
+               radial-gradient(50% 48% at 10% 88%, rgba(232, 106, 80, 0.07), transparent 62%);
+  --grad-dark: radial-gradient(54% 48% at 86% 12%, rgba(94, 234, 212, 0.14), transparent 60%),
+               radial-gradient(50% 50% at 10% 88%, rgba(20, 160, 152, 0.18), transparent 60%);
 }

@@ -125,7 +125,7 @@
     background-image: linear-gradient(135deg, var(--color-brand-hover) 0%, var(--color-cobalt) 100%);
     border-color: var(--color-brand-hover);
     color: var(--color-on-brand);
-    box-shadow: 0 14px 34px oklch(52% 0.22 254 / 0.44);
+    box-shadow: 0 14px 30px rgba(13, 115, 119, 0.34);
   }
   .section--dark .btn--primary:hover:not(:disabled),
   .demo-info-card .btn--primary:hover:not(:disabled),
@@ -205,18 +205,18 @@
   }
 }
 
-/* Rich Deep Royal Midnight Frosted Header (Unified Across All 26 Pages) */
+/* Crisp Frosted White Header (Unified Light Experience Across All 26 Pages) */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 80;
   height: var(--header-h);
   background-color: var(--color-header-bg);
-  background-image: linear-gradient(90deg, oklch(17.5% 0.068 256 / 0.96) 0%, oklch(22% 0.088 238 / 0.94) 50%, oklch(17.5% 0.068 256 / 0.96) 100%);
-  backdrop-filter: blur(20px) saturate(1.5);
-  -webkit-backdrop-filter: blur(20px) saturate(1.5);
-  border-bottom: 1px solid var(--color-dark-border);
-  box-shadow: var(--shadow-sm);
+  background-image: none;
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xs);
   transition:
     box-shadow 220ms var(--m-ease),
     border-color 220ms var(--m-ease);
@@ -229,9 +229,9 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--color-brand), var(--color-mint), var(--color-coral-vivid), var(--color-brand));
+  background: linear-gradient(90deg, var(--color-brand), var(--color-cobalt), var(--color-coral-vivid), var(--color-brand));
   background-size: 200% 100%;
-  animation: headerEnergyFlow 6s linear infinite;
+  animation: headerEnergyFlow 8s linear infinite;
   pointer-events: none;
   z-index: 3;
 }
@@ -242,8 +242,8 @@
 }
 
 .site-header.is-scrolled {
-  box-shadow: var(--shadow-md);
-  border-bottom-color: var(--color-dark-border-strong);
+  box-shadow: var(--shadow-sm);
+  border-bottom-color: var(--color-border-strong);
 }
 
 .site-header__inner {
@@ -329,7 +329,7 @@
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0;
-  color: var(--color-on-dark);
+  color: var(--base-content);
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
@@ -347,7 +347,7 @@
   bottom: var(--space-xs);
   height: 2px;
   border-radius: var(--space-3xs);
-  background-color: var(--color-mint);
+  background-color: var(--color-brand);
   opacity: 0;
   transform: scaleX(0);
   transform-origin: right center;
@@ -357,12 +357,12 @@
 }
 
 .nav-link[aria-current="page"] {
-  color: var(--color-mint);
+  color: var(--color-brand);
   font-weight: 700;
 }
 
 .mobile-menu-btn {
-  color: var(--color-on-dark);
+  color: var(--base-content);
 }
 
 .nav-link[aria-current="page"]::after {
@@ -382,7 +382,7 @@
 }
 
 .nav-trigger[aria-expanded="true"] {
-  color: var(--color-mint);
+  color: var(--color-brand);
 }
 
 .nav-trigger[aria-expanded="true"]::after,
@@ -402,8 +402,8 @@
 @media (hover: hover) and (pointer: fine) {
   .nav-link:hover,
   .nav-trigger:hover {
-    color: var(--color-mint);
-    background-color: var(--color-dark-surface-hover);
+    color: var(--color-brand);
+    background-color: var(--color-brand-tint);
   }
   .nav-link:hover::after,
   .nav-trigger:hover::after {

@@ -121,41 +121,45 @@ body::after {
   -webkit-backdrop-filter: blur(22px) saturate(1.55);
 }
 
-/* Signature Unified Clinical Hero (Homepage & All 25 Subpages) */
+/* Signature Unified Warm Alabaster & Seafoam Hero (Homepage & All 25 Subpages) */
 #section-hero,
 .subpage-hero {
   background-color: var(--base-100);
   background-image:
-    radial-gradient(ellipse 68% 58% at 12% 0%, var(--spot-light), transparent 64%),
-    radial-gradient(ellipse 60% 54% at 88% 8%, var(--spot-light-secondary), transparent 60%),
-    linear-gradient(180deg, #FFFFFF 0%, #F7F8FA 100%);
+    radial-gradient(ellipse 64% 54% at 12% 4%, var(--spot-light), transparent 62%),
+    radial-gradient(ellipse 56% 48% at 90% 10%, var(--spot-light-warm), transparent 58%),
+    linear-gradient(180deg, #FAFBF9 0%, #F4F9F7 100%);
   border-bottom: 1px solid var(--color-border);
 }
 
-/* Calm Alternating Clinical Band (Homepage & All 25 Subpages) */
+/* Soft Restorative Mint-Mist Alternating Band (Homepage & All 25 Subpages) */
 #section-compliance,
 #section-why,
 #section-workflows,
+#section-platform,
 #section-cta,
 #subpage-root > .section.section--alt {
   background-color: var(--color-surface-alt);
   background-image:
-    linear-gradient(180deg, #F1F5F9 0%, #F7F8FA 100%);
+    radial-gradient(ellipse 54% 46% at 88% 8%, var(--spot-light-secondary), transparent 64%),
+    linear-gradient(180deg, #EDF5F3 0%, #F4F9F7 100%);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
 }
 
-/* Crisp Clinical White Primary Band (Homepage & All 25 Subpages) */
+/* Warm Alabaster Primary Band (Homepage & All 25 Subpages) */
+#section-product-video,
 #section-beyond,
 #section-stakeholders,
 #section-trust,
 #subpage-root > .section:not(.section--alt):not(.section--dark) {
-  background-color: var(--base-200);
+  background-color: var(--base-100);
   background-image:
-    linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    radial-gradient(ellipse 52% 44% at 10% 12%, var(--spot-light-warm), transparent 64%),
+    linear-gradient(180deg, #FAFBF9 0%, #FFFFFF 100%);
 }
 
-/* Deep Clinical Navy Anchors & Footer (Uniform Across All 26 Pages) */
+/* Grounded Deep Ocean Teal Footer & Accent Panels */
 .section--dark,
 .site-footer,
 .subpage-panel-card,

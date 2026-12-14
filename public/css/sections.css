@@ -3816,3 +3816,265 @@
     height: 66px;
   }
 }
+
+
+/* ==========================================================================
+   Figma "Ocean Teal, Warm Alabaster, Fresh Mint & Coral Spark" Unification
+   Harmonizes Product Walkthrough (#section-product-video) & Platform (#section-platform)
+   into the bright, warm, engaging light experience (zero white-vs-black jarring jumps)
+   ========================================================================== */
+.section--cinema {
+  background-color: var(--base-100);
+  color: var(--base-content);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section--cinema .section-title {
+  color: var(--base-content);
+}
+
+.section--cinema .cinema__lead {
+  color: var(--color-ink-secondary);
+}
+
+.section--cinema .cinema-stage {
+  background-color: var(--base-200);
+  background-image:
+    radial-gradient(56% 52% at 14% 12%, rgba(20, 160, 152, 0.08), transparent 62%),
+    radial-gradient(48% 48% at 88% 82%, rgba(232, 106, 80, 0.07), transparent 60%);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+.section--cinema .cinema-walkthrough {
+  color: var(--base-content);
+}
+
+.section--cinema .cinema-wt__topbar {
+  background-color: var(--base-250);
+  border-color: var(--color-border);
+}
+
+.section--cinema .cinema-wt__brand {
+  color: var(--color-ink-secondary);
+}
+
+.section--cinema .cinema-wt__brand strong {
+  color: var(--base-content);
+}
+
+.section--cinema .cinema-wt__badges span {
+  color: var(--color-brand);
+  background-color: var(--base-200);
+  border-color: var(--color-brand-border);
+}
+
+.section--cinema .cinema-wt__voice-pane {
+  background-color: var(--base-100);
+  border-color: var(--color-border);
+}
+
+.section--cinema .cinema-wt__status {
+  background-color: var(--color-coral-tint);
+  border-color: var(--color-coral-border);
+  color: #B8422C;
+}
+
+.section--cinema .cinema-wt__dot {
+  background-color: var(--color-coral-vivid);
+  box-shadow: 0 0 10px rgba(232, 106, 80, 0.55);
+}
+
+.section--cinema .cinema-wt__orb img {
+  border-color: var(--color-brand);
+  background-color: var(--base-200);
+  box-shadow: 0 10px 26px rgba(13, 115, 119, 0.22);
+}
+
+.section--cinema .cinema-wt__ring {
+  border-color: rgba(13, 115, 119, 0.28);
+}
+
+.section--cinema .cinema-wt__ring--inner {
+  border-color: rgba(232, 106, 80, 0.34);
+}
+
+.section--cinema .cinema-wt__wave span {
+  background: linear-gradient(180deg, var(--color-cobalt), var(--color-brand));
+}
+
+.section--cinema .cinema-wt__caption {
+  color: var(--base-content);
+  font-weight: 500;
+}
+
+.section--cinema .cinema-wt__channels {
+  color: var(--color-ink-muted);
+}
+
+.section--cinema .cinema-wt__card {
+  background-color: var(--base-200);
+  border-color: var(--color-border);
+}
+
+.section--cinema .cinema-wt__card:hover {
+  border-color: var(--color-brand-border);
+  background-color: var(--base-250);
+}
+
+.section--cinema .cinema-wt__card.is-active {
+  border-color: var(--color-brand);
+  background-color: var(--color-brand-tint);
+  box-shadow: var(--shadow-sm);
+}
+
+.section--cinema .cinema-wt__num {
+  color: var(--color-brand);
+  background-color: var(--color-brand-tint);
+  border-color: var(--color-brand-border);
+}
+
+.section--cinema .cinema-wt__card.is-active .cinema-wt__num {
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
+  border-color: var(--color-brand);
+}
+
+.section--cinema .cinema-wt__card-copy small {
+  color: var(--color-brand);
+}
+
+.section--cinema .cinema-wt__card-copy strong {
+  color: var(--base-content);
+}
+
+.section--cinema .cinema-wt__card-copy span {
+  color: var(--color-ink-secondary);
+}
+
+.section--cinema .cinema-controls-bar {
+  background-color: var(--base-200);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.section--cinema .cinema-play-pill {
+  color: var(--base-content);
+}
+
+.section--cinema .cinema-progress {
+  background-color: var(--base-250);
+}
+
+.section--cinema .cinema-progress__fill {
+  background: linear-gradient(90deg, var(--color-brand), var(--color-coral-vivid));
+}
+
+.section--cinema .cinema-time {
+  color: var(--color-ink-secondary);
+}
+
+.section--cinema .cinema-chapter-btn {
+  background-color: var(--base-200);
+  border-color: var(--color-border);
+  color: var(--base-content);
+}
+
+.section--cinema .cinema-chapter-btn:hover {
+  border-color: var(--color-brand);
+  background-color: var(--base-250);
+}
+
+.section--cinema .cinema-chapter-btn.is-active {
+  background-color: var(--color-brand);
+  border-color: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+/* Unified Light Sheela Platform Section (#section-platform) */
+.section--platform {
+  background-color: var(--color-surface-alt);
+  color: var(--base-content);
+}
+
+.section--platform::before {
+  opacity: 0.28;
+}
+
+.section--platform .section-title {
+  color: var(--base-content);
+}
+
+.section--platform .section-subtitle,
+.section--platform .platform__lead {
+  color: var(--color-ink-secondary);
+}
+
+.section--platform .platform-pipeline,
+.section--platform .pipeline-bar {
+  background-color: var(--base-200);
+  border-color: var(--color-border);
+  color: var(--base-content);
+}
+
+.section--platform .platform-pipeline__step,
+.section--platform .pipeline-node {
+  color: var(--base-content);
+}
+
+.section--platform .platform-pipeline__step span,
+.section--platform .platform-pipeline__step small {
+  color: var(--color-ink-secondary);
+}
+
+.section--platform .marquee-pill--dark {
+  background-color: var(--base-200);
+  border-color: var(--color-border);
+  color: var(--base-content);
+  box-shadow: var(--shadow-xs);
+}
+
+.section--platform .marquee-pill--dark .marquee-pill__dot {
+  background-color: var(--color-coral-vivid);
+}
+
+.section--platform .platform-card {
+  background-color: var(--base-200);
+  border: 1px solid var(--color-border);
+  color: var(--base-content);
+  box-shadow: var(--shadow-sm);
+}
+
+.section--platform .platform-card:hover {
+  border-color: var(--color-brand);
+  background-color: var(--base-200);
+  box-shadow: var(--shadow-md);
+}
+
+.section--platform .platform-card h3 {
+  color: var(--base-content);
+}
+
+.section--platform .platform-card p {
+  color: var(--color-ink-secondary);
+}
+
+.section--platform .clinical-index--dark {
+  color: var(--color-brand);
+  background-color: var(--color-brand-tint);
+  border-color: var(--color-brand-border);
+}
+
+.section--platform .bento-micro-pills span {
+  background-color: var(--base-250);
+  border-color: var(--color-border);
+  color: var(--color-brand);
+}
+
+.section--platform .platform-card__link {
+  color: var(--color-brand);
+}
+
+.section--platform .platform-card__link:hover {
+  color: var(--color-brand-hover);
+}
