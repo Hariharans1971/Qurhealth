@@ -15,6 +15,7 @@ import { initUiMicro } from './ui-micro.js';
 import { initWowFx } from './wow-fx.js';
 import { initWebGLAndPhysics } from './webgl-shader.js';
 import { initEngagePro } from './engage-pro.js';
+import { initComplianceArc } from './compliance-arc.js';
 
 document.documentElement.classList.remove('no-js');
 
@@ -35,3 +36,4 @@ initUiMicro();
 initWowFx();
 initWebGLAndPhysics();
 initEngagePro();
+initComplianceArc();
