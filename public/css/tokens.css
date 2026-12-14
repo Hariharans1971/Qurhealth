@@ -1,11 +1,12 @@
 /* ==========================================================================
-   QurHealth Unified Figma Healthcare Color System (All 26 Pages)
-   Curated Combination: "Silk Mint, Deep Teal & Modern Hospital Blue"
-   - Primary Brand: Deep Teal (#0B8F7C) — clinical vitality, calm authority
-   - Secondary Brand: Modern Hospital Blue (#0E5E8A) — trust, enterprise precision
-   - Accent Highlight: Silky Mint (#49C5B6) — fresh, engaging, restorative
-   - Light Surfaces: Clinical Mint-White (#F8FCFB), Pure White (#FFFFFF), Pale Mint (#E6F7F4)
-   - Ink & Footer Anchor: Deep Clinical Ocean (#0B2938) — >= 14.8:1 AAA contrast
+   QurHealth High-Contrast Figma Healthcare Design System (All 26 Pages)
+   Palette: "Jewel Deep Teal, Warm Ivory-Sand, Seafoam-Sage & Energetic Coral"
+   - Rich figure-ground contrast: Pure White (#FFFFFF) cards pop cleanly off
+     Warm Ivory-Sand (#F5F2EB) and Soft Seafoam-Sage (#DFF0EC) canvases
+   - Unified Jewel Deep Teal (#0A3B42 → #0E555E) for Header, Walkthrough,
+     Platform Showcase, Final CTA & Footer (rich & vibrant, never flat black)
+   - Primary Brand: Deep Clinical Teal (#0A6C6B) + Vibrant Teal (#14968E)
+   - High-Contrast Focal Accent: Energetic Warm Coral (#E8593C)
    ========================================================================== */
 
 :root {
@@ -15,99 +16,100 @@
   --font-heading: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Menlo, monospace;
 
-  /* Unified Clinical Light Surfaces (Consistent Across Every Section & All 26 Pages) */
-  --base-100: #F8FCFB;                            /* Crisp Clinical Mint-White Canvas */
+  /* Rich Contrasting Light Surfaces (White Cards Pop Clearly — Zero Washed-Out White) */
+  --base-100: #F5F2EB;                            /* Warm Ivory-Sand Primary Canvas */
   --base-200: #FFFFFF;                            /* Pure Crisp White Elevated Cards */
-  --base-250: #E6F7F4;                            /* Pale Silk Mint Hover Surface */
-  --base-300: #CDE9E3;                            /* Clean Mint-Teal Structural Hairline */
-  --base-content: #0B2938;                        /* Deep Clinical Ocean Ink (>= 14.8:1 AAA) */
+  --base-250: #E8F4F1;                            /* Fresh Seafoam Hover Surface */
+  --base-300: #C8DFDA;                            /* Crisp Structural Hairline */
+  --base-content: #0A2E36;                        /* Deep Jewel-Teal Ink (>= 14.2:1 AAA) */
 
-  /* Grounded Deep Ocean Anchor (Footer & Dark Telemetry Accents) */
-  --color-obsidian: #0B2938;                      /* Deep Clinical Ocean */
-  --color-obsidian-mid: #0E435C;                  /* Modern Hospital Blue Midtone */
-  --color-navy: #0B2938;
-  --color-navy-deep: #071D29;
-  --color-ink-secondary: #335162;                 /* Crisp Ocean-Slate Body Copy (>= 8.1:1 AAA) */
-  --color-ink-muted: #527080;                     /* Refined Muted Slate (>= 5.1:1 AA) */
+  /* Unified Jewel Deep Teal Anchor (Header, Walkthrough, Platform, CTA Card & Footer) */
+  --color-obsidian: #0A3B42;                      /* Rich Jewel Deep Teal */
+  --color-obsidian-mid: #0E555E;                  /* Luminous Ocean-Teal Midtone */
+  --color-navy: #0A3B42;
+  --color-navy-deep: #072B31;
+  --color-ink-secondary: #2D4E56;                 /* Rich Slate-Teal Body Copy (>= 8.2:1 AAA) */
+  --color-ink-muted: #4E6D75;                     /* Balanced Muted Copy (>= 5.1:1 AA) */
 
-  /* Figma Curated Healthcare Brand Accents */
-  --color-brand: #0B8F7C;                         /* Deep Teal Primary CTA & Active Accent */
-  --color-brand-hover: #087061;                   /* Deepened Teal Hover */
-  --color-brand-tint: #E6F7F4;                    /* Pale Silk Mint Tint */
-  --color-brand-border: #A8DFD5;                  /* Crisp Silky Mint Border */
+  /* High-Contrast Brand & Energy Accents */
+  --color-brand: #0A6C6B;                         /* Deep Clinical Teal CTA (>= 6.1:1 AA) */
+  --color-brand-hover: #075352;                   /* Deepened Teal Hover */
+  --color-brand-tint: #DFF0EC;                    /* Soft Seafoam-Sage Tint */
+  --color-brand-border: #99CFC6;                  /* Crisp Seafoam Border */
 
-  --color-cobalt: #0E5E8A;                        /* Modern Hospital Blue Secondary Accent */
-  --color-cobalt-hover: #0A496C;
-  --color-cobalt-tint: #EBF5FA;
-  --color-cobalt-border: #B2D6E8;
+  --color-cobalt: #14968E;                        /* Vibrant Clinical Teal Secondary */
+  --color-cobalt-hover: #0E7871;
+  --color-cobalt-tint: #E3F5F3;
+  --color-cobalt-border: #8CD6CE;
 
-  --color-emerald: #0B8F7C;                       /* Unified Clinical Teal-Emerald */
-  --color-emerald-tint: #E6F7F4;
-  --color-emerald-border: #A8DFD5;
+  --color-emerald: #10B981;                       /* Verified Clinical Emerald */
+  --color-emerald-tint: #E3F7F0;
+  --color-emerald-border: #8DE0C4;
 
-  /* Silky Mint Accents (For Footer & Dark Surfaces) */
-  --color-mint: #49C5B6;                          /* Silky Mint Highlight (>= 8.2:1 AAA on #0B2938) */
-  --color-mint-tint: rgba(73, 197, 182, 0.16);
-  --color-mint-border: rgba(73, 197, 182, 0.38);
-  --color-cyan: #8DE2D7;                          /* Soft Mint-Ice on Dark */
-  --color-cyan-tint: rgba(14, 94, 138, 0.2);
-  --color-cyan-border: rgba(141, 226, 215, 0.38);
+  /* Luminous Accents on Jewel Deep Teal Surfaces */
+  --color-mint: #5EEAD4;                          /* Luminous Mint on Deep Teal (>= 10.2:1 AAA) */
+  --color-mint-tint: rgba(94, 234, 212, 0.16);
+  --color-mint-border: rgba(94, 234, 212, 0.42);
+  --color-cyan: #A7F3D0;                          /* Soft Mint-Seafoam Highlight */
+  --color-cyan-tint: rgba(20, 150, 142, 0.24);
+  --color-cyan-border: rgba(167, 243, 208, 0.4);
 
-  /* Primary CTA & Live Pulse Tokens (100% Unified — Zero Clashing Hues) */
+  /* High-Contrast Warm Coral Focal Accent (Vibrant Energy Against Deep Teal & Sand) */
   --color-electric-yellow: var(--color-brand);
   --color-electric-yellow-hover: var(--color-brand-hover);
-  --color-coral-vivid: #0B8F7C;                   /* Unified Deep Teal Live Pulse */
-  --color-coral-tint: #E6F7F4;
-  --color-coral-border: #A8DFD5;
-  --color-pulse-green: #0B8F7C;
+  --color-coral-vivid: #E8593C;                   /* Energetic Warm Coral */
+  --color-coral-hover: #CF462B;
+  --color-coral-tint: #FDECE8;                    /* Warm Blush-Coral Tint */
+  --color-coral-border: #F5B5A6;
+  --color-pulse-green: #10B981;
 
   /* Semantic Text on Colored & Dark Surfaces */
   --color-on-brand: #FFFFFF;
   --color-on-yellow: #FFFFFF;
-  --color-on-mint: #0B2938;                       /* Deep Ocean Ink on Silky Mint */
-  --color-on-dark: #F8FCFB;
-  --color-on-dark-muted: #CBE4E2;
-  --color-on-dark-subtle: #92B9BD;
+  --color-on-mint: #072B31;                       /* Deep Teal Ink on Mint (>= 10.2:1 AAA) */
+  --color-on-dark: #FAFBF9;
+  --color-on-dark-muted: #D2E8E5;
+  --color-on-dark-subtle: #9BC5C0;
 
-  /* Compatibility Aliases (All Locked to Silk Mint, Deep Teal & Hospital Blue) */
+  /* Compatibility Aliases */
   --color-lime: var(--color-mint);
-  --color-turquoise: var(--color-brand);
+  --color-turquoise: var(--color-cobalt);
   --color-sky: var(--color-cobalt);
   --color-sky-strong: var(--color-cyan);
-  --color-amber: var(--color-cobalt);
-  --color-amber-soft: var(--color-cobalt-tint);
-  --color-amber-ink: var(--color-cobalt);
+  --color-amber: var(--color-coral-vivid);
+  --color-amber-soft: var(--color-coral-tint);
+  --color-amber-ink: var(--color-coral-vivid);
   --color-teal: var(--color-brand);
   --color-teal-light: var(--color-mint);
   --color-teal-ink: var(--color-brand);
-  --color-gold: var(--color-mint);
-  --color-gold-soft: var(--color-brand-tint);
-  --color-coral-light: var(--color-cobalt);
+  --color-gold: var(--color-coral-vivid);
+  --color-gold-soft: var(--color-coral-tint);
+  --color-coral-light: var(--color-coral-vivid);
 
-  /* Clean Unified Surfaces & Soft Hairline Borders */
+  /* Surfaces & Structural Borders */
   --color-surface: #FFFFFF;
-  --color-surface-alt: #EDF8F6;                   /* Subtle Pale Silk Mint Alternating Band */
-  --color-surface-soft: #F8FCFB;
-  --color-header-bg: rgba(255, 255, 255, 0.95);   /* Crisp Frosted White Header */
-  --color-border: #D9EEE9;                        /* Soft Mint-Slate Border */
-  --color-border-strong: #B8DDD5;                 /* Interactive Control Border */
-  --color-dark-border: rgba(141, 226, 215, 0.22);
-  --color-dark-border-strong: rgba(141, 226, 215, 0.38);
-  --color-dark-surface: rgba(14, 67, 92, 0.88);
-  --color-dark-surface-hover: rgba(18, 82, 112, 0.94);
-  --color-dark-well: rgba(7, 29, 41, 0.88);
+  --color-surface-alt: #DFF0EC;                   /* Distinct Soft Seafoam-Sage Alternating Band */
+  --color-surface-soft: #F5F2EB;
+  --color-header-bg: rgba(10, 59, 66, 0.96);      /* Rich Jewel Deep Teal Frosted Header */
+  --color-border: #D2DFDC;                        /* Clean Structural Border */
+  --color-border-strong: #B0CCC6;                 /* Interactive Control Border */
+  --color-dark-border: rgba(167, 243, 208, 0.22);
+  --color-dark-border-strong: rgba(167, 243, 208, 0.4);
+  --color-dark-surface: rgba(14, 85, 94, 0.85);
+  --color-dark-surface-hover: rgba(18, 102, 112, 0.94);
+  --color-dark-well: rgba(7, 43, 49, 0.88);
 
-  /* Calm, Harmonized Silk Mint & Hospital Blue Ambient Glows */
-  --spot-light: rgba(11, 143, 124, 0.08);
-  --spot-light-secondary: rgba(14, 94, 138, 0.07);
-  --spot-light-warm: rgba(73, 197, 182, 0.09);
-  --spot-dark: rgba(73, 197, 182, 0.16);
-  --spot-dark-secondary: rgba(14, 94, 138, 0.2);
-  --beam-primary: rgba(11, 143, 124, 0.62);
-  --beam-secondary: rgba(14, 94, 138, 0.55);
-  --beam-dark-primary: rgba(73, 197, 182, 0.72);
-  --beam-dark-secondary: rgba(141, 226, 215, 0.56);
-  --glow-mint: rgba(11, 143, 124, 0.26);
+  /* Ambient Glows */
+  --spot-light: rgba(10, 108, 107, 0.1);
+  --spot-light-secondary: rgba(232, 89, 60, 0.08);
+  --spot-light-warm: rgba(232, 89, 60, 0.09);
+  --spot-dark: rgba(94, 234, 212, 0.18);
+  --spot-dark-secondary: rgba(232, 89, 60, 0.14);
+  --beam-primary: rgba(10, 108, 107, 0.65);
+  --beam-secondary: rgba(232, 89, 60, 0.6);
+  --beam-dark-primary: rgba(94, 234, 212, 0.78);
+  --beam-dark-secondary: rgba(232, 89, 60, 0.62);
+  --glow-mint: rgba(10, 108, 107, 0.3);
 
   /* Focus */
   --color-focus: var(--color-brand);
@@ -148,15 +150,15 @@
   --radius-lg: 22px;
   --radius-pill: 9999px;
 
-  /* Clean Clinical Elevation Shadows */
-  --shadow-xs: 0 1px 3px rgba(11, 41, 56, 0.05), 0 1px 2px rgba(11, 41, 56, 0.03);
-  --shadow-sm: 0 6px 18px rgba(11, 41, 56, 0.06), 0 2px 4px rgba(11, 41, 56, 0.03);
-  --shadow-md: 0 14px 30px rgba(11, 41, 56, 0.08), 0 3px 8px rgba(11, 41, 56, 0.04);
-  --shadow-lg: 0 22px 48px rgba(11, 41, 56, 0.11), 0 4px 14px rgba(11, 41, 56, 0.05);
-  --shadow-dark: 0 20px 44px rgba(7, 29, 41, 0.34), inset 0 1px 0 rgba(141, 226, 215, 0.14);
-  --shadow-neon: 0 10px 26px rgba(11, 143, 124, 0.26);
-  --shadow-ring-teal: 0 0 0 3px rgba(11, 143, 124, 0.22);
-  --shadow-ring-dark: 0 0 0 3px rgba(73, 197, 182, 0.36);
+  /* Tactile High-Contrast Elevation Shadows */
+  --shadow-xs: 0 2px 6px rgba(10, 46, 54, 0.06), 0 1px 2px rgba(10, 46, 54, 0.04);
+  --shadow-sm: 0 8px 20px rgba(10, 46, 54, 0.08), 0 2px 4px rgba(10, 46, 54, 0.04);
+  --shadow-md: 0 16px 34px rgba(10, 46, 54, 0.11), 0 4px 10px rgba(10, 46, 54, 0.05);
+  --shadow-lg: 0 24px 52px rgba(10, 46, 54, 0.15), 0 6px 16px rgba(10, 46, 54, 0.06);
+  --shadow-dark: 0 22px 48px rgba(7, 43, 49, 0.42), inset 0 1px 0 rgba(167, 243, 208, 0.18);
+  --shadow-neon: 0 10px 26px rgba(10, 108, 107, 0.32);
+  --shadow-ring-teal: 0 0 0 3px rgba(10, 108, 107, 0.24);
+  --shadow-ring-dark: 0 0 0 3px rgba(94, 234, 212, 0.4);
 
   /* Motion Curves */
   --m-in: 180ms;
@@ -172,9 +174,9 @@
   --m-lift: -2px;
   --m-reveal-y: 20px;
 
-  /* Ambient Hero & Dark Anchor Gradients */
-  --grad-hero: radial-gradient(60% 56% at 84% 12%, rgba(73, 197, 182, 0.11), transparent 62%),
-               radial-gradient(50% 48% at 10% 88%, rgba(14, 94, 138, 0.08), transparent 62%);
-  --grad-dark: radial-gradient(54% 48% at 86% 12%, rgba(73, 197, 182, 0.16), transparent 60%),
-               radial-gradient(50% 50% at 10% 88%, rgba(14, 94, 138, 0.2), transparent 60%);
+  /* Ambient Hero & Jewel Teal Gradients */
+  --grad-hero: radial-gradient(58% 54% at 84% 12%, rgba(10, 108, 107, 0.11), transparent 62%),
+               radial-gradient(48% 46% at 10% 88%, rgba(232, 89, 60, 0.09), transparent 62%);
+  --grad-dark: radial-gradient(54% 48% at 86% 12%, rgba(94, 234, 212, 0.18), transparent 60%),
+               radial-gradient(50% 50% at 10% 88%, rgba(232, 89, 60, 0.12), transparent 60%);
 }

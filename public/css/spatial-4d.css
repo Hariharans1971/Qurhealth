@@ -121,45 +121,45 @@ body::after {
   -webkit-backdrop-filter: blur(22px) saturate(1.55);
 }
 
-/* Signature Unified Silk Mint & Clinical White Hero (Homepage & All 25 Subpages) */
+/* Signature High-Contrast Warm Ivory-Sand Hero (Homepage & All 25 Subpages) */
 #section-hero,
 .subpage-hero {
   background-color: var(--base-100);
   background-image:
-    radial-gradient(ellipse 64% 54% at 12% 4%, var(--spot-light), transparent 62%),
-    radial-gradient(ellipse 56% 48% at 90% 10%, var(--spot-light-secondary), transparent 58%),
-    linear-gradient(180deg, var(--base-100) 0%, var(--color-surface-alt) 100%);
-  border-bottom: 1px solid var(--color-border);
+    radial-gradient(ellipse 62% 54% at 10% 4%, var(--spot-light), transparent 62%),
+    radial-gradient(ellipse 52% 46% at 92% 12%, var(--spot-light-warm), transparent 58%),
+    linear-gradient(180deg, #F5F2EB 0%, #EFECE2 100%);
+  border-bottom: 1px solid var(--color-border-strong);
 }
 
-/* Soft Pale Silk Mint Alternating Band (Homepage & All 25 Subpages) */
+/* Distinct Soft Seafoam-Sage Alternating Band (Homepage & All 25 Subpages) */
 #section-compliance,
 #section-why,
 #section-workflows,
-#section-platform,
 #section-cta,
 #subpage-root > .section.section--alt {
   background-color: var(--color-surface-alt);
   background-image:
-    radial-gradient(ellipse 54% 46% at 88% 8%, var(--spot-light-warm), transparent 64%),
-    linear-gradient(180deg, var(--color-surface-alt) 0%, var(--base-100) 100%);
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
+    radial-gradient(ellipse 54% 46% at 88% 8%, var(--spot-light), transparent 64%),
+    linear-gradient(180deg, #DFF0EC 0%, #E7F4F1 100%);
+  border-top: 1px solid var(--color-border-strong);
+  border-bottom: 1px solid var(--color-border-strong);
 }
 
-/* Crisp Clinical Mint-White Primary Band (Homepage & All 25 Subpages) */
-#section-product-video,
+/* Warm Ivory-Sand Primary Band (Homepage & All 25 Subpages) */
 #section-beyond,
 #section-stakeholders,
 #section-trust,
 #subpage-root > .section:not(.section--alt):not(.section--dark) {
   background-color: var(--base-100);
   background-image:
-    radial-gradient(ellipse 52% 44% at 10% 12%, var(--spot-light-secondary), transparent 64%),
-    linear-gradient(180deg, var(--base-200) 0%, var(--base-100) 100%);
+    radial-gradient(ellipse 52% 44% at 10% 12%, var(--spot-light-warm), transparent 64%),
+    linear-gradient(180deg, #F5F2EB 0%, #F9F7F2 100%);
 }
 
-/* Grounded Deep Ocean Teal Footer & Accent Panels */
+/* Rich Jewel Deep Teal Showcase Bands, Footer & Accent Panels */
+#section-product-video,
+#section-platform,
 .section--dark,
 .site-footer,
 .subpage-panel-card,
@@ -171,7 +171,7 @@ body::after {
   background-image:
     radial-gradient(ellipse 64% 52% at 14% 0%, var(--spot-dark-secondary), transparent 62%),
     radial-gradient(ellipse 58% 48% at 88% 92%, var(--spot-dark), transparent 60%),
-    linear-gradient(180deg, var(--color-obsidian) 0%, var(--color-obsidian-mid) 100%);
+    linear-gradient(135deg, #0A3B42 0%, #0E555E 55%, #0A3B42 100%);
 }
 
 /* Animated Flowing Top Energy Beam on Footer */

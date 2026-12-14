@@ -3819,31 +3819,31 @@
 
 
 /* ==========================================================================
-   Figma "Ocean Teal, Warm Alabaster, Fresh Mint & Coral Spark" Unification
-   Harmonizes Product Walkthrough (#section-product-video) & Platform (#section-platform)
-   into the bright, warm, engaging light experience (zero white-vs-black jarring jumps)
+   High-Contrast Figma Palette: Jewel Deep Teal + Warm Ivory-Sand + Seafoam + Coral
+   - #section-product-video & #section-platform use Rich Jewel Deep Teal (#0A3B42 → #0E555E)
+     with crisp Pure White elevated walkthrough cards & vibrant Coral/Mint focal accents
+   - .final-cta__card pops in Rich Jewel Deep Teal with an Energetic Coral CTA button
    ========================================================================== */
 .section--cinema {
-  background-color: var(--base-100);
-  color: var(--base-content);
-  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-obsidian);
+  color: var(--color-on-dark);
+  border-top: 1px solid var(--color-dark-border);
+  border-bottom: 1px solid var(--color-dark-border);
 }
 
 .section--cinema .section-title {
-  color: var(--base-content);
+  color: var(--color-on-dark);
 }
 
 .section--cinema .cinema__lead {
-  color: var(--color-ink-secondary);
+  color: var(--color-on-dark-muted);
 }
 
 .section--cinema .cinema-stage {
-  background-color: var(--base-200);
-  background-image:
-    radial-gradient(56% 52% at 14% 12%, rgba(20, 160, 152, 0.08), transparent 62%),
-    radial-gradient(48% 48% at 88% 82%, rgba(232, 106, 80, 0.07), transparent 60%);
-  border: 1px solid var(--color-border-strong);
-  box-shadow: var(--shadow-lg);
+  background-color: var(--base-100);
+  background-image: none;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: var(--shadow-dark);
 }
 
 .section--cinema .cinema-walkthrough {
@@ -3851,7 +3851,7 @@
 }
 
 .section--cinema .cinema-wt__topbar {
-  background-color: var(--base-250);
+  background-color: var(--base-200);
   border-color: var(--color-border);
 }
 
@@ -3865,42 +3865,42 @@
 
 .section--cinema .cinema-wt__badges span {
   color: var(--color-brand);
-  background-color: var(--base-200);
+  background-color: var(--color-brand-tint);
   border-color: var(--color-brand-border);
 }
 
 .section--cinema .cinema-wt__voice-pane {
-  background-color: var(--base-100);
+  background-color: var(--base-200);
   border-color: var(--color-border);
 }
 
 .section--cinema .cinema-wt__status {
-  background-color: var(--color-brand-tint);
-  border-color: var(--color-brand-border);
-  color: var(--color-brand);
+  background-color: var(--color-coral-tint);
+  border-color: var(--color-coral-border);
+  color: var(--color-coral-hover);
 }
 
 .section--cinema .cinema-wt__dot {
-  background-color: var(--color-brand);
-  box-shadow: 0 0 10px rgba(11, 143, 124, 0.5);
+  background-color: var(--color-coral-vivid);
+  box-shadow: 0 0 10px rgba(232, 89, 60, 0.55);
 }
 
 .section--cinema .cinema-wt__orb img {
   border-color: var(--color-brand);
   background-color: var(--base-200);
-  box-shadow: 0 10px 26px rgba(13, 115, 119, 0.22);
+  box-shadow: 0 10px 26px rgba(10, 108, 107, 0.24);
 }
 
 .section--cinema .cinema-wt__ring {
-  border-color: rgba(13, 115, 119, 0.28);
+  border-color: rgba(10, 108, 107, 0.28);
 }
 
 .section--cinema .cinema-wt__ring--inner {
-  border-color: rgba(232, 106, 80, 0.34);
+  border-color: rgba(232, 89, 60, 0.38);
 }
 
 .section--cinema .cinema-wt__wave span {
-  background: linear-gradient(180deg, var(--color-cobalt), var(--color-brand));
+  background: linear-gradient(180deg, var(--color-coral-vivid), var(--color-brand));
 }
 
 .section--cinema .cinema-wt__caption {
@@ -3918,7 +3918,7 @@
 }
 
 .section--cinema .cinema-wt__card:hover {
-  border-color: var(--color-brand-border);
+  border-color: var(--color-brand);
   background-color: var(--base-250);
 }
 
@@ -3935,9 +3935,9 @@
 }
 
 .section--cinema .cinema-wt__card.is-active .cinema-wt__num {
-  background-color: var(--color-brand);
-  color: var(--color-on-brand);
-  border-color: var(--color-brand);
+  background-color: var(--color-coral-vivid);
+  color: #ffffff;
+  border-color: var(--color-coral-vivid);
 }
 
 .section--cinema .cinema-wt__card-copy small {
@@ -3953,85 +3953,85 @@
 }
 
 .section--cinema .cinema-controls-bar {
-  background-color: var(--base-200);
-  border-color: var(--color-border-strong);
-  box-shadow: var(--shadow-sm);
+  background-color: var(--color-obsidian);
+  border-color: var(--color-dark-border-strong);
+  box-shadow: var(--shadow-md);
 }
 
 .section--cinema .cinema-play-pill {
-  color: var(--base-content);
+  color: var(--color-on-dark);
+}
+
+.section--cinema .cinema-play-pill__circle {
+  background-color: var(--color-coral-vivid);
+  color: #ffffff;
 }
 
 .section--cinema .cinema-progress {
-  background-color: var(--base-250);
+  background-color: rgba(255, 255, 255, 0.16);
 }
 
 .section--cinema .cinema-progress__fill {
-  background: linear-gradient(90deg, var(--color-brand), var(--color-cobalt));
+  background: linear-gradient(90deg, var(--color-mint), var(--color-coral-vivid));
 }
 
 .section--cinema .cinema-time {
-  color: var(--color-ink-secondary);
+  color: var(--color-on-dark-muted);
 }
 
 .section--cinema .cinema-chapter-btn {
-  background-color: var(--base-200);
-  border-color: var(--color-border);
-  color: var(--base-content);
+  background-color: var(--color-dark-surface);
+  border-color: var(--color-dark-border);
+  color: var(--color-on-dark);
 }
 
 .section--cinema .cinema-chapter-btn:hover {
-  border-color: var(--color-brand);
-  background-color: var(--base-250);
+  border-color: var(--color-mint);
+  background-color: var(--color-dark-surface-hover);
 }
 
 .section--cinema .cinema-chapter-btn.is-active {
-  background-color: var(--color-brand);
-  border-color: var(--color-brand);
-  color: var(--color-on-brand);
+  background-color: var(--color-coral-vivid);
+  border-color: var(--color-coral-vivid);
+  color: #ffffff;
 }
 
-/* Unified Light Sheela Platform Section (#section-platform) */
+/* Rich Jewel Deep Teal Platform Section (#section-platform) */
 .section--platform {
-  background-color: var(--color-surface-alt);
-  color: var(--base-content);
-}
-
-.section--platform::before {
-  opacity: 0.28;
+  background-color: var(--color-obsidian);
+  color: var(--color-on-dark);
 }
 
 .section--platform .section-title {
-  color: var(--base-content);
+  color: var(--color-on-dark);
 }
 
 .section--platform .section-subtitle,
 .section--platform .platform__lead {
-  color: var(--color-ink-secondary);
+  color: var(--color-on-dark-muted);
 }
 
 .section--platform .platform-pipeline,
 .section--platform .pipeline-bar {
-  background-color: var(--base-200);
-  border-color: var(--color-border);
-  color: var(--base-content);
+  background-color: var(--color-dark-surface);
+  border-color: var(--color-dark-border);
+  color: var(--color-on-dark);
 }
 
 .section--platform .platform-pipeline__step,
 .section--platform .pipeline-node {
-  color: var(--base-content);
+  color: var(--color-on-dark);
 }
 
 .section--platform .platform-pipeline__step span,
 .section--platform .platform-pipeline__step small {
-  color: var(--color-ink-secondary);
+  color: var(--color-on-dark-muted);
 }
 
 .section--platform .marquee-pill--dark {
-  background-color: var(--base-200);
-  border-color: var(--color-border);
-  color: var(--base-content);
-  box-shadow: var(--shadow-xs);
+  background-color: var(--color-dark-surface);
+  border-color: var(--color-dark-border);
+  color: var(--color-on-dark);
 }
 
 .section--platform .marquee-pill--dark .marquee-pill__dot {
@@ -4039,16 +4039,16 @@
 }
 
 .section--platform .platform-card {
-  background-color: var(--base-200);
-  border: 1px solid var(--color-border);
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   color: var(--base-content);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
 }
 
 .section--platform .platform-card:hover {
-  border-color: var(--color-brand);
-  background-color: var(--base-200);
-  box-shadow: var(--shadow-md);
+  border-color: var(--color-coral-vivid);
+  background-color: #ffffff;
+  box-shadow: var(--shadow-lg);
 }
 
 .section--platform .platform-card h3 {
@@ -4060,14 +4060,14 @@
 }
 
 .section--platform .clinical-index--dark {
-  color: var(--color-brand);
-  background-color: var(--color-brand-tint);
-  border-color: var(--color-brand-border);
+  color: #ffffff;
+  background-color: var(--color-brand);
+  border-color: var(--color-brand);
 }
 
 .section--platform .bento-micro-pills span {
-  background-color: var(--base-250);
-  border-color: var(--color-border);
+  background-color: var(--color-brand-tint);
+  border-color: var(--color-brand-border);
   color: var(--color-brand);
 }
 
@@ -4076,5 +4076,35 @@
 }
 
 .section--platform .platform-card__link:hover {
-  color: var(--color-brand-hover);
+  color: var(--color-coral-vivid);
+}
+
+/* High-Contrast Jewel Deep Teal Final CTA Card with Energetic Coral CTA */
+.final-cta__card {
+  background-color: var(--color-obsidian);
+  background-image: linear-gradient(135deg, #0A3B42 0%, #0E555E 65%, #0A3B42 100%);
+  border-color: var(--color-dark-border-strong);
+  color: var(--color-on-dark);
+  box-shadow: var(--shadow-dark);
+}
+
+.final-cta__card .section-title {
+  color: var(--color-on-dark);
+}
+
+.final-cta__card .final-cta__lead {
+  color: var(--color-on-dark-muted);
+}
+
+.final-cta__card .btn--primary {
+  background-color: var(--color-coral-vivid);
+  background-image: linear-gradient(135deg, var(--color-coral-vivid) 0%, var(--color-coral-hover) 100%);
+  border-color: var(--color-coral-vivid);
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(232, 89, 60, 0.36);
+}
+
+.final-cta__card .btn--primary .btn__badge {
+  background-color: #ffffff;
+  color: var(--color-coral-vivid);
 }

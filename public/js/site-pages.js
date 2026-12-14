@@ -830,16 +830,16 @@ function renderSubpage() {
 
 function renderDesignSystemPage(root, page) {
   const swatches = [
-    { name: 'Deep Teal Primary', token: '--color-brand', val: '#0B8F7C', role: 'Primary CTA, Active States & Brand Accent', badge: 'Primary', group: 'Accent' },
-    { name: 'Modern Hospital Blue', token: '--color-cobalt', val: '#0E5E8A', role: 'Secondary Brand Accent & Clinical Trust', badge: '6.9:1 AA', group: 'Accent' },
-    { name: 'Silky Mint', token: '--color-mint', val: '#49C5B6', role: 'Fresh Highlight & Dark-Surface Accent', badge: '8.2:1 AAA', group: 'Dark Accent' },
-    { name: 'Clinical Mint-White', token: '--base-100', val: '#F8FCFB', role: 'Primary Light Page Canvas', badge: 'Canvas', group: 'Surface' },
-    { name: 'Pale Silk Mint', token: '--color-surface-alt', val: '#EDF8F6', role: 'Alternating Section Surface', badge: 'Alt Band', group: 'Surface' },
-    { name: 'Pure Crisp White', token: '--base-200', val: '#FFFFFF', role: 'Elevated Card & Header Surface', badge: 'Card', group: 'Surface' },
-    { name: 'Deep Clinical Ocean', token: '--base-content', val: '#0B2938', role: 'Primary Headings & Footer Anchor', badge: '14.8:1 AAA', group: 'Ink' },
-    { name: 'Ocean-Slate Copy', token: '--color-ink-secondary', val: '#335162', role: 'Body Copy & Secondary Labels', badge: '8.1:1 AAA', group: 'Ink' },
-    { name: 'Mint-Slate Border', token: '--color-border', val: '#D9EEE9', role: 'Card & Section Structural Hairlines', badge: 'Border', group: 'Surface' },
-    { name: 'Soft Mint-Ice', token: '--color-cyan', val: '#8DE2D7', role: 'Footer & Telemetry Secondary Accent', badge: 'Dark Accent', group: 'Dark Accent' }
+    { name: 'Jewel Deep Teal', token: '--color-obsidian', val: '#0A3B42', role: 'Header, Showcase Anchors, CTA Banner & Footer', badge: 'Anchor', group: 'Surface' },
+    { name: 'Deep Clinical Teal', token: '--color-brand', val: '#0A6C6B', role: 'Primary CTA, Active States & Brand Accent', badge: '6.1:1 AA', group: 'Accent' },
+    { name: 'Energetic Warm Coral', token: '--color-coral-vivid', val: '#E8593C', role: 'High-Contrast Focal CTA, Live Pulse & Active Accents', badge: 'Focal Accent', group: 'Semantic' },
+    { name: 'Warm Ivory-Sand', token: '--base-100', val: '#F5F2EB', role: 'Primary Warm Canvas (High Contrast Against White Cards)', badge: 'Canvas', group: 'Surface' },
+    { name: 'Soft Seafoam-Sage', token: '--color-surface-alt', val: '#DFF0EC', role: 'Alternating Section Band', badge: 'Alt Band', group: 'Surface' },
+    { name: 'Pure Crisp White', token: '--base-200', val: '#FFFFFF', role: 'Elevated Cards Popping Off Sand & Seafoam', badge: 'Card', group: 'Surface' },
+    { name: 'Luminous Mint', token: '--color-mint', val: '#5EEAD4', role: 'High-Contrast Accent on Jewel Deep Teal', badge: '10.2:1 AAA', group: 'Dark Accent' },
+    { name: 'Deep Jewel Ink', token: '--base-content', val: '#0A2E36', role: 'Primary Headings & Display Ink', badge: '14.2:1 AAA', group: 'Ink' },
+    { name: 'Slate-Teal Copy', token: '--color-ink-secondary', val: '#2D4E56', role: 'Body Copy & Secondary Labels', badge: '8.2:1 AAA', group: 'Ink' },
+    { name: 'Vibrant Teal', token: '--color-cobalt', val: '#14968E', role: 'Secondary Gradient & Interactive Accent', badge: 'Secondary', group: 'Accent' }
   ];
 
   const spacings = [

@@ -205,18 +205,18 @@
   }
 }
 
-/* Crisp Frosted White Header (Unified Light Experience Across All 26 Pages) */
+/* Rich Jewel Deep Teal Frosted Header (High-Contrast Anchor Across All 26 Pages) */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 80;
   height: var(--header-h);
   background-color: var(--color-header-bg);
-  background-image: none;
+  background-image: linear-gradient(90deg, #0A3B42 0%, #0E555E 50%, #0A3B42 100%);
   backdrop-filter: blur(18px) saturate(1.4);
   -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  border-bottom: 1px solid var(--color-border);
-  box-shadow: var(--shadow-xs);
+  border-bottom: 1px solid var(--color-dark-border);
+  box-shadow: var(--shadow-sm);
   transition:
     box-shadow 220ms var(--m-ease),
     border-color 220ms var(--m-ease);
@@ -329,7 +329,7 @@
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0;
-  color: var(--base-content);
+  color: var(--color-on-dark);
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
@@ -347,7 +347,7 @@
   bottom: var(--space-xs);
   height: 2px;
   border-radius: var(--space-3xs);
-  background-color: var(--color-brand);
+  background-color: var(--color-mint);
   opacity: 0;
   transform: scaleX(0);
   transform-origin: right center;
@@ -357,12 +357,12 @@
 }
 
 .nav-link[aria-current="page"] {
-  color: var(--color-brand);
+  color: var(--color-mint);
   font-weight: 700;
 }
 
 .mobile-menu-btn {
-  color: var(--base-content);
+  color: var(--color-on-dark);
 }
 
 .nav-link[aria-current="page"]::after {
@@ -382,7 +382,7 @@
 }
 
 .nav-trigger[aria-expanded="true"] {
-  color: var(--color-brand);
+  color: var(--color-mint);
 }
 
 .nav-trigger[aria-expanded="true"]::after,
@@ -402,8 +402,8 @@
 @media (hover: hover) and (pointer: fine) {
   .nav-link:hover,
   .nav-trigger:hover {
-    color: var(--color-brand);
-    background-color: var(--color-brand-tint);
+    color: var(--color-mint);
+    background-color: var(--color-dark-surface-hover);
   }
   .nav-link:hover::after,
   .nav-trigger:hover::after {
