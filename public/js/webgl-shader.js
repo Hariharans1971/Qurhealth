@@ -54,19 +54,19 @@ function initFluidWebGLShader(finePointer) {
       float w2 = wave(uv * 1.35 - m * 0.7, u_time * 0.8 + 2.1);
       float blend = smoothstep(-1.1, 1.1, w1 * 0.6 + w2 * 0.4);
 
-      vec3 midnight = vec3(0.024, 0.078, 0.180);
-      vec3 cobalt   = vec3(0.035, 0.220, 0.460);
-      vec3 aquaGlow = vec3(0.133, 0.898, 1.000);
-      vec3 iceGlow  = vec3(0.490, 0.827, 0.988);
-      vec3 spark    = vec3(0.000, 0.460, 0.920);
+      vec3 midnight = vec3(0.039, 0.231, 0.259);
+      vec3 cobalt   = vec3(0.055, 0.333, 0.369);
+      vec3 aquaGlow = vec3(0.369, 0.918, 0.831);
+      vec3 iceGlow  = vec3(0.655, 0.953, 0.816);
+      vec3 spark    = vec3(0.910, 0.349, 0.235);
 
       vec3 col = mix(midnight, cobalt, blend);
       float silk1 = smoothstep(0.54, 1.0, sin(uv.x * 4.5 + w1 * 1.4 + u_time * 0.48));
       float silk2 = smoothstep(0.60, 1.0, cos(uv.y * 4.0 - w2 * 1.3 - u_time * 0.40));
 
-      col += aquaGlow * silk1 * 0.18;
-      col += iceGlow  * silk2 * 0.12;
-      col += spark    * smoothstep(0.72, 1.0, w1 * w2) * 0.12;
+      col += aquaGlow * silk1 * 0.16;
+      col += iceGlow  * silk2 * 0.10;
+      col += spark    * smoothstep(0.76, 1.0, w1 * w2) * 0.11;
 
       gl_FragColor = vec4(col, 0.72);
     }

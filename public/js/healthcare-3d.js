@@ -92,13 +92,13 @@ function init3DDnaHelix(finePointer) {
       for (const c of cells) {
         const cx = c.x * w + Math.sin(phase * c.speed + c.offset) * 14;
         const cy = c.y * h + Math.cos(phase * c.speed * 0.8 + c.offset) * 10;
-        ctx.strokeStyle = isDark ? 'rgba(34, 229, 255, 0.18)' : 'rgba(0, 122, 153, 0.14)';
+        ctx.strokeStyle = isDark ? 'rgba(94, 234, 212, 0.18)' : 'rgba(10, 108, 107, 0.14)';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.arc(cx, cy, c.r, 0, Math.PI * 2);
         ctx.stroke();
 
-        ctx.fillStyle = isDark ? 'rgba(125, 211, 252, 0.24)' : 'rgba(0, 91, 230, 0.15)';
+        ctx.fillStyle = isDark ? 'rgba(232, 89, 60, 0.22)' : 'rgba(232, 89, 60, 0.14)';
         ctx.beginPath();
         ctx.arc(cx, cy, c.r * 0.38, 0, Math.PI * 2);
         ctx.fill();
@@ -139,8 +139,8 @@ function init3DDnaHelix(finePointer) {
         const alpha = Math.max(0.08, Math.min(isDark ? 0.36 : 0.24, avgDepth * 0.35));
 
         const grad = ctx.createLinearGradient(a.sx, a.sy, b.sx, b.sy);
-        grad.addColorStop(0, isDark ? `rgba(34, 229, 255, ${alpha.toFixed(3)})` : `rgba(0, 91, 230, ${alpha.toFixed(3)})`);
-        grad.addColorStop(1, isDark ? `rgba(125, 211, 252, ${(alpha * 0.95).toFixed(3)})` : `rgba(0, 168, 200, ${alpha.toFixed(3)})`);
+        grad.addColorStop(0, isDark ? `rgba(94, 234, 212, ${alpha.toFixed(3)})` : `rgba(10, 108, 107, ${alpha.toFixed(3)})`);
+        grad.addColorStop(1, isDark ? `rgba(232, 89, 60, ${(alpha * 0.85).toFixed(3)})` : `rgba(20, 150, 142, ${alpha.toFixed(3)})`);
         ctx.strokeStyle = grad;
         ctx.lineWidth = 1.4;
         ctx.beginPath();
@@ -161,8 +161,8 @@ function init3DDnaHelix(finePointer) {
         ctx.stroke();
       };
 
-      drawBackbone(strandA, isDark ? 'rgba(34, 229, 255, 0.44)' : 'rgba(0, 91, 230, 0.28)');
-      drawBackbone(strandB, isDark ? 'rgba(125, 211, 252, 0.38)' : 'rgba(0, 168, 200, 0.26)');
+      drawBackbone(strandA, isDark ? 'rgba(94, 234, 212, 0.44)' : 'rgba(10, 108, 107, 0.28)');
+      drawBackbone(strandB, isDark ? 'rgba(167, 243, 208, 0.36)' : 'rgba(20, 150, 142, 0.24)');
 
       // Draw depth-sorted glowing nucleotide spheres
       const nodes = [
@@ -174,8 +174,8 @@ function init3DDnaHelix(finePointer) {
         const radius = Math.max(2.1, 3.8 * n.scale);
         const alpha = Math.max(0.22, Math.min(isDark ? 0.9 : 0.66, n.scale * 0.65));
         ctx.fillStyle = n.type === 'A'
-          ? (isDark ? `rgba(34, 229, 255, ${alpha.toFixed(3)})` : `rgba(0, 91, 230, ${alpha.toFixed(3)})`)
-          : (isDark ? `rgba(125, 211, 252, ${alpha.toFixed(3)})` : `rgba(0, 168, 200, ${alpha.toFixed(3)})`);
+          ? (isDark ? `rgba(94, 234, 212, ${alpha.toFixed(3)})` : `rgba(10, 108, 107, ${alpha.toFixed(3)})`)
+          : (isDark ? `rgba(232, 89, 60, ${(alpha * 0.85).toFixed(3)})` : `rgba(20, 150, 142, ${alpha.toFixed(3)})`);
         ctx.beginPath();
         ctx.arc(n.sx, n.sy, radius, 0, Math.PI * 2);
         ctx.fill();
@@ -273,7 +273,7 @@ function initEcgVitalsMonitor() {
       const cycles = 2.4;
 
       // Subtle baseline
-      ctx.strokeStyle = 'rgba(60, 235, 255, 0.16)';
+      ctx.strokeStyle = 'rgba(94, 234, 212, 0.22)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(0, midY);
@@ -282,9 +282,9 @@ function initEcgVitalsMonitor() {
 
       // Glowing PQRST waveform trace
       const grad = ctx.createLinearGradient(0, 0, w, 0);
-      grad.addColorStop(0, 'rgba(34, 229, 255, 0.16)');
-      grad.addColorStop(0.75, 'rgba(34, 229, 255, 0.92)');
-      grad.addColorStop(1, 'rgba(255, 255, 255, 0.98)');
+      grad.addColorStop(0, 'rgba(94, 234, 212, 0.18)');
+      grad.addColorStop(0.75, 'rgba(94, 234, 212, 0.92)');
+      grad.addColorStop(1, 'rgba(232, 89, 60, 0.96)');
 
       ctx.strokeStyle = grad;
       ctx.lineWidth = 1.75;
@@ -302,7 +302,7 @@ function initEcgVitalsMonitor() {
       ctx.stroke();
 
       // Luminous scanning lead dot
-      ctx.fillStyle = '#22E5FF';
+      ctx.fillStyle = '#E8593C';
       ctx.beginPath();
       ctx.arc(w - 2, lastY, 2.6, 0, Math.PI * 2);
       ctx.fill();

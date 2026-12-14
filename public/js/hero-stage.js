@@ -80,12 +80,12 @@ export function initHeroStage() {
   let targetTiltY = 0;
   let pulseLevel = 0;
 
-  // QurHealth Electric Aqua-Cyan (#22E5FF), Sheela Royal Cobalt (#0066FF) & Glacier Ice (#7DD3FC)
+  // Unified Jewel Deep Teal (#0A6C6B), Luminous Mint (#5EEAD4) & Warm Coral (#E8593C)
   const ribbons = [
-    { freq1: 3, freq2: 5, phase: 0.0, speed: 1.25, tilt: 0.3, amp: 0.17, c1: 'rgba(34, 229, 255, 0.96)', c2: 'rgba(0, 102, 255, 0.64)' },
-    { freq1: 4, freq2: 2, phase: 1.5, speed: -1.1, tilt: 0.95, amp: 0.19, c1: 'rgba(0, 118, 255, 0.92)', c2: 'rgba(34, 229, 255, 0.54)' },
-    { freq1: 2, freq2: 6, phase: 2.9, speed: 1.42, tilt: 1.6, amp: 0.15, c1: 'rgba(125, 211, 252, 0.90)', c2: 'rgba(0, 168, 204, 0.52)' },
-    { freq1: 5, freq2: 3, phase: 4.3, speed: -1.3, tilt: 2.25, amp: 0.16, c1: 'rgba(255, 99, 64, 0.72)', c2: 'rgba(34, 229, 255, 0.48)' }
+    { freq1: 3, freq2: 5, phase: 0.0, speed: 1.25, tilt: 0.3, amp: 0.17, c1: 'rgba(94, 234, 212, 0.94)', c2: 'rgba(10, 108, 107, 0.68)' },
+    { freq1: 4, freq2: 2, phase: 1.5, speed: -1.1, tilt: 0.95, amp: 0.19, c1: 'rgba(20, 150, 142, 0.92)', c2: 'rgba(94, 234, 212, 0.54)' },
+    { freq1: 2, freq2: 6, phase: 2.9, speed: 1.42, tilt: 1.6, amp: 0.15, c1: 'rgba(167, 243, 208, 0.88)', c2: 'rgba(10, 108, 107, 0.56)' },
+    { freq1: 5, freq2: 3, phase: 4.3, speed: -1.3, tilt: 2.25, amp: 0.16, c1: 'rgba(232, 89, 60, 0.82)', c2: 'rgba(94, 234, 212, 0.50)' }
   ];
 
   const motes = Array.from({ length: 18 }, (_, i) => ({
@@ -93,7 +93,7 @@ export function initHeroStage() {
     dist: 1.05 + (i % 4) * 0.12,
     speed: (i % 2 === 0 ? 1 : -1) * (0.28 + (i % 3) * 0.08),
     size: 1.4 + (i % 3) * 0.7,
-    color: i % 3 === 0 ? '#22E5FF' : i % 3 === 1 ? '#3B82F6' : '#7DD3FC'
+    color: i % 3 === 0 ? '#5EEAD4' : i % 3 === 1 ? '#E8593C' : '#A7F3D0'
   }));
 
   function resize() {
@@ -154,11 +154,11 @@ export function initHeroStage() {
 
     ctx.clearRect(0, 0, w, h);
 
-    // Ambient plasma glow (QurHealth Electric Aqua + Sheela Royal Cobalt)
+    // Ambient plasma glow (Unified Jewel Teal + Luminous Mint)
     const glow = ctx.createRadialGradient(cx, cy, baseR * 0.3, cx, cy, baseR * 1.48);
-    glow.addColorStop(0, `rgba(34, 229, 255, ${0.4 + pulseLevel * 0.18})`);
-    glow.addColorStop(0.5, `rgba(0, 102, 255, ${0.28 + pulseLevel * 0.12})`);
-    glow.addColorStop(1, 'rgba(15, 110, 86, 0)');
+    glow.addColorStop(0, `rgba(94, 234, 212, ${0.38 + pulseLevel * 0.18})`);
+    glow.addColorStop(0.5, `rgba(10, 108, 107, ${0.30 + pulseLevel * 0.12})`);
+    glow.addColorStop(1, 'rgba(10, 59, 66, 0)');
     ctx.fillStyle = glow;
     ctx.beginPath();
     ctx.arc(cx, cy, baseR * 1.48, 0, Math.PI * 2);
@@ -178,8 +178,8 @@ export function initHeroStage() {
       const r = baseR * (0.9 + p * 0.58);
       const alpha = (1 - p) * (speaking ? 0.38 : 0.22);
       ctx.strokeStyle = i === 0
-        ? `rgba(255, 232, 36, ${alpha.toFixed(3)})`
-        : `rgba(255, 92, 152, ${alpha.toFixed(3)})`;
+        ? `rgba(94, 234, 212, ${alpha.toFixed(3)})`
+        : `rgba(232, 89, 60, ${alpha.toFixed(3)})`;
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);

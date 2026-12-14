@@ -42,10 +42,10 @@ function initStripeLivingMesh(finePointer) {
   if (!ctx) return;
 
   const blobs = [
-    { bx: 0.15, by: 0.18, r: 0.52, sx: 0.22, sy: 0.18, ph: 0.0, color: 'rgba(255, 198, 152, 0.56)' },
-    { bx: 0.84, by: 0.2, r: 0.5, sx: -0.18, sy: 0.24, ph: 1.7, color: 'rgba(255, 168, 218, 0.5)' },
-    { bx: 0.72, by: 0.78, r: 0.54, sx: 0.2, sy: -0.2, ph: 3.1, color: 'rgba(148, 240, 232, 0.48)' },
-    { bx: 0.22, by: 0.82, r: 0.48, sx: -0.24, sy: -0.16, ph: 4.6, color: 'rgba(255, 236, 148, 0.46)' }
+    { bx: 0.15, by: 0.18, r: 0.52, sx: 0.22, sy: 0.18, ph: 0.0, color: 'rgba(10, 108, 107, 0.14)' },
+    { bx: 0.84, by: 0.2, r: 0.5, sx: -0.18, sy: 0.24, ph: 1.7, color: 'rgba(232, 89, 60, 0.11)' },
+    { bx: 0.72, by: 0.78, r: 0.54, sx: 0.2, sy: -0.2, ph: 3.1, color: 'rgba(94, 234, 212, 0.18)' },
+    { bx: 0.22, by: 0.82, r: 0.48, sx: -0.24, sy: -0.16, ph: 4.6, color: 'rgba(20, 150, 142, 0.14)' }
   ];
 
   let w = 640;
@@ -72,7 +72,7 @@ function initStripeLivingMesh(finePointer) {
   function frame() {
     if (!document.hidden) {
       t += 0.008;
-      ctx.fillStyle = '#FAF3F8';
+      ctx.fillStyle = '#F5F2EB';
       ctx.fillRect(0, 0, w, h);
 
       const scrollShift = ((window.scrollY || 0) % 2400) / 2400 * Math.PI * 2;
@@ -84,7 +84,7 @@ function initStripeLivingMesh(finePointer) {
         const rad = b.r * baseDim;
         const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
         grad.addColorStop(0, b.color);
-        grad.addColorStop(1, 'rgba(250, 243, 248, 0)');
+        grad.addColorStop(1, 'rgba(245, 242, 235, 0)');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
       }
@@ -245,8 +245,8 @@ function init4DTesseractCanvases(finePointer) {
         const alpha = Math.max(0.08, Math.min(isLab ? 0.72 : 0.3, (avgW + 1.4) * (isLab ? 0.28 : 0.12)));
 
         ctx.strokeStyle = bit === 3
-          ? `rgba(60, 235, 255, ${alpha.toFixed(3)})`
-          : `rgba(0, 118, 255, ${alpha.toFixed(3)})`;
+          ? `rgba(94, 234, 212, ${alpha.toFixed(3)})`
+          : `rgba(10, 108, 107, ${alpha.toFixed(3)})`;
         ctx.lineWidth = bit === 3 ? 1.5 : 0.9;
         ctx.beginPath();
         ctx.moveTo(a.sx, a.sy);
@@ -259,8 +259,8 @@ function init4DTesseractCanvases(finePointer) {
         const alpha = Math.max(0.16, Math.min(isLab ? 0.9 : 0.48, (p.wDepth + 1.3) * 0.35));
         const r = Math.max(1.5, Math.min(4.2, p.scale * 11));
         ctx.fillStyle = p.wDepth > 0
-          ? `rgba(255, 94, 58, ${alpha.toFixed(3)})`
-          : `rgba(60, 235, 255, ${alpha.toFixed(3)})`;
+          ? `rgba(232, 89, 60, ${alpha.toFixed(3)})`
+          : `rgba(94, 234, 212, ${alpha.toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
         ctx.fill();
