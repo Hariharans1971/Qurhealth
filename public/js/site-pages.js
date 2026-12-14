@@ -882,10 +882,10 @@ function renderDesignSystemPage(root, page) {
           <span class="subpage-panel-card__kicker">Figma-Curated Healthcare Design System</span>
           <h2>Complete Application Design System (All 26 Routes)</h2>
           <ul>
-            <li>Unified Ocean Teal, Warm Alabaster, Fresh Mint &amp; Coral Spark palette</li>
-            <li>Searchable OKLCH token table, live Component Playground &amp; copyable HTML</li>
+            <li>High-contrast Jewel Deep Teal, Warm Ivory-Sand, Seafoam-Sage &amp; Coral palette</li>
+            <li>Searchable CSS token table, live Component Playground &amp; copyable HTML</li>
             <li>Do / Don't governance cards, WCAG 2.1 AA/AAA &amp; keyboard matrix</li>
-            <li>Live WebGL fluid shader, 3D orbital sphere, 4D tesseract &amp; ECG telemetry</li>
+            <li>Clean, static reference documentation with zero distracting animations</li>
           </ul>
         </div>
       </div>
@@ -895,23 +895,23 @@ function renderDesignSystemPage(root, page) {
       <div class="container ds-portal-shell">
         <aside class="ds-sidebar" aria-label="Design System navigation">
           <div class="ds-sidebar__head">
-            <span class="ds-version-pill">QurHealth DS · v2026.4</span>
+            <span class="ds-version-pill">QurHealth DS · v2026.5</span>
             <label for="ds-token-search" class="sr-only">Filter design tokens</label>
-            <input type="search" id="ds-token-search" class="ds-search-input" placeholder="Search tokens (e.g. aqua, ink)...">
+            <input type="search" id="ds-token-search" class="ds-search-input" placeholder="Search tokens (e.g. teal, coral)...">
           </div>
 
           <nav class="ds-side-nav">
             <span class="ds-side-group">Foundations</span>
             <a href="#ds-colors" class="ds-side-link is-active">01 · Colors &amp; Token Table</a>
             <a href="#ds-typography" class="ds-side-link">02 · Typography Scale</a>
-            <a href="#ds-spacing" class="ds-side-link">03 · Spacing &amp; Liquid Glass</a>
+            <a href="#ds-spacing" class="ds-side-link">03 · Spacing &amp; Surfaces</a>
 
             <span class="ds-side-group">Components &amp; Governance</span>
             <a href="#ds-playground" class="ds-side-link">04 · Component Playground</a>
             <a href="#ds-guidelines" class="ds-side-link">05 · Do &amp; Don't Rules</a>
 
             <span class="ds-side-group">Motion &amp; Architecture</span>
-            <a href="#ds-motion" class="ds-side-link">06 · Motion, 3D &amp; WebGL Lab</a>
+            <a href="#ds-motion" class="ds-side-link">06 · Motion &amp; Transition Tokens</a>
             <a href="#ds-architecture" class="ds-side-link">07 · Accessibility &amp; 26 Routes</a>
           </nav>
         </aside>
