@@ -121,19 +121,18 @@ body::after {
   -webkit-backdrop-filter: blur(22px) saturate(1.55);
 }
 
-/* Signature Unified Glacier-Aqua & Cobalt Hero (Homepage & All 25 Subpages) */
+/* Signature Unified Clinical Hero (Homepage & All 25 Subpages) */
 #section-hero,
 .subpage-hero {
   background-color: var(--base-100);
   background-image:
-    radial-gradient(ellipse 72% 62% at 10% 0%, var(--spot-light-secondary), transparent 64%),
-    radial-gradient(ellipse 68% 60% at 90% 8%, var(--spot-light), transparent 60%),
-    radial-gradient(ellipse 50% 42% at 50% 100%, var(--spot-light-warm), transparent 66%),
-    linear-gradient(180deg, oklch(92.2% 0.042 228) 0%, oklch(94.8% 0.028 216) 100%);
-  border-bottom: 1px solid var(--color-border-strong);
+    radial-gradient(ellipse 68% 58% at 12% 0%, var(--spot-light), transparent 64%),
+    radial-gradient(ellipse 60% 54% at 88% 8%, var(--spot-light-secondary), transparent 60%),
+    linear-gradient(180deg, #FFFFFF 0%, #F7F8FA 100%);
+  border-bottom: 1px solid var(--color-border);
 }
 
-/* Crisp Aqua-Sky Alternating Body Band (Homepage & All 25 Subpages) */
+/* Calm Alternating Clinical Band (Homepage & All 25 Subpages) */
 #section-compliance,
 #section-why,
 #section-workflows,
@@ -141,24 +140,22 @@ body::after {
 #subpage-root > .section.section--alt {
   background-color: var(--color-surface-alt);
   background-image:
-    radial-gradient(ellipse 58% 48% at 92% 0%, var(--spot-light), transparent 66%),
-    linear-gradient(180deg, oklch(91.4% 0.04 218) 0%, oklch(93.6% 0.032 222) 100%);
-  border-top: 1px solid var(--color-border-strong);
-  border-bottom: 1px solid var(--color-border-strong);
+    linear-gradient(180deg, #F1F5F9 0%, #F7F8FA 100%);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
-/* Luminous Glacier-Cyan Primary Body Band (Homepage & All 25 Subpages) */
+/* Crisp Clinical White Primary Band (Homepage & All 25 Subpages) */
 #section-beyond,
 #section-stakeholders,
 #section-trust,
 #subpage-root > .section:not(.section--alt):not(.section--dark) {
-  background-color: var(--base-100);
+  background-color: var(--base-200);
   background-image:
-    radial-gradient(ellipse 52% 44% at 8% 15%, var(--spot-light-secondary), transparent 65%),
-    linear-gradient(180deg, oklch(94.8% 0.026 224) 0%, oklch(96.2% 0.02 218) 100%);
+    linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
 }
 
-/* Deep Midnight Sapphire Anchors & Footer (Uniform Across All 26 Pages) */
+/* Deep Clinical Navy Anchors & Footer (Uniform Across All 26 Pages) */
 .section--dark,
 .site-footer,
 .subpage-panel-card,
@@ -168,9 +165,9 @@ body::after {
   overflow: hidden;
   background-color: var(--color-obsidian);
   background-image:
-    radial-gradient(ellipse 70% 58% at 14% 0%, var(--spot-dark-secondary), transparent 60%),
-    radial-gradient(ellipse 62% 54% at 88% 92%, var(--spot-dark), transparent 58%),
-    linear-gradient(135deg, #06142E 0%, #0A2552 50%, #05263B 100%);
+    radial-gradient(ellipse 64% 52% at 14% 0%, var(--spot-dark-secondary), transparent 62%),
+    radial-gradient(ellipse 58% 48% at 88% 92%, var(--spot-dark), transparent 60%),
+    linear-gradient(180deg, var(--color-obsidian) 0%, var(--color-obsidian-mid) 100%);
 }
 
 /* Animated Flowing Top Energy Beam on Footer */

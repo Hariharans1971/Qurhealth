@@ -775,19 +775,48 @@ function initHeaderScrollState() {
 }
 
 /**
- * Interactive Niticore-Style Cinema Video Showcase Controls
+ * Interactive Clinical Product Walkthrough Player Controls
+ * Drives the synchronized 12-second looping walkthrough stage & chapter buttons.
  */
 function initCinemaPlayer() {
-  const video = document.getElementById('cinema-video');
+  const walkthrough = document.getElementById('cinema-walkthrough');
   const toggleBtn = document.getElementById('cinema-play-toggle');
   const playLabel = document.getElementById('cinema-play-label');
   const playIcon = document.getElementById('cinema-play-icon');
   const progressFill = document.getElementById('cinema-progress-fill');
   const timeLabel = document.getElementById('cinema-time-label');
+  const statusEl = document.getElementById('walkthrough-status');
+  const captionEl = document.getElementById('walkthrough-caption');
   const chapters = [...document.querySelectorAll('.cinema-chapter-btn')];
+  const cards = [...document.querySelectorAll('.cinema-wt__card')];
 
-  if (!video || !toggleBtn || toggleBtn.dataset.cinemaBound) return;
+  if (!walkthrough || !toggleBtn || toggleBtn.dataset.cinemaBound) return;
   toggleBtn.dataset.cinemaBound = '1';
+
+  const SCENES = [
+    {
+      status: 'ACTIVE CALL · BENEFITS SOP',
+      caption: '“Your in-network specialist copay is $35 and $420 remains on your annual deductible.”'
+    },
+    {
+      status: 'ACTIVE CALL · ELIGIBILITY HOTLINE',
+      caption: '“Coverage verified for Member #QH-4821 — prior authorization #PA-9042 is approved.”'
+    },
+    {
+      status: 'ACTIVE CALL · POST-DISCHARGE CARE',
+      caption: '“Glad your blood pressure is steady today. I have confirmed your Friday cardiology follow-up.”'
+    },
+    {
+      status: 'ACTIVE CALL · AWV CARE GAPS',
+      caption: '“Your Annual Wellness Visit is covered at $0 copay. Shall I reserve Tuesday at 10:00 AM?”'
+    }
+  ];
+
+  const DURATION = 12;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let paused = reducedMotion;
+  let currentTime = 0;
+  let lastTick = performance.now();
 
   function formatTime(sec) {
     const s = Math.max(0, Math.floor(sec || 0));
@@ -797,7 +826,7 @@ function initCinemaPlayer() {
   }
 
   function syncPlayUI() {
-    const paused = video.paused;
+    walkthrough.classList.toggle('is-paused', paused);
     toggleBtn.setAttribute('aria-pressed', String(paused));
     if (playLabel) {
       playLabel.textContent = paused ? 'Watch Walkthrough' : 'Playing Walkthrough';
@@ -809,53 +838,54 @@ function initCinemaPlayer() {
     }
   }
 
-  function syncChapters() {
-    const cur = video.currentTime || 0;
-    const dur = video.duration || 12;
+  function syncScene() {
     if (progressFill) {
-      progressFill.style.setProperty('--video-progress', Math.max(0.05, Math.min(1, cur / dur)).toFixed(4));
+      progressFill.style.setProperty('--video-progress', Math.max(0.04, Math.min(1, currentTime / DURATION)).toFixed(4));
     }
     if (timeLabel) {
-      timeLabel.textContent = formatTime(cur);
+      timeLabel.textContent = formatTime(currentTime);
     }
-    let activeIdx = 0;
-    chapters.forEach((btn, idx) => {
-      const t = Number(btn.dataset.chapterTime || 0);
-      if (cur >= t) activeIdx = idx;
-    });
-    chapters.forEach((btn, idx) => {
-      btn.classList.toggle('is-active', idx === activeIdx);
-    });
+
+    const activeIdx = Math.min(SCENES.length - 1, Math.floor(currentTime / 3));
+    chapters.forEach((btn, idx) => btn.classList.toggle('is-active', idx === activeIdx));
+    cards.forEach((card, idx) => card.classList.toggle('is-active', idx === activeIdx));
+    if (statusEl) statusEl.textContent = SCENES[activeIdx].status;
+    if (captionEl) captionEl.textContent = SCENES[activeIdx].caption;
+  }
+
+  function jumpToChapter(idx) {
+    currentTime = Math.max(0, Math.min(DURATION - 0.1, idx * 3));
+    paused = false;
+    lastTick = performance.now();
+    syncPlayUI();
+    syncScene();
   }
 
   toggleBtn.addEventListener('click', () => {
-    if (video.paused) {
-      video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
+    paused = !paused;
+    lastTick = performance.now();
     syncPlayUI();
   });
 
-  chapters.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const t = Number(btn.dataset.chapterTime || 0);
-      if (Number.isFinite(t)) {
-        try {
-          video.currentTime = Math.min(t, Math.max(0, (video.duration || 12) - 0.5));
-        } catch {
-          // Ignore seek errors before metadata loads
-        }
-        video.play().catch(() => {});
-        syncPlayUI();
-        syncChapters();
-      }
-    });
+  chapters.forEach((btn, idx) => {
+    btn.addEventListener('click', () => jumpToChapter(idx));
   });
 
-  video.addEventListener('play', syncPlayUI);
-  video.addEventListener('pause', syncPlayUI);
-  video.addEventListener('timeupdate', syncChapters);
-  video.addEventListener('loadedmetadata', syncChapters);
+  cards.forEach((card, idx) => {
+    card.addEventListener('click', () => jumpToChapter(idx));
+  });
+
+  function tick(now) {
+    const dt = Math.min((now - lastTick) / 1000, 0.1);
+    lastTick = now;
+    if (!paused) {
+      currentTime = (currentTime + dt) % DURATION;
+      syncScene();
+    }
+    window.requestAnimationFrame(tick);
+  }
+
   syncPlayUI();
+  syncScene();
+  window.requestAnimationFrame(tick);
 }

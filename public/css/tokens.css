@@ -1,9 +1,10 @@
 /* ==========================================================================
-   QurHealth 2026 Logo-Matched "Luminous Cyan-Sapphire & Midnight Indigo"
-   Apple Liquid Glass + WebGL Aurora Design System (Unified Across All 26 Pages)
-   - Harmonized 100% with the QurHealth Turquoise-Cyan Logo & Sheela AI Cobalt
-   - Crisp Glacier-Cyan & Aqua-Sky Body + Refractive Frosted Liquid Glass Cards
-   - Deep Midnight Sapphire Header, Dark Stages & Footer + Electric Aqua Glow
+   QurHealth Unified Clinical Design System (All 26 Pages)
+   - Harmonized 100% with the QurHealth Cerulean Blue → Clinical Teal Logo
+   - Clean Clinical Alabaster (#F7F8FA) & Crisp White (#FFFFFF) Light Surfaces
+   - Deep Clinical Navy (#090E1A / #0A1628) Anchor for Header, Showcases & Footer
+   - Disciplined Dual Brand Accent: Clinical Blue (#0B6FCE / #2563EB) + Clinical Teal (#0F766E / #2DD4BF)
+   - Semantic Clinical Emerald (#10B981) for live status & verified indicators
    ========================================================================== */
 
 :root {
@@ -13,64 +14,64 @@
   --font-heading: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Menlo, monospace;
 
-  /* Logo-Matched Glacier-Cyan & Aqua-Sky Light Surfaces (All 26 Pages) */
-  --base-100: oklch(95.2% 0.022 222);             /* Luminous Glacier-Cyan Silk Body (#E4F3FA) */
-  --base-200: oklch(100% 0 0 / 0.86);             /* Apple Liquid Glass Frosted White Cards */
-  --base-250: oklch(91.5% 0.036 220 / 0.88);      /* Crisp Aqua-Glass Hover */
-  --base-300: oklch(83.5% 0.045 222);             /* Cerulean Structural Hairline */
-  --base-content: oklch(18.5% 0.058 254);         /* Deep Midnight Indigo Ink (#071738, >= 14.8:1 AAA) */
+  /* Crisp Clinical Light Surfaces (Unified Neutral-Cool Ramp — No Baby-Blue Wash) */
+  --base-100: #F7F8FA;                            /* Clinical Alabaster Canvas */
+  --base-200: #FFFFFF;                            /* Pure Crisp White Card Surface */
+  --base-250: #F1F5F9;                            /* Subtle Slate-50 Hover Surface */
+  --base-300: #DCE5EF;                            /* Refined Structural Hairline */
+  --base-content: #0B172A;                        /* Deep Clinical Slate-Navy Ink (>= 15.6:1 AAA) */
 
-  /* Deep Luminous Midnight Sapphire Anchor (Header, Platform, 3D Stages & Footer) */
-  --color-obsidian: oklch(17.5% 0.068 256);       /* Deep Midnight Sapphire (#06142E) */
-  --color-obsidian-mid: oklch(23.5% 0.08 254);    /* Elevated Royal Sapphire Hover */
-  --color-navy: oklch(17.5% 0.068 256);
-  --color-navy-deep: oklch(13% 0.058 258);
-  --color-ink-secondary: oklch(34% 0.042 248);    /* Crisp Ocean-Slate Copy (>= 9.2:1 AAA) */
-  --color-ink-muted: oklch(45% 0.036 244);        /* Refined Cerulean Slate (>= 5.7:1 AA) */
+  /* Deep Clinical Navy Anchor (Header, Walkthrough Stage, Platform Bento & Footer) */
+  --color-obsidian: #090E1A;                      /* Deep Clinical Navy Anchor */
+  --color-obsidian-mid: #111B2E;                  /* Elevated Clinical Navy Surface */
+  --color-navy: #090E1A;
+  --color-navy-deep: #060A13;
+  --color-ink-secondary: #334155;                 /* Crisp Slate-700 Body Copy (>= 9.8:1 AAA) */
+  --color-ink-muted: #5B6B82;                     /* Balanced Slate Muted Copy (>= 5.4:1 AA) */
 
-  /* QurHealth Logo Cerulean-Cyan + Sheela AI Royal Cobalt Accents */
-  --color-brand: oklch(49.5% 0.215 254);          /* Vibrant Ocean-Cobalt CTA (#005BE6, >= 5.5:1 AA) */
-  --color-brand-hover: oklch(43% 0.21 254);       /* Deep Cobalt Hover (#0044B8) */
-  --color-brand-tint: oklch(94.5% 0.036 224);     /* Luminous Glacier-Cyan Tint */
-  --color-brand-border: oklch(74% 0.115 224);     /* Crisp Cerulean-Cyan Border */
+  /* Unified QurHealth Logo Accents: Clinical Blue + Clinical Teal */
+  --color-brand: #0B6FCE;                         /* QurHealth Clinical Blue CTA (>= 5.2:1 AA) */
+  --color-brand-hover: #0858A6;                   /* Deep Clinical Blue Hover */
+  --color-brand-tint: #EFF6FF;                    /* Soft Clinical Blue Tint */
+  --color-brand-border: #BFDBFE;                  /* Crisp Clinical Blue Border */
 
-  --color-cobalt: oklch(48.5% 0.118 214);         /* QurHealth Logo Cerulean-Teal (#007A99, >= 5.0:1 AA) */
-  --color-cobalt-hover: oklch(41.5% 0.115 214);
-  --color-cobalt-tint: oklch(93.8% 0.036 212);
-  --color-cobalt-border: oklch(73% 0.1 212);
+  --color-cobalt: #0F766E;                        /* QurHealth Clinical Teal (>= 5.4:1 AA) */
+  --color-cobalt-hover: #0B5D57;
+  --color-cobalt-tint: #F0FDFA;
+  --color-cobalt-border: #99F6E4;
 
-  --color-emerald: oklch(54% 0.155 178);          /* Clinical Vitality Aqua-Emerald */
-  --color-emerald-tint: oklch(94% 0.036 178);
-  --color-emerald-border: oklch(75% 0.105 178);
+  --color-emerald: #10B981;                       /* Clinical Verified Emerald */
+  --color-emerald-tint: #ECFDF5;
+  --color-emerald-border: #A7F3D0;
 
-  /* Electric Aqua-Cyan & Glacier Accents (Strictly on Deep Midnight Sapphire) */
-  --color-mint: oklch(85.5% 0.152 204);           /* QurHealth Electric Aqua-Cyan (#22E5FF, >= 12.1:1 AAA) */
-  --color-mint-tint: oklch(25% 0.075 232);
-  --color-mint-border: oklch(68% 0.135 206);
-  --color-cyan: oklch(84% 0.095 226);             /* Luminous Glacier Ice-Blue (#7DD3FC, >= 11.4:1 AAA) */
-  --color-cyan-tint: oklch(25% 0.08 248);
-  --color-cyan-border: oklch(62% 0.125 232);
+  /* Dark-Surface Accents (Strictly on Deep Clinical Navy #090E1A) */
+  --color-mint: #2DD4BF;                          /* Clinical Mint-Teal on Dark (>= 10.8:1 AAA) */
+  --color-mint-tint: rgba(45, 212, 191, 0.14);
+  --color-mint-border: rgba(45, 212, 191, 0.36);
+  --color-cyan: #7DD3FC;                          /* Soft Clinical Sky on Dark (>= 11.4:1 AAA) */
+  --color-cyan-tint: rgba(37, 99, 235, 0.18);
+  --color-cyan-border: rgba(125, 211, 252, 0.36);
 
-  /* Primary CTA & Live Pulse Tokens */
+  /* Primary CTA & Live Pulse Tokens (No Clashing Orange/Coral) */
   --color-electric-yellow: var(--color-brand);
   --color-electric-yellow-hover: var(--color-brand-hover);
-  --color-coral-vivid: oklch(66% 0.21 30);        /* Live Telemetry Heartbeat Spark (#FF6340) */
-  --color-pulse-green: var(--color-mint);
+  --color-coral-vivid: #10B981;                   /* Unified Live Clinical Emerald Pulse */
+  --color-pulse-green: #10B981;
 
   /* Semantic Text on Colored & Dark Surfaces */
-  --color-on-brand: oklch(100% 0 0);
-  --color-on-yellow: oklch(100% 0 0);
-  --color-on-mint: oklch(16.5% 0.065 256);        /* Deep Midnight Ink on Electric Aqua (>= 12.1:1 AAA) */
-  --color-on-dark: oklch(98.5% 0.005 225);
-  --color-on-dark-muted: oklch(84% 0.026 226);
-  --color-on-dark-subtle: oklch(70% 0.032 232);
+  --color-on-brand: #FFFFFF;
+  --color-on-yellow: #FFFFFF;
+  --color-on-mint: #090E1A;                       /* Deep Navy Ink on Mint (>= 10.8:1 AAA) */
+  --color-on-dark: #F8FAFC;
+  --color-on-dark-muted: #CBD5E1;
+  --color-on-dark-subtle: #94A3B8;
 
-  /* Compatibility Aliases */
+  /* Compatibility Aliases (All Mapped to Unified Blue/Teal Ramp) */
   --color-lime: var(--color-mint);
   --color-turquoise: var(--color-cobalt);
-  --color-sky: var(--color-cyan-border);
+  --color-sky: #2563EB;
   --color-sky-strong: var(--color-cyan);
-  --color-amber: var(--color-coral-vivid);
+  --color-amber: var(--color-brand);
   --color-amber-soft: var(--color-brand-tint);
   --color-amber-ink: var(--color-brand);
   --color-teal: var(--color-cobalt);
@@ -80,30 +81,30 @@
   --color-gold-soft: var(--color-mint);
   --color-coral-light: var(--color-cobalt);
 
-  /* Liquid Glass Surfaces & Specular Hairline Borders */
-  --color-surface: var(--base-200);
-  --color-surface-alt: oklch(92.4% 0.034 218);    /* Crisp Aqua-Sky Silk Alternating Band (#D2ECF7) */
-  --color-surface-soft: var(--base-200);
-  --color-header-bg: oklch(17.5% 0.068 256 / 0.94); /* Deep Midnight Sapphire Frosted Header */
-  --color-border: oklch(100% 0 0 / 0.8);          /* Liquid Glass Specular Top-Rim */
-  --color-border-strong: oklch(74% 0.065 226);    /* Interactive Control Border */
-  --color-dark-border: oklch(34% 0.085 244 / 0.85);
-  --color-dark-border-strong: oklch(48% 0.115 226 / 0.9);
-  --color-dark-surface: oklch(23% 0.075 252 / 0.85);
-  --color-dark-surface-hover: oklch(28.5% 0.09 248 / 0.92);
-  --color-dark-well: oklch(13.5% 0.06 256 / 0.9);
+  /* Clean Clinical Surfaces & Subtle Hairline Borders */
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #EFF4F9;                   /* Calm Alternating Clinical Band */
+  --color-surface-soft: #F7F8FA;
+  --color-header-bg: rgba(9, 14, 26, 0.94);       /* Deep Clinical Navy Header */
+  --color-border: #E2E8F0;                        /* Clean Neutral Slate Border */
+  --color-border-strong: #CBD5E1;                 /* Interactive Control Border */
+  --color-dark-border: rgba(148, 163, 184, 0.2);
+  --color-dark-border-strong: rgba(148, 163, 184, 0.34);
+  --color-dark-surface: rgba(17, 27, 46, 0.88);
+  --color-dark-surface-hover: rgba(24, 38, 64, 0.94);
+  --color-dark-well: rgba(6, 10, 19, 0.86);
 
-  /* Unified Electric Aqua, Ocean Cobalt & Glacier Glow Tokens */
-  --spot-light: oklch(62% 0.19 224 / 0.24);       /* QurHealth Cerulean-Aqua Glow */
-  --spot-light-secondary: oklch(54% 0.22 256 / 0.22); /* Sheela Royal Cobalt Glow */
-  --spot-light-warm: oklch(78% 0.16 202 / 0.22);  /* Bright Aqua-Cyan Highlight */
-  --spot-dark: oklch(85.5% 0.152 204 / 0.24);     /* Electric Aqua Dark Glow */
-  --spot-dark-secondary: oklch(54% 0.22 254 / 0.26); /* Royal Cobalt Dark Glow */
-  --beam-primary: oklch(52% 0.22 254 / 0.88);     /* Royal Cobalt Border Beam */
-  --beam-secondary: oklch(85.5% 0.152 204 / 0.82); /* Electric Aqua Border Beam */
-  --beam-dark-primary: oklch(85.5% 0.152 204 / 0.9);
-  --beam-dark-secondary: oklch(64% 0.21 252 / 0.78);
-  --glow-mint: oklch(85.5% 0.152 204 / 0.56);
+  /* Restrained, Unified Clinical Blue & Teal Glow Tokens */
+  --spot-light: rgba(11, 111, 206, 0.08);
+  --spot-light-secondary: rgba(15, 118, 110, 0.08);
+  --spot-light-warm: rgba(45, 212, 191, 0.07);
+  --spot-dark: rgba(45, 212, 191, 0.16);
+  --spot-dark-secondary: rgba(11, 111, 206, 0.2);
+  --beam-primary: rgba(11, 111, 206, 0.65);
+  --beam-secondary: rgba(15, 118, 110, 0.55);
+  --beam-dark-primary: rgba(45, 212, 191, 0.72);
+  --beam-dark-secondary: rgba(125, 211, 252, 0.58);
+  --glow-mint: rgba(45, 212, 191, 0.35);
 
   /* Focus */
   --color-focus: var(--color-brand);
@@ -144,38 +145,33 @@
   --radius-lg: 22px;
   --radius-pill: 9999px;
 
-  /* Apple Liquid Glass Optical Specular Shadows */
-  --shadow-xs: 0 2px 8px oklch(22% 0.08 248 / 0.07), inset 0 1px 0 oklch(100% 0 0 / 0.9);
-  --shadow-sm: 0 8px 22px oklch(22% 0.09 248 / 0.1), inset 0 1px 0 oklch(100% 0 0 / 0.94);
-  --shadow-md: 0 16px 36px oklch(22% 0.11 248 / 0.14), inset 0 1px 0 oklch(100% 0 0 / 0.96);
-  --shadow-lg: 0 26px 56px oklch(20% 0.12 252 / 0.18), inset 0 1px 0 oklch(100% 0 0 / 0.98);
-  --shadow-dark: 0 22px 48px oklch(10% 0.05 256 / 0.54), inset 0 1px 0 oklch(85.5% 0.152 204 / 0.18);
-  --shadow-neon: 0 10px 28px oklch(50% 0.22 254 / 0.36);
-  --shadow-ring-teal: 0 0 0 3px oklch(50% 0.22 254 / 0.28);
-  --shadow-ring-dark: 0 0 0 3px oklch(85.5% 0.152 204 / 0.45);
+  /* Clean Clinical Elevation Shadows */
+  --shadow-xs: 0 1px 3px rgba(11, 23, 42, 0.05), 0 1px 2px rgba(11, 23, 42, 0.03);
+  --shadow-sm: 0 4px 14px rgba(11, 23, 42, 0.06), 0 1px 3px rgba(11, 23, 42, 0.04);
+  --shadow-md: 0 12px 28px rgba(11, 23, 42, 0.08), 0 2px 6px rgba(11, 23, 42, 0.04);
+  --shadow-lg: 0 20px 44px rgba(11, 23, 42, 0.12), 0 4px 12px rgba(11, 23, 42, 0.05);
+  --shadow-dark: 0 22px 48px rgba(4, 8, 16, 0.52), inset 0 1px 0 rgba(148, 163, 184, 0.12);
+  --shadow-neon: 0 8px 24px rgba(11, 111, 206, 0.28);
+  --shadow-ring-teal: 0 0 0 3px rgba(11, 111, 206, 0.22);
+  --shadow-ring-dark: 0 0 0 3px rgba(45, 212, 191, 0.36);
 
   /* Motion Curves */
   --m-in: 180ms;
   --m-out: 150ms;
   --m-press: 110ms;
-  --m-panel: 220ms;
-  --m-close: 140ms;
-  --m-slide: 260ms;
-  --m-image: 480ms;
-  --m-image-out: 300ms;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --m-ease: var(--ease-out);
-  --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
-  --m-ease-io: var(--ease-in-out);
-  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-snappy: var(--ease-out);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --dur-drawer: 280ms;
-}
+  --m-section: 480ms;
+  --m-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-@media (max-width: 1099px) {
-  :root {
-    --header-h: 64px;
-  }
+  /* Motion Distances */
+  --m-lift: -2px;
+  --m-reveal-y: 20px;
+
+  /* Ambient Hero & Dark Section Gradient Stops */
+  --grad-hero: radial-gradient(64% 58% at 80% 10%, rgba(11, 111, 206, 0.07), transparent 62%),
+               radial-gradient(50% 50% at 12% 88%, rgba(15, 118, 110, 0.06), transparent 62%);
+  --grad-dark: radial-gradient(54% 48% at 86% 12%, rgba(45, 212, 191, 0.12), transparent 60%),
+               radial-gradient(50% 50% at 10% 88%, rgba(11, 111, 206, 0.16), transparent 60%);
 }

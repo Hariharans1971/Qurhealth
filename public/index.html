@@ -544,18 +544,78 @@
         </div>
 
         <div class="cinema-stage" id="cinema-stage">
-          <video
-            id="cinema-video"
-            data-ambient-video
-            data-src-desktop="/assets/video/sheela-marketing-720.mp4"
-            data-src-mobile="/assets/video/sheela-marketing-360.mp4"
-            poster="/assets/video/sheela-marketing-poster.webp"
-            muted
-            loop
-            playsinline
-            preload="metadata"
-            aria-label="Full product walkthrough video of Sheela agentic AI for healthcare workflows"
-          ></video>
+          <div class="cinema-walkthrough" id="cinema-walkthrough" role="region" aria-label="Interactive product walkthrough of Sheela agentic AI for healthcare workflows">
+            <div class="cinema-wt__topbar">
+              <div class="cinema-wt__brand">
+                <img src="./assets/brand/qurhealth-logo.png" alt="QurHealth" width="32" height="30">
+                <span><strong>QurHealth</strong> <span aria-hidden="true">|</span> Sheela Agentic AI</span>
+              </div>
+              <div class="cinema-wt__badges" aria-label="Security certifications">
+                <span>HIPAA Compliant</span>
+                <span>HITRUST R2</span>
+                <span>SOC 2 Type 2</span>
+              </div>
+            </div>
+
+            <div class="cinema-wt__body">
+              <div class="cinema-wt__voice-pane">
+                <div class="cinema-wt__status">
+                  <span class="cinema-wt__dot" aria-hidden="true"></span>
+                  <span id="walkthrough-status">ACTIVE CALL · BENEFITS SOP</span>
+                </div>
+
+                <div class="cinema-wt__orb">
+                  <span class="cinema-wt__ring cinema-wt__ring--outer" aria-hidden="true"></span>
+                  <span class="cinema-wt__ring cinema-wt__ring--inner" aria-hidden="true"></span>
+                  <img src="./assets/brand/sheela.webp" alt="Sheela AI Agent" width="84" height="84">
+                </div>
+
+                <div class="cinema-wt__wave" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+
+                <p class="cinema-wt__caption" id="walkthrough-caption">“Your in-network specialist copay is $35 and $420 remains on your annual deductible.”</p>
+                <span class="cinema-wt__channels">Phone · SMS · Chat · Web · Mobile</span>
+              </div>
+
+              <div class="cinema-wt__cards">
+                <button type="button" class="cinema-wt__card is-active" data-wt-index="0">
+                  <span class="cinema-wt__num">01</span>
+                  <span class="cinema-wt__card-copy">
+                    <small>HEALTH PLANS &amp; PAYERS</small>
+                    <strong>Benefits Questions &amp; Coverage</strong>
+                    <span>Explains benefits, deductibles &amp; claims status inquiries</span>
+                  </span>
+                </button>
+                <button type="button" class="cinema-wt__card" data-wt-index="1">
+                  <span class="cinema-wt__num">02</span>
+                  <span class="cinema-wt__card-copy">
+                    <small>DETERMINISTIC ENGINE</small>
+                    <strong>Eligibility Checks &amp; Prior Auth</strong>
+                    <span>Pre-visit coverage verification &amp; provider hotline</span>
+                  </span>
+                </button>
+                <button type="button" class="cinema-wt__card" data-wt-index="2">
+                  <span class="cinema-wt__num">03</span>
+                  <span class="cinema-wt__card-copy">
+                    <small>PATIENT CARE SUPPORT</small>
+                    <strong>Post-Discharge &amp; Chronic Follow-Ups</strong>
+                    <span>Medication understanding &amp; symptom monitoring</span>
+                  </span>
+                </button>
+                <button type="button" class="cinema-wt__card" data-wt-index="3">
+                  <span class="cinema-wt__num">04</span>
+                  <span class="cinema-wt__card-copy">
+                    <small>PILOT TO SCALE DEPLOYMENT</small>
+                    <strong>Annual Wellness Visits &amp; Care Gaps</strong>
+                    <span>Automated scheduling &amp; proactive preventive outreach</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
 
           <div class="cinema-controls-bar">
             <button type="button" class="cinema-play-pill" id="cinema-play-toggle" aria-pressed="false">
