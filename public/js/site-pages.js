@@ -529,8 +529,14 @@ function renderSubpage() {
   const root = document.getElementById('subpage-root');
   if (!root) return;
 
-  const rawPath = window.location.pathname.replace(/\/+$/, '') || '/about-us';
-  const page = PAGES[rawPath] || PAGES['/about-us'];
+  const rawPath = window.location.pathname
+    .replace(/\/index\.html$/i, '')
+    .replace(/\.html$/i, '')
+    .replace(/\/+$/, '') || '/about-us';
+  const matchedPath = PAGES[rawPath]
+    ? rawPath
+    : Object.keys(PAGES).find((key) => rawPath.endsWith(key));
+  const page = PAGES[matchedPath] || PAGES['/about-us'];
 
   document.title = `${page.title} | Sheela by QurHealth`;
 
