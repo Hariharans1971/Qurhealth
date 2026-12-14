@@ -121,18 +121,18 @@ body::after {
   -webkit-backdrop-filter: blur(22px) saturate(1.55);
 }
 
-/* Signature Unified Warm Alabaster & Seafoam Hero (Homepage & All 25 Subpages) */
+/* Signature Unified Silk Mint & Clinical White Hero (Homepage & All 25 Subpages) */
 #section-hero,
 .subpage-hero {
   background-color: var(--base-100);
   background-image:
     radial-gradient(ellipse 64% 54% at 12% 4%, var(--spot-light), transparent 62%),
-    radial-gradient(ellipse 56% 48% at 90% 10%, var(--spot-light-warm), transparent 58%),
-    linear-gradient(180deg, #FAFBF9 0%, #F4F9F7 100%);
+    radial-gradient(ellipse 56% 48% at 90% 10%, var(--spot-light-secondary), transparent 58%),
+    linear-gradient(180deg, var(--base-100) 0%, var(--color-surface-alt) 100%);
   border-bottom: 1px solid var(--color-border);
 }
 
-/* Soft Restorative Mint-Mist Alternating Band (Homepage & All 25 Subpages) */
+/* Soft Pale Silk Mint Alternating Band (Homepage & All 25 Subpages) */
 #section-compliance,
 #section-why,
 #section-workflows,
@@ -141,13 +141,13 @@ body::after {
 #subpage-root > .section.section--alt {
   background-color: var(--color-surface-alt);
   background-image:
-    radial-gradient(ellipse 54% 46% at 88% 8%, var(--spot-light-secondary), transparent 64%),
-    linear-gradient(180deg, #EDF5F3 0%, #F4F9F7 100%);
+    radial-gradient(ellipse 54% 46% at 88% 8%, var(--spot-light-warm), transparent 64%),
+    linear-gradient(180deg, var(--color-surface-alt) 0%, var(--base-100) 100%);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
 }
 
-/* Warm Alabaster Primary Band (Homepage & All 25 Subpages) */
+/* Crisp Clinical Mint-White Primary Band (Homepage & All 25 Subpages) */
 #section-product-video,
 #section-beyond,
 #section-stakeholders,
@@ -155,8 +155,8 @@ body::after {
 #subpage-root > .section:not(.section--alt):not(.section--dark) {
   background-color: var(--base-100);
   background-image:
-    radial-gradient(ellipse 52% 44% at 10% 12%, var(--spot-light-warm), transparent 64%),
-    linear-gradient(180deg, #FAFBF9 0%, #FFFFFF 100%);
+    radial-gradient(ellipse 52% 44% at 10% 12%, var(--spot-light-secondary), transparent 64%),
+    linear-gradient(180deg, var(--base-200) 0%, var(--base-100) 100%);
 }
 
 /* Grounded Deep Ocean Teal Footer & Accent Panels */

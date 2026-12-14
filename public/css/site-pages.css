@@ -1258,3 +1258,23 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* ==========================================================================
+   Clean, Static Design System Documentation Mode (Zero Ambient Animations)
+   ========================================================================== */
+.page-design-system .site-header::before {
+  animation: none;
+}
+
+.page-design-system .btn--primary::before {
+  animation: none;
+  display: none;
+}
+
+.page-design-system *,
+.page-design-system *::before,
+.page-design-system *::after {
+  animation-duration: 0s !important;
+  animation-iteration-count: 1 !important;
+}

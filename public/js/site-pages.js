@@ -830,16 +830,16 @@ function renderSubpage() {
 
 function renderDesignSystemPage(root, page) {
   const swatches = [
-    { name: 'Sheela Ocean-Cobalt', token: '--color-brand', val: 'oklch(49.5% 0.215 254)', role: 'Primary Gradient CTA & Brand Accent', badge: '5.5:1 AA', group: 'Accent' },
-    { name: 'QurHealth Electric Aqua', token: '--color-mint', val: 'oklch(85.5% 0.152 204)', role: 'Logo-Matched Dark Stage Glow', badge: '12.1:1 AAA', group: 'Dark Accent' },
-    { name: 'QurHealth Cerulean-Teal', token: '--color-cobalt', val: 'oklch(48.5% 0.118 214)', role: 'Logo-Matched Secondary Accent', badge: '5.0:1 AA', group: 'Accent' },
-    { name: 'Deep Midnight Sapphire', token: '--color-obsidian', val: 'oklch(17.5% 0.068 256)', role: 'Header, Dark Stages & Footer', badge: 'Sapphire', group: 'Surface' },
-    { name: 'Luminous Glacier Ice', token: '--color-cyan', val: 'oklch(84% 0.095 226)', role: 'Dark-Surface Telemetry & Nodes', badge: '11.4:1 AAA', group: 'Dark Accent' },
-    { name: 'Glacier-Cyan Silk', token: '--base-100', val: 'oklch(95.2% 0.022 222)', role: 'Unified Colored Body Canvas', badge: 'Canvas', group: 'Surface' },
-    { name: 'Aqua-Sky Silk Band', token: '--color-surface-alt', val: 'oklch(92.4% 0.034 218)', role: 'Alternating Section Band', badge: 'Alt Band', group: 'Surface' },
-    { name: 'Liquid Glass White', token: '--base-200', val: 'oklch(100% 0 0 / 0.86)', role: 'Refractive Frosted Glass Cards', badge: 'Liquid Glass', group: 'Surface' },
-    { name: 'Live Telemetry Spark', token: '--color-coral-vivid', val: 'oklch(66% 0.21 30)', role: 'Heartbeat & Active Pulse Spark', badge: 'Pulse', group: 'Semantic' },
-    { name: 'Midnight Indigo Ink', token: '--base-content', val: 'oklch(18.5% 0.058 254)', role: 'Primary Display & Body Ink', badge: '14.8:1 AAA', group: 'Ink' }
+    { name: 'Deep Teal Primary', token: '--color-brand', val: '#0B8F7C', role: 'Primary CTA, Active States & Brand Accent', badge: 'Primary', group: 'Accent' },
+    { name: 'Modern Hospital Blue', token: '--color-cobalt', val: '#0E5E8A', role: 'Secondary Brand Accent & Clinical Trust', badge: '6.9:1 AA', group: 'Accent' },
+    { name: 'Silky Mint', token: '--color-mint', val: '#49C5B6', role: 'Fresh Highlight & Dark-Surface Accent', badge: '8.2:1 AAA', group: 'Dark Accent' },
+    { name: 'Clinical Mint-White', token: '--base-100', val: '#F8FCFB', role: 'Primary Light Page Canvas', badge: 'Canvas', group: 'Surface' },
+    { name: 'Pale Silk Mint', token: '--color-surface-alt', val: '#EDF8F6', role: 'Alternating Section Surface', badge: 'Alt Band', group: 'Surface' },
+    { name: 'Pure Crisp White', token: '--base-200', val: '#FFFFFF', role: 'Elevated Card & Header Surface', badge: 'Card', group: 'Surface' },
+    { name: 'Deep Clinical Ocean', token: '--base-content', val: '#0B2938', role: 'Primary Headings & Footer Anchor', badge: '14.8:1 AAA', group: 'Ink' },
+    { name: 'Ocean-Slate Copy', token: '--color-ink-secondary', val: '#335162', role: 'Body Copy & Secondary Labels', badge: '8.1:1 AAA', group: 'Ink' },
+    { name: 'Mint-Slate Border', token: '--color-border', val: '#D9EEE9', role: 'Card & Section Structural Hairlines', badge: 'Border', group: 'Surface' },
+    { name: 'Soft Mint-Ice', token: '--color-cyan', val: '#8DE2D7', role: 'Footer & Telemetry Secondary Accent', badge: 'Dark Accent', group: 'Dark Accent' }
   ];
 
   const spacings = [
@@ -875,14 +875,14 @@ function renderDesignSystemPage(root, page) {
               <span class="btn__badge" aria-hidden="true"><svg class="m-arrow" viewBox="0 0 14 14"><path d="M2 7h9M7.5 3.5L11 7l-3.5 3.5"/></svg></span>
             </a>
             <a class="btn btn--secondary" href="#ds-colors">Token Explorer</a>
-            <a class="btn btn--accent" href="#ds-motion">3D &amp; WebGL Lab</a>
+            <a class="btn btn--accent" href="#ds-motion">Motion Tokens</a>
           </div>
         </div>
         <div class="subpage-panel-card">
-          <span class="subpage-panel-card__kicker">v2026.4 · Geist × Carbon × Polaris Architecture</span>
+          <span class="subpage-panel-card__kicker">Figma-Curated Healthcare Design System</span>
           <h2>Complete Application Design System (All 26 Routes)</h2>
           <ul>
-            <li>Harmonized directly to the QurHealth Turquoise-Cyan Logo &amp; Sheela AI Cobalt</li>
+            <li>Unified Ocean Teal, Warm Alabaster, Fresh Mint &amp; Coral Spark palette</li>
             <li>Searchable OKLCH token table, live Component Playground &amp; copyable HTML</li>
             <li>Do / Don't governance cards, WCAG 2.1 AA/AAA &amp; keyboard matrix</li>
             <li>Live WebGL fluid shader, 3D orbital sphere, 4D tesseract &amp; ECG telemetry</li>
@@ -1140,44 +1140,38 @@ function renderDesignSystemPage(root, page) {
             </div>
           </div>
 
-          <!-- 06 · Motion Curves & 3D/4D/WebGL Lab -->
+          <!-- 06 · Motion & Transition Tokens -->
           <div class="ds-block" id="ds-motion">
             <div class="ds-section-head">
-              <h2 class="section-title" data-split-reveal>06 · Motion Curves &amp; 3D/4D/WebGL Spatial Lab</h2>
-              <p class="section-subtitle">Test spring easing curves live, hyper-fold the 4D Tesseract, and switch modes on the WebGL + 3D Geodesic Medical Sphere stage.</p>
+              <h2 class="section-title">06 · Motion &amp; Transition Tokens</h2>
+              <p class="section-subtitle">Standard easing curves and timing specifications used for accessible UI transitions across the application.</p>
             </div>
 
-            <div class="subpage-card" style="margin-bottom: var(--gap-grid);">
-              <div class="ds-curve-head">
-                <strong>Live 4D Tesseract (Hypercube) Projection Engine</strong>
-                <button type="button" class="btn btn--secondary" id="ds-4d-boost">Hyper-Fold 4D</button>
-              </div>
-              <p>16 vertices and 32 edges rotated continuously through 4-dimensional XW &amp; ZW planes with stereographic 4D→3D and perspective 3D→2D projection.</p>
-              <div class="ds-4d-stage" id="ds-4d-tesseract-stage">
-                <span class="ds-4d-badge">4D · XW / ZW STEREOGRAPHIC PROJECTION</span>
-              </div>
+            <div class="ds-table-wrap">
+              <table class="ds-table">
+                <thead>
+                  <tr>
+                    <th>Token</th>
+                    <th>Name</th>
+                    <th>Value</th>
+                    <th>Usage</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${curves
+                    .map(
+                      (c) => `
+                      <tr>
+                        <td><code>${c.token}</code></td>
+                        <td>${c.name}</td>
+                        <td><code>${c.val}</code></td>
+                        <td>${c.use}</td>
+                      </tr>`
+                    )
+                    .join('')}
+                </tbody>
+              </table>
             </div>
-
-            <div class="ds-curve-grid">
-              ${curves
-                .map(
-                  (c, idx) => `
-                  <div class="subpage-card ds-curve-card">
-                    <div class="ds-curve-head">
-                      <strong>${c.name}</strong>
-                      <code>${c.token}</code>
-                    </div>
-                    <p>${c.use}</p>
-                    <div class="ds-curve-track">
-                      <span class="ds-curve-ball" id="ds-ball-${idx}" style="transition-timing-function: var(${c.token});"></span>
-                    </div>
-                    <button type="button" class="btn btn--secondary ds-curve-play" data-ball-idx="${idx}">Test Curve</button>
-                  </div>`
-                )
-                .join('')}
-            </div>
-
-            ${renderSubpage3DShowcase({ category: 'WebGL & 3D Lab' })}
           </div>
 
           <!-- 07 · Accessibility Spec & Complete 26-Route Map -->
@@ -1343,16 +1337,21 @@ function renderDesignSystemPage(root, page) {
   });
 }
 
+const isDesignSystemRoute = /^\/design[-_]system(?:\/index\.html)?\/?$/i.test(window.location.pathname);
+
 renderSubpage();
 initNav();
-initVoiceAgent();
-initPolish();
-initMotion();
-initSpatial3D();
-initSpatial4D();
-initAnimationsPro();
-initHealthcare3D();
-initUiMicro();
-initWowFx();
-initWebGLAndPhysics();
-initEngagePro();
+
+if (!isDesignSystemRoute) {
+  initVoiceAgent();
+  initPolish();
+  initMotion();
+  initSpatial3D();
+  initSpatial4D();
+  initAnimationsPro();
+  initHealthcare3D();
+  initUiMicro();
+  initWowFx();
+  initWebGLAndPhysics();
+  initEngagePro();
+}

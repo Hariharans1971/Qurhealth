@@ -3875,14 +3875,14 @@
 }
 
 .section--cinema .cinema-wt__status {
-  background-color: var(--color-coral-tint);
-  border-color: var(--color-coral-border);
-  color: #B8422C;
+  background-color: var(--color-brand-tint);
+  border-color: var(--color-brand-border);
+  color: var(--color-brand);
 }
 
 .section--cinema .cinema-wt__dot {
-  background-color: var(--color-coral-vivid);
-  box-shadow: 0 0 10px rgba(232, 106, 80, 0.55);
+  background-color: var(--color-brand);
+  box-shadow: 0 0 10px rgba(11, 143, 124, 0.5);
 }
 
 .section--cinema .cinema-wt__orb img {
@@ -3967,7 +3967,7 @@
 }
 
 .section--cinema .cinema-progress__fill {
-  background: linear-gradient(90deg, var(--color-brand), var(--color-coral-vivid));
+  background: linear-gradient(90deg, var(--color-brand), var(--color-cobalt));
 }
 
 .section--cinema .cinema-time {
