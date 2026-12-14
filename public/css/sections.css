@@ -779,6 +779,64 @@
   gap: var(--gap-grid);
 }
 
+/* Angled Infinite Compliance Marquee (diagonal side-angle-to-side flow) */
+.compliance-angled-marquee {
+  position: relative;
+  margin-top: var(--space-md);
+  width: 100%;
+  overflow: hidden;
+  padding-block: clamp(2.1rem, 3.8vw, 3.2rem);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.compliance-angled-ribbon {
+  width: 108%;
+  margin-left: -4%;
+  transform: rotate(-3.5deg);
+  transform-origin: center center;
+}
+
+.compliance-angled-ribbon--reverse {
+  transform: rotate(2.2deg);
+}
+
+.compliance-angled-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: angledMarqueeFlow 26s linear infinite;
+}
+
+.compliance-angled-group {
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  gap: var(--gap-grid);
+  padding-right: var(--gap-grid);
+}
+
+@keyframes angledMarqueeFlow {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .compliance-angled-marquee:hover .compliance-angled-track {
+    animation-play-state: paused;
+  }
+}
+
+.compliance-angled-marquee .compliance-badge {
+  flex: 0 0 228px;
+  min-width: 228px;
+}
+
+.compliance-marquee--angled {
+  margin-top: var(--space-xs);
+  padding-block: clamp(1.1rem, 2.2vw, 1.75rem);
+}
+
 .compliance-badge {
   display: flex;
   flex-direction: column;
@@ -824,6 +882,54 @@
   justify-content: center;
   width: 48px;
   height: 48px;
+  border-radius: var(--radius-sm);
+  background-color: oklch(96% 0.014 195);
+  border: 1px solid oklch(88% 0.03 195);
+  color: var(--color-brand);
+}
+
+/* Clinical Monospace Index Badges (replacing cartoon 3D icons) */
+.clinical-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 28px;
+  padding-inline: 0.5rem;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-brand);
+  background-color: oklch(96% 0.016 195);
+  border: 1px solid oklch(88% 0.03 195);
+  flex-shrink: 0;
+}
+
+.clinical-index--lg {
+  min-width: 40px;
+  height: 32px;
+  font-size: 0.8125rem;
+}
+
+.clinical-index--dark {
+  color: var(--color-mint, #2DD4BF);
+  background-color: rgba(45, 212, 191, 0.12);
+  border-color: rgba(45, 212, 191, 0.28);
+}
+
+@media (max-width: 768px) {
+  .compliance-angled-ribbon {
+    transform: rotate(-2.2deg);
+  }
+  .compliance-angled-ribbon--reverse {
+    transform: rotate(1.5deg);
+  }
+  .compliance-angled-marquee .compliance-badge {
+    flex: 0 0 196px;
+    min-width: 196px;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -2903,23 +3009,34 @@
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
-  .marquee-track--reverse {
+  .marquee-track--reverse,
+  .compliance-angled-track {
     animation: none !important;
     transform: none !important;
   }
-  .marquee-group[aria-hidden="true"] {
+  .compliance-angled-ribbon,
+  .compliance-angled-ribbon--reverse {
+    width: 100%;
+    margin-left: 0;
+    transform: none !important;
+  }
+  .marquee-group[aria-hidden="true"],
+  .compliance-angled-group[aria-hidden="true"] {
     display: none;
   }
   .compliance-marquee,
+  .compliance-angled-marquee,
   .platform-marquee {
     -webkit-mask-image: none;
     mask-image: none;
   }
-  .marquee-group {
+  .marquee-group,
+  .compliance-angled-group {
     flex-wrap: wrap;
     width: 100%;
   }
-  .marquee-track {
+  .marquee-track,
+  .compliance-angled-track {
     width: 100%;
   }
   .hero__showcase::before,
